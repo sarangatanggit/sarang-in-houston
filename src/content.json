@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "siteName": "Fourteen64 Studios",
+    "tagline": "AI-native product leadership",
+    "description": "Fourteen64 Studios showcases Sarang Patel's AI workflow agent development and case studies.",
+    "author": "Sarang Patel",
+    "email": "sarang@1464studios.com",
+    "location": "Houston, TX",
+    "timezone": "Central Time",
+    "established": "2024",
+    "bookingUrl": "https://book.vimcal.com/p/sarangpatel/30mins",
+    "linkedinUrl": "https://www.linkedin.com/in/sarangpatel1/",
+    "availability": "Available · Q3"
+  },
+  "hero": {
+    "eyebrow": "Sarang Patel · Fourteen64 Studios · Product, AI, Operations",
+    "headline": "Build AI-native products, systems and workflows that move faster.",
+    "practiceBlurb": "Product leadership for startups and growth-stage teams making the shift from traditional software to AI-powered experiences.",
+    "approachBlurb": "I help founders and teams find high-leverage opportunities across product, operations, and AI enablement — from workflow automation and internal tooling to customer-facing AI experiences.",
+    "ctas": [
+      { "label": "Book a strategy call", "url": "https://book.vimcal.com/p/sarangpatel/30mins", "style": "primary" },
+      { "label": "Explore AI experiments", "url": "/labs", "style": "secondary" },
+      { "label": "See how I work", "url": "/capabilities", "style": "secondary" }
+    ],
+    "ticker": ["Ship faster", "Reduce operational drag", "Prototype AI-enabled products", "Improve customer workflows", "Align product strategy with business outcomes"]
+  },
+  "experience": {
+    "companies": ["CSID", "Experian", "Hello Alice", "Fintech", "B2B SaaS", "Consumer"]
+  },
+  "focus": {
+    "headline": "AI-forward product leadership for modern teams.",
+    "areas": [
+      "AI-assisted workflows",
+      "Internal tooling",
+      "Product strategy",
+      "Onboarding optimization",
+      "Operational systems",
+      "Rapid prototyping",
+      "Experimentation frameworks",
+      "Customer experience modernization"
+    ],
+    "philosophy": "The companies that win in the next decade won't simply use AI. They'll redesign how decisions get made, how teams operate, how software gets built, and how customers experience value. I work with startups and operators to find where AI creates real leverage, not noise."
+  },
+  "about": {
+    "headline": "Twelve years in the messy middle.",
+    "name": "Sarang Patel",
+    "role": "Founder · Operator",
+    "location": "Houston, TX",
+    "tenure": "12+ yrs",
+    "bio": "I've spent the last 12+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution.\n\nLately, I've focused on how AI can reshape product development and operations — not as a magic wand but as a real tool for speed, insight, and leverage."
+  },
+  "labs": {
+    "headline": "Applied AI experiments and product systems.",
+    "subhead": "Not trend-chasing. Practical implementation.",
+    "description": "Rapid prototypes, workflow experiments, internal tooling concepts, and AI-assisted product systems built to solve real business problems.",
+    "experiments": [
+      { "id": "L-001", "date": "2025-08", "category": "Internal Copilot", "title": "Sales enablement agent for a B2B fintech.", "status": "complete" },
+      { "id": "L-002", "date": "2025-09", "category": "Workflow", "title": "Doc-aware research synthesis pipeline.", "status": "complete" },
+      { "id": "L-003", "date": "2025-11", "category": "Onboarding", "title": "AI-assisted onboarding for grants platform.", "status": "complete" }
+    ]
+  },
+  "contact": {
+    "headline": "Looking to modernize how your team builds and operates?",
+    "subhead": "Whether you're exploring AI adoption, refining product strategy, or improving operational leverage, I help teams move from ideas to execution quickly.",
+    "responseTime": "Within 24 hours, weekdays."
+  }
+}
