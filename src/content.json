@@ -63,5 +63,299 @@
     "headline": "Looking to modernize how your team builds and operates?",
     "subhead": "Whether you're exploring AI adoption, refining product strategy, or improving operational leverage, I help teams move from ideas to execution quickly.",
     "responseTime": "Within 24 hours, weekdays."
+  },
+
+  "capabilities": {
+    "meta": {
+      "title": "Capabilities | Fourteen64 Studios",
+      "description": "Four ways I work with operators: fractional product leadership, AI workflow consulting, rapid prototyping, and strategy advisory."
+    },
+    "headline": "Four ways I work with operators.",
+    "subhead": "From embedded product leadership to rapid AI prototyping. Engagements scoped around real leverage, not hours billed.",
+    "services": [
+      {
+        "number": "01",
+        "category": "Service",
+        "title": "Fractional Product Leadership",
+        "engagement": "3 to 6 months, embedded",
+        "bestFor": "Pre-Series B, 5 to 25 person teams",
+        "headline": "Senior strategic execution without hiring a full-time product executive.",
+        "description": "Embedded product leadership for startups that need to ship with conviction. I work alongside founders and engineering leaders to set direction, raise the bar on delivery, and modernize how the team operates day to day.",
+        "helps": [
+          "Define roadmaps",
+          "Prioritize opportunities",
+          "Improve delivery velocity",
+          "Align stakeholders",
+          "Establish product operations",
+          "Modernize workflows using AI tooling"
+        ],
+        "deliverables": [
+          "Product strategy",
+          "Sprint and process optimization",
+          "AI workflow audits",
+          "Product discovery",
+          "KPI alignment",
+          "Team operating cadence"
+        ]
+      },
+      {
+        "number": "02",
+        "category": "Service",
+        "title": "AI Workflow & Operations Consulting",
+        "engagement": "4 to 10 weeks, sprint format",
+        "bestFor": "Ops-heavy SaaS, CX teams, internal platforms",
+        "headline": "Most companies are layering AI onto broken workflows. I help redesign the workflow first.",
+        "description": "We map the operational system from the ground up: where humans add judgment, where software belongs, where automation creates leverage. Then we introduce practical AI in the seams. The goal is not replacing people. The goal is reducing friction and increasing leverage.",
+        "helps": [
+          "Internal AI copilots",
+          "Documentation systems",
+          "Knowledge management",
+          "Customer support workflows",
+          "Sales enablement",
+          "Product operations",
+          "Research synthesis",
+          "Automation opportunities"
+        ],
+        "deliverables": []
+      },
+      {
+        "number": "03",
+        "category": "Service",
+        "title": "Rapid AI Prototyping",
+        "engagement": "1 to 4 weeks, per concept",
+        "bestFor": "Founders and PMs validating new directions",
+        "headline": "From idea to working proof-of-concept in days instead of months.",
+        "description": "Using modern AI tooling, no-code systems, and lightweight engineering workflows, I help teams validate concepts quickly before committing significant resources. The output is something you can put in front of real users, not a slide deck.",
+        "helps": [
+          "AI-enabled product concepts",
+          "MVP workflows",
+          "Internal tools",
+          "Agent experiments",
+          "Prompt systems",
+          "UX prototypes",
+          "AI-assisted onboarding",
+          "Recommendation systems"
+        ],
+        "deliverables": []
+      },
+      {
+        "number": "04",
+        "category": "Service",
+        "title": "Product Strategy & Advisory",
+        "engagement": "Monthly, ongoing retainer",
+        "bestFor": "Founders and CPOs navigating ambiguity",
+        "headline": "A pragmatic operator perspective grounded in execution, not just frameworks.",
+        "description": "For founders and executives navigating product ambiguity, organizational scaling, or platform evolution. We work through real decisions, not abstract slides. The kind of conversations that shape what your team ships next quarter.",
+        "helps": [
+          "Product-market fit",
+          "Prioritization",
+          "Team structure",
+          "Product operations",
+          "User onboarding",
+          "Platform strategy",
+          "AI adoption planning",
+          "Cross-functional alignment"
+        ],
+        "deliverables": []
+      }
+    ],
+    "closingPrinciple": "Technology is only useful if it improves decisions and execution.",
+    "closingBody": "AI accelerates teams, but only when paired with strong systems, thoughtful strategy, and disciplined execution. The future belongs to organizations that learn faster, iterate faster, and reduce unnecessary complexity.",
+    "closingCta": {
+      "question": "Where would AI create the most leverage on your team?",
+      "links": [
+        { "label": "Book a strategy call", "url": "https://book.vimcal.com/p/sarangpatel/30mins", "style": "primary" },
+        { "label": "See the labs", "url": "/labs", "style": "secondary" }
+      ]
+    }
+  },
+
+  "labsPage": {
+    "meta": {
+      "title": "Labs | Fourteen64 Studios",
+      "description": "Selected case studies and side projects. Applied AI work and weekend experiments."
+    },
+    "headline": "Selected work, shipped & in motion.",
+    "subhead": "Three professional case studies, plus a few side projects that exist mostly because they were fun to build.",
+    "caseStudies": {
+      "sectionLabel": "Primary · Case studies",
+      "sectionHeadline": "Three engagements worth pointing at.",
+      "items": [
+        {
+          "id": "CASE-001",
+          "year": "2025",
+          "context": "Internal · Fourteen64 Studios",
+          "status": "Shipped",
+          "category": "Internal Copilot",
+          "headline": "An AI runbook generator that turned tribal Loom walkthroughs into searchable Notion docs.",
+          "role": "PM, team lead, and builder of the agent workflow",
+          "team": "Solo build, validated with new hires",
+          "stack": ["Claude Code", "Notion", "GitHub", "Loom"],
+          "problem": "New hires were ramping on the product through ad hoc Loom recordings and scattered Notion pages. Critical context lived in one person's head, videos went stale fast, and existing docs explained what the product did but never why it worked that way.",
+          "approach": "I mapped the actual onboarding flow before automating anything, then built a Claude Code skill that ingests a Loom transcript, the relevant Notion pages, and the linked GitHub repo, and produces a structured runbook covering product behavior, decision rationale, and code references. The agent merges new context into existing docs instead of overwriting them.",
+          "outcome": "Onboarding repetition dropped by more than 80 percent. New hires self-serve answers from runbooks instead of pinging me on Slack, and decision rationale is now preserved alongside implementation details as durable institutional knowledge.",
+          "inputs": [
+            "Loom transcript of a product walkthrough",
+            "New and existing Notion documentation",
+            "Source code from linked GitHub repo",
+            "Reusable Claude Code knowledge transfer skill"
+          ],
+          "decisionLogic": [
+            "Extract product concepts, workflows, and decision rationale from the transcript",
+            "Cross reference implementation details in the codebase",
+            "Merge findings with existing documentation instead of duplicating it",
+            "Generate runbooks that capture both what the product does and why"
+          ],
+          "outputs": [
+            "Step by step product runbooks in Notion",
+            "Architecture and workflow explanations",
+            "Operational notes with linked code references",
+            "FAQ section seeded from real questions"
+          ],
+          "integrations": ["Claude Code", "Notion", "Loom"],
+          "metrics": [
+            { "value": "80%", "label": "Reduction in onboarding repetition" },
+            { "value": "1", "label": "Reusable skill" },
+            { "value": "3", "label": "Systems integrated" },
+            { "value": "24/7", "label": "Self-serve onboarding" }
+          ]
+        },
+        {
+          "id": "CASE-002",
+          "year": "2025",
+          "context": "Services client · multi-tenant billing",
+          "status": "Shipped",
+          "category": "Workflow",
+          "headline": "A plain-language invoicing agent that replaced a Google Sheets ritual with a five-minute workflow.",
+          "role": "PM and builder, working directly with the operator generating invoices",
+          "team": "Solo build, deployed into a finance ops workflow",
+          "stack": ["Claude Code", "Google Sheets", "YAML configs", "GitHub"],
+          "problem": "There was no dedicated invoicing platform, so each invoice was hand-built in Google Sheets. Every client had different formatting, naming conventions, banking details, and billing preferences, and those rules lived in informal notes. Urgent invoice requests interrupted other work and slowed cash collection.",
+          "approach": "I structured client preferences as a versioned YAML config in GitHub so they became a real source of truth, then built a Claude Code agent that takes a plain-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config.",
+          "outcome": "Invoice prep dropped from 30 to 60 minutes down to under 5. Account managers can now generate invoices without spreadsheet expertise, billing is consistent across clients, and faster delivery improved cash collection timing without buying a billing platform.",
+          "inputs": [
+            "Plain-language request such as 'invoice ABC School for April services, $24,500'",
+            "Historical invoice examples for tone and structure",
+            "Google Sheets invoice template",
+            "Per-client YAML config with banking, naming, and formatting rules"
+          ],
+          "decisionLogic": [
+            "Identify the client and load saved preferences",
+            "Apply invoice numbering and filename conventions",
+            "Populate banking, addresses, and billing contacts from config",
+            "Structure line items per client formatting rules",
+            "Prompt only for missing information, then persist new details to config"
+          ],
+          "outputs": [
+            "Completed invoice in Google Sheets",
+            "PDF-ready export with the right filename and number",
+            "Updated client configuration committed back to GitHub"
+          ],
+          "integrations": ["Claude Code", "Google Sheets", "GitHub config repo", "PDF export"],
+          "metrics": [
+            { "value": "−95%", "label": "Reduction in invoice preparation time" },
+            { "value": "<1 min", "label": "Per invoice" },
+            { "value": "$0", "label": "New SaaS spend" },
+            { "value": "1", "label": "Source of truth for billing rules" }
+          ]
+        },
+        {
+          "id": "CASE-003",
+          "year": "2025",
+          "context": "White-glove onboarding for a payouts platform",
+          "status": "Shipped",
+          "category": "Onboarding",
+          "headline": "An extraction agent that turned 100+ comp agreements into 3,000+ payout rows ready for import.",
+          "role": "PM and builder, partnered with the onboarding team",
+          "team": "Solo build, deployed into a client onboarding squad",
+          "stack": ["Claude Cowork", "Claude", "GitHub", "PDF, Word, Excel ingestion"],
+          "problem": "White-glove onboarding required reviewing 100+ contracts, offer letters, and comp schedules per client and converting them into a strict import spreadsheet. The work was repetitive and error-prone, schedules varied wildly (one-time, monthly, custom dates, ad hoc bonuses), and slow prep delayed client go-live and first payouts.",
+          "approach": "I encoded the platform's import rules and payout-expansion logic so the agent could reason about them, then built a Claude Cowork agent that ingests a folder of mixed documents, extracts member and compensation details, expands recurring payments into one row per payout event, and flags ambiguous or conflicting data instead of guessing. Reviewers shifted from data entry to exception handling.",
+          "outcome": "Onboarding prep collapsed from multiple days to a few hours. Manual entry errors dropped sharply, time to first payout shortened, and the team's role moved up the value chain from typing to judgment on flagged exceptions.",
+          "inputs": [
+            "Folder of comp documents (PDF, Word, Excel)",
+            "Platform import template with strict schema",
+            "Encoded rules for one-time, recurring, and ad hoc payouts",
+            "Validation and formatting requirements"
+          ],
+          "decisionLogic": [
+            "Extract member details, compensation amounts, and payout terms",
+            "Classify each payment as one-time, recurring, or ad hoc",
+            "Expand recurring schedules into one row per payout event",
+            "Flag missing, conflicting, or ambiguous data for human review",
+            "Produce a platform-ready spreadsheet plus an exceptions report"
+          ],
+          "outputs": [
+            "Structured CSV/XLSX import file",
+            "Exception report highlighting discrepancies",
+            "Summary of assumptions requiring confirmation"
+          ],
+          "integrations": ["Claude Cowork", "Claude", "GitHub", "Platform import pipeline"],
+          "metrics": [
+            { "value": "Days → hours", "label": "Onboarding prep" },
+            { "value": "3,000+", "label": "Payout rows generated" },
+            { "value": "100+", "label": "Docs per batch" },
+            { "value": "Exceptions", "label": "New reviewer focus" }
+          ]
+        }
+      ]
+    },
+    "sideProjects": {
+      "sectionLabel": "Secondary · Side projects · made for fun",
+      "sectionHeadline": "Games & consumer experiments.",
+      "description": "Things I build on weekends to stay sharp. Not client work, just curiosity, plus a soft spot for tiny browser games and weird tools.",
+      "items": [
+        {
+          "id": "SIDE-001",
+          "year": "2024",
+          "category": "Game",
+          "title": "Glyph",
+          "description": "A one-button typing roguelike. 7-day jam build. ~12k plays. Surprisingly addictive given the only verb is 'type.'",
+          "url": "#"
+        },
+        {
+          "id": "SIDE-002",
+          "year": "2024",
+          "category": "Tool",
+          "title": "Loop",
+          "description": "A tiny weekly review app. Five questions, one screen, no settings. I use it every Friday. ~600 weekly active.",
+          "url": "#"
+        },
+        {
+          "id": "SIDE-003",
+          "year": "2025",
+          "category": "Game",
+          "title": "Subway",
+          "description": "A NYC-themed daily puzzle. Wordle-shaped, but for stations. Plays nicely on a phone in transit.",
+          "url": "#"
+        },
+        {
+          "id": "SIDE-004",
+          "year": "2025",
+          "category": "AI · Toy",
+          "title": "Roomtone",
+          "description": "Ambient soundscapes from a prompt. Type a vibe ('rainy bookstore, 3pm'), get a 30-min loop. People use it to focus. I use it to test prompts.",
+          "url": "#"
+        },
+        {
+          "id": "SIDE-005",
+          "year": "2025",
+          "category": "Game",
+          "title": "Mover",
+          "description": "A physics sandbox for couches. Inspired by the worst day of moving I've ever had. Featured on a few indie game blogs.",
+          "url": "#"
+        },
+        {
+          "id": "SIDE-006",
+          "year": "2026",
+          "category": "Toy",
+          "title": "Type-Off",
+          "description": "A typography duel for two players. Pick a typeface, defend its honor. A silly thing that taught me a lot about real-time state sync.",
+          "url": "#"
+        }
+      ],
+      "footer": "More on GitHub. Most of these are open source and unmaintained on purpose."
+    },
+    "closingNote": "Case studies are real engagements, anonymized where required. Side projects are real too. I just don't pretend they're strategy."
   }
 }
