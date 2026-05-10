@@ -80,7 +80,7 @@ function Index() {
       <div className="creds-strip">
         <div className="shell">
           <div className="creds-inner">
-            <span className="kicker">Selected Experience</span>
+            <span className="kicker">Experience</span>
             <ul aria-label="Companies">
               {experience.companies.map((c) => (
                 <li key={c.name}>
