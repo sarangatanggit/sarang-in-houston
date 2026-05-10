@@ -16,7 +16,7 @@
     "eyebrow": "Sarang Patel · Fourteen64 Studios · Product, AI, Operations",
     "headline": "Build AI-native products, systems and workflows that move faster.",
     "practiceBlurb": "Product leadership for startups and growth-stage teams making the shift from traditional software to AI-powered experiences.",
-    "approachBlurb": "I help founders and teams find high-leverage opportunities across product, operations, and AI enablement — from workflow automation and internal tooling to customer-facing AI experiences.",
+    "approachBlurb": "I help founders and teams find high-leverage opportunities across product, operations, and AI enablement, including workflow automation, internal tooling, and customer-facing AI experiences.",
     "ctas": [
       { "label": "Book a strategy call", "url": "https://book.vimcal.com/p/sarangpatel/30mins", "style": "primary" },
       { "label": "Explore AI experiments", "url": "/labs", "style": "secondary" },
@@ -47,7 +47,7 @@
     "role": "Founder · Operator",
     "location": "Houston, TX",
     "tenure": "12+ yrs",
-    "bio": "I've spent the last 12+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution.\n\nLately, I've focused on how AI can reshape product development and operations — not as a magic wand but as a real tool for speed, insight, and leverage."
+    "bio": "I've spent the last 12+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution.\n\nLately, I've focused on how AI can reshape product development and operations, not as a magic wand but as a real tool for speed, insight, and leverage."
   },
   "labs": {
     "headline": "Applied AI experiments and product systems.",
@@ -187,13 +187,13 @@
           "context": "Internal · Fourteen64 Studios",
           "status": "Shipped",
           "category": "Internal Copilot",
-          "headline": "An AI runbook generator that turned ad hoc Loom walkthroughs into structured Notion docs — preserving not just what the product does, but why.",
+          "headline": "An AI runbook generator that turned ad hoc Loom walkthroughs into structured Notion docs, preserving not just what the product does but why.",
           "role": "PM, team lead, and builder of the agent workflow",
           "team": "Solo build, validated with new hires",
           "stack": ["Claude Code", "Notion", "GitHub", "Loom"],
           "problem": "New hires were ramping on the product through ad hoc Loom recordings and scattered Notion pages. Critical context lived in one person's head, videos went stale fast, and existing docs explained what the product did but never why it worked that way.",
-          "approach": "I mapped the actual onboarding flow before automating anything — what questions new hires actually asked, where context was missing, and why existing docs kept going stale. Then I built a Claude Code skill that ingests a Loom transcript, the relevant Notion pages, and the linked GitHub repo, and produces a structured runbook covering product behavior, decision rationale, and code references. The agent merges new context into existing docs instead of overwriting them, so institutional knowledge compounds rather than resets with each update.",
-          "outcome": "Onboarding repetition dropped by more than 80%. New hires answer their own questions from runbooks instead of pinging me on Slack, and decision rationale is preserved alongside implementation details — institutional knowledge that survives personnel changes.",
+          "approach": "I mapped the actual onboarding flow before automating anything. That meant understanding what questions new hires actually asked, where context was missing, and why existing docs kept going stale. Then I built a Claude Code skill that ingests a Loom transcript, the relevant Notion pages, and the linked GitHub repo, and produces a structured runbook covering product behavior, decision rationale, and code references. The agent merges new context into existing docs instead of overwriting them, so institutional knowledge compounds rather than resets with each update.",
+          "outcome": "Onboarding repetition dropped by more than 80%. New hires answer their own questions from runbooks instead of pinging me on Slack, and decision rationale is preserved alongside implementation details as institutional knowledge that survives personnel changes.",
           "inputs": [
             "Loom transcript of a product walkthrough",
             "New and existing Notion documentation",
@@ -204,7 +204,7 @@
             "Extract product concepts, workflows, and decision rationale from the transcript",
             "Cross reference implementation details in the codebase",
             "Merge findings with existing documentation instead of duplicating it",
-            "Structure output to capture decision rationale alongside implementation — the context that disappears when knowledge only lives in someone's head"
+            "Structure output to capture decision rationale alongside implementation, specifically the context that disappears when knowledge only lives in someone's head"
           ],
           "outputs": [
             "Step by step product runbooks in Notion",
@@ -214,7 +214,7 @@
           ],
           "metrics": [
             { "value": "80%", "label": "Reduction in onboarding repetition" },
-            { "value": "24/7", "label": "Self-serve access — no Slack required" },
+            { "value": "24/7", "label": "Self-serve access, no Slack required" },
             { "value": "3", "label": "Systems unified into one runbook workflow" },
             { "value": "1", "label": "Reusable skill, works across any product or codebase" }
           ]
@@ -225,15 +225,15 @@
           "context": "Services client · multi-tenant billing",
           "status": "Shipped",
           "category": "Workflow",
-          "headline": "A plain-language invoicing agent that cut billing prep by 95% and accelerated cash collection — without buying new software.",
+          "headline": "A plain-language invoicing agent that cut billing prep by 95% and accelerated cash collection without buying new software.",
           "role": "PM and builder, working directly with the operator generating invoices",
           "team": "Solo build, deployed into a finance ops workflow",
           "stack": ["Claude Code", "GitHub", "Google Sheets", "PDF export"],
           "problem": "There was no dedicated invoicing platform, so each invoice was hand-built in Google Sheets. Every client had different formatting, naming conventions, banking details, and billing preferences, and those rules lived in informal notes. Urgent invoice requests interrupted other work and slowed cash collection.",
-          "approach": "I mapped the client billing rules before touching any automation — each client's preferences, naming conventions, and banking details needed to be a real source of truth, not informal notes. I structured these as versioned YAML configs in GitHub, then built a Claude Code agent that takes a plain-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the existing Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config so each invoice is marginally faster than the last.",
+          "approach": "I mapped the client billing rules before touching any automation. Each client's preferences, naming conventions, and banking details needed to be a real source of truth, not informal notes. I structured these as versioned YAML configs in GitHub, then built a Claude Code agent that takes a plain-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the existing Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config so each invoice is marginally faster than the last.",
           "outcome": "Invoice prep dropped from 30–60 minutes to under 5. Account managers generate invoices without spreadsheet expertise, billing is consistent across all clients, and faster delivery tightened cash collection timing. The decision not to purchase a dedicated billing platform saved recurring SaaS spend while achieving the same outcome.",
           "inputs": [
-            "Plain-language request from any team member — e.g., 'Invoice ABC School for April services, $24,500, add a memo for spring semester wrap-up'",
+            "Plain-language request from any team member, for example: 'Invoice ABC School for April services, $24,500, add a memo for spring semester wrap-up'",
             "Historical invoice examples for tone and structure",
             "Google Sheets invoice template",
             "Per-client YAML config with banking, naming, and formatting rules"
@@ -243,7 +243,7 @@
             "Apply invoice numbering and filename conventions",
             "Populate banking, addresses, and billing contacts from config",
             "Structure line items per client formatting rules",
-            "Prompt only when something is genuinely missing — don't interrupt for details already in config",
+            "Prompt only for information that is genuinely missing, not for details already stored in config",
             "Write confirmed new decisions back to the YAML config so the next invoice requires less input"
           ],
           "outputs": [
@@ -264,13 +264,13 @@
           "context": "White-glove onboarding for a payouts platform",
           "status": "Shipped",
           "category": "Onboarding",
-          "headline": "An extraction agent that turned 100+ comp agreements into 3,000+ platform-ready payout rows — and laid the data model for self-service onboarding.",
+          "headline": "An extraction agent that turned 100+ comp agreements into 3,000+ platform-ready payout rows and laid the data model for self-service onboarding.",
           "role": "PM and builder, partnered with the onboarding team",
           "team": "Solo build, deployed into a client onboarding squad",
           "stack": ["Claude", "GitHub", "PDF / Word / Excel", "CSV/XLSX import pipeline"],
           "problem": "White-glove onboarding required reviewing 100+ contracts, offer letters, and comp schedules per client and converting them into a strict import spreadsheet. The work was repetitive and error-prone, schedules varied wildly (one-time, monthly, custom dates, ad hoc bonuses), and slow prep delayed client go-live and first payouts.",
-          "approach": "Before writing any prompts, I encoded the platform's import schema, payout-expansion rules, and validation requirements so the agent could reason about them accurately — getting these rules wrong meant incorrect payouts for real people. The agent ingests a folder of mixed documents, extracts member details and comp terms, classifies each payment type, expands recurring schedules into one row per payout event, and flags ambiguous or conflicting data instead of guessing. The design kept humans in the loop for exceptions, not routine entry. The same encoded rules later became the foundation for the platform's self-service onboarding logic.",
-          "outcome": "Onboarding prep collapsed from multiple days to a few hours per client. Error rates dropped as the agent flagged ambiguities rather than guessing. Time to first payout shortened, and the team's role shifted from data entry to judgment on flagged exceptions — a meaningful step up the value chain. The encoded rules and data model built for this agent later informed the platform's self-service onboarding design.",
+          "approach": "Before writing any prompts, I encoded the platform's import schema, payout-expansion rules, and validation requirements so the agent could reason about them accurately. Getting these rules wrong meant incorrect payouts for real people. The agent ingests a folder of mixed documents, extracts member details and comp terms, classifies each payment type, expands recurring schedules into one row per payout event, and flags ambiguous or conflicting data instead of guessing. The design kept humans in the loop for exceptions, not routine entry. The same encoded rules later became the foundation for the platform's self-service onboarding logic.",
+          "outcome": "Onboarding prep collapsed from multiple days to a few hours per client. Error rates dropped as the agent flagged ambiguities rather than guessing. Time to first payout shortened, and the team's role shifted from data entry to judgment on flagged exceptions, a meaningful step up the value chain. The encoded rules and data model built for this agent later informed the platform's self-service onboarding design.",
           "inputs": [
             "Folder of comp documents (PDF, Word, Excel)",
             "Platform import template with strict schema",
