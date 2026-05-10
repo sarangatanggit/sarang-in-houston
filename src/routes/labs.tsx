@@ -137,7 +137,7 @@ function LabsPage() {
               <span className="kicker">{lp.sideProjects.sectionLabel}</span>
             </div>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "20ch" }}>{lp.sideProjects.sectionHeadline}</h2>
+          <h2 className="h1 reveal">{lp.sideProjects.sectionHeadline}</h2>
           <p className="deck reveal" style={{ marginTop: 18, maxWidth: "60ch" }}>{lp.sideProjects.description}</p>
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
