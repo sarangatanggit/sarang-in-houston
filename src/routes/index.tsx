@@ -9,11 +9,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Ornament() {
-  return (
-    <div className="ornament" aria-hidden="true">
-      <span className="star">★</span>
-    </div>
-  );
+  return <div className="ornament" aria-hidden="true" />;
 }
 
 function CTA({ label, url, style }: { label: string; url: string; style: string }) {
