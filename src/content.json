@@ -76,9 +76,9 @@
     "bio": "I've spent the last 12+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution.\n\nLately, I've gone deep on what it means to be a PM who actually builds: writing agents, automating workflows I used to manage by hand, shipping tools that create real leverage. The profession is splitting. Information movers are out. Builders with system-level judgment are in. I'm on that side."
   },
   "labs": {
-    "headline": "Applied AI experiments and product systems.",
+    "headline": "AI agents built for real operational work.",
     "subhead": "Not trend-chasing. Practical implementation.",
-    "description": "Rapid prototypes, workflow experiments, internal tooling concepts, and AI-assisted product systems built to solve real business problems.",
+    "description": "Three case studies. Real clients, real automation, measurable results. Invoice agents, document extraction, onboarding systems — built and shipped.",
     "experiments": [
       {
         "id": "L-001",
