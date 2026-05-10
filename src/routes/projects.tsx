@@ -131,7 +131,7 @@ function LabsPage() {
         </div>
       </section>
 
-      <div className="shell"><div className="ornament"></div></div>
+      <div className="shell"><div className="ornament" aria-hidden="true"><span className="star">★</span></div></div>
 
       <section id="side-projects">
         <div className="shell">
