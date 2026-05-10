@@ -223,11 +223,11 @@ function Index() {
                 </div>
                 <div className="row">
                   <span className="k">Booking</span>
-                  <a className="v" href={meta.bookingUrl} target="_blank" rel="noreferrer">vimcal ↗</a>
+                  <a className="v" href={meta.bookingUrl} target="_blank" rel="noreferrer">schedule ↗</a>
                 </div>
                 <div className="row">
                   <span className="k">LinkedIn</span>
-                  <a className="v" href={meta.linkedinUrl} target="_blank" rel="noreferrer">/in/sarangpatel1 ↗</a>
+                  <a className="v" href={meta.linkedinUrl} target="_blank" rel="noreferrer">connect ↗</a>
                 </div>
                 <div className="row">
                   <span className="k">Response</span>
