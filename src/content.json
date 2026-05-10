@@ -187,24 +187,24 @@
           "context": "Internal · Fourteen64 Studios",
           "status": "Shipped",
           "category": "Internal Copilot",
-          "headline": "An AI runbook generator that turned tribal Loom walkthroughs into searchable Notion docs.",
+          "headline": "An AI runbook generator that turned ad hoc Loom walkthroughs into structured Notion docs — preserving not just what the product does, but why.",
           "role": "PM, team lead, and builder of the agent workflow",
           "team": "Solo build, validated with new hires",
           "stack": ["Claude Code", "Notion", "GitHub", "Loom"],
           "problem": "New hires were ramping on the product through ad hoc Loom recordings and scattered Notion pages. Critical context lived in one person's head, videos went stale fast, and existing docs explained what the product did but never why it worked that way.",
-          "approach": "I mapped the actual onboarding flow before automating anything, then built a Claude Code skill that ingests a Loom transcript, the relevant Notion pages, and the linked GitHub repo, and produces a structured runbook covering product behavior, decision rationale, and code references. The agent merges new context into existing docs instead of overwriting them.",
-          "outcome": "Onboarding repetition dropped by more than 80 percent. New hires self-serve answers from runbooks instead of pinging me on Slack, and decision rationale is now preserved alongside implementation details as durable institutional knowledge.",
+          "approach": "I mapped the actual onboarding flow before automating anything — what questions new hires actually asked, where context was missing, and why existing docs kept going stale. Then I built a Claude Code skill that ingests a Loom transcript, the relevant Notion pages, and the linked GitHub repo, and produces a structured runbook covering product behavior, decision rationale, and code references. The agent merges new context into existing docs instead of overwriting them, so institutional knowledge compounds rather than resets with each update.",
+          "outcome": "Onboarding repetition dropped by more than 80%. New hires answer their own questions from runbooks instead of pinging me on Slack, and decision rationale is preserved alongside implementation details — institutional knowledge that survives personnel changes.",
           "inputs": [
             "Loom transcript of a product walkthrough",
             "New and existing Notion documentation",
             "Source code from linked GitHub repo",
-            "Reusable Claude Code knowledge transfer skill"
+            "Structured prompt skill encoding what to extract, how to merge, and what to prioritize"
           ],
           "decisionLogic": [
             "Extract product concepts, workflows, and decision rationale from the transcript",
             "Cross reference implementation details in the codebase",
             "Merge findings with existing documentation instead of duplicating it",
-            "Generate runbooks that capture both what the product does and why"
+            "Structure output to capture decision rationale alongside implementation — the context that disappears when knowledge only lives in someone's head"
           ],
           "outputs": [
             "Step by step product runbooks in Notion",
@@ -214,9 +214,9 @@
           ],
           "metrics": [
             { "value": "80%", "label": "Reduction in onboarding repetition" },
-            { "value": "1", "label": "Reusable skill" },
-            { "value": "3", "label": "Systems integrated" },
-            { "value": "24/7", "label": "Self-serve onboarding" }
+            { "value": "24/7", "label": "Self-serve access — no Slack required" },
+            { "value": "3", "label": "Systems unified into one runbook workflow" },
+            { "value": "1", "label": "Reusable skill, works across any product or codebase" }
           ]
         },
         {
