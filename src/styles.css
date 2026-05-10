@@ -334,6 +334,7 @@ body {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+.ticker:hover .ticker-track { animation-play-state: paused; }
 
 /* ===== Two-column article ===== */
 .article-grid {
@@ -373,8 +374,10 @@ body {
   padding: 22px; display: flex; flex-direction: column; gap: 14px;
   text-decoration: none; color: var(--ink);
   transition: border-color 120ms, transform 120ms;
+  cursor: pointer;
 }
 .card:hover { border-color: var(--press); }
+.card:hover .title { color: var(--press); }
 .card .meta {
   display: flex; justify-content: space-between; align-items: center;
   font-family: var(--f-label); font-weight: 700; font-size: 12px;
@@ -524,6 +527,50 @@ details[open] .case-details-icon-open { display: inline; }
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   font-family: var(--f-label); font-weight: 600; font-size: 12px;
   text-transform: uppercase; letter-spacing: 0.12em; color: var(--slug);
+}
+
+/* ===== Skip navigation ===== */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--f-label);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+.skip-nav:focus {
+  top: 0;
+}
+
+/* ===== Focus indicators ===== */
+:focus-visible {
+  outline: 2px solid var(--press);
+  outline-offset: 3px;
+}
+.btn:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 2px solid var(--press);
+  outline-offset: 3px;
+}
+.nav a:focus-visible {
+  outline: 2px solid var(--press);
+  outline-offset: 3px;
+  border-bottom-color: var(--press);
+}
+.card:focus-visible {
+  outline: 2px solid var(--press);
+  outline-offset: 2px;
+}
+.link-arrow:focus-visible {
+  outline: 2px solid var(--press);
+  outline-offset: 3px;
 }
 
 /* ===== Reveal ===== */

@@ -11,7 +11,9 @@ export const Route = createFileRoute("/work-with-me")({
       { name: "description", content: content.capabilities.meta.description },
       { property: "og:title", content: content.capabilities.meta.title },
       { property: "og:description", content: content.capabilities.meta.description },
+      { property: "og:url", content: "https://1464studios.com/work-with-me" },
     ],
+    links: [{ rel: "canonical", href: "https://1464studios.com/work-with-me" }],
   }),
   component: CapabilitiesPage,
 });
@@ -23,6 +25,7 @@ function CapabilitiesPage() {
   return (
     <div className="page page-tight">
       <Header />
+      <main id="main-content">
 
       <section>
         <div className="shell">
@@ -44,17 +47,17 @@ function CapabilitiesPage() {
         <div className="shell">
           {c.services.map((s) => (
             <div className="cap reveal" key={s.number}>
-              <aside>
+              <aside aria-label={s.title}>
                 <div className="cap-num">{s.number}</div>
                 <span className="kicker" style={{ marginTop: 12 }}>{s.category}</span>
-                <h3 className="h3" style={{ marginTop: 12 }}>{s.title}</h3>
+                <h2 className="h3" style={{ marginTop: 12 }}>{s.title}</h2>
                 <div className="vitals" style={{ marginTop: 18 }}>
                   <div className="row"><span className="k">Engagement</span><span>{s.engagement}</span></div>
                   <div className="row"><span className="k">Best for</span><span style={{ textAlign: "right" }}>{s.bestFor}</span></div>
                 </div>
               </aside>
               <div>
-                <h2 className="h2">{s.headline}</h2>
+                <h3 className="h2">{s.headline}</h3>
                 <p className="body-lg" style={{ marginTop: 20 }}>{s.description}</p>
                 <div className="cap-cols">
                   {s.helps.length > 0 && (
@@ -118,6 +121,7 @@ function CapabilitiesPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
