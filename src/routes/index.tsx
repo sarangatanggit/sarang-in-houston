@@ -49,7 +49,7 @@ function Index() {
               
               <span className="kicker">Front Page</span>
             </div>
-            <span className="byline">By {meta.author} · {meta.location}</span>
+            <span className="byline">Based in Texas</span>
           </div>
 
           <div className="hero-grid">
