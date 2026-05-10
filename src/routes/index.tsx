@@ -179,7 +179,7 @@ function Index() {
             {labsPage.caseStudies.items.map((cs, i) => (
               <Link key={cs.id} to="/projects" className="card">
                 <div className="meta">
-                  <span>{cs.id} · {cs.year}</span>
+                  <span>{cs.id}</span>
                 </div>
                 <span className="kicker" style={{ alignSelf: "flex-start" }}>{cs.category}</span>
                 <div className="title">{cs.headline}</div>
