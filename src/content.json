@@ -25,12 +25,12 @@
       },
       {
         "label": "Explore AI experiments",
-        "url": "/labs",
+        "url": "/projects",
         "style": "secondary"
       },
       {
         "label": "See how I work",
-        "url": "/capabilities",
+        "url": "/work-with-me",
         "style": "secondary"
       }
     ],
@@ -110,7 +110,7 @@
   },
   "capabilities": {
     "meta": {
-      "title": "Capabilities | Fourteen64 Studios",
+      "title": "Work With Me | Fourteen64 Studios",
       "description": "Four ways I work with operators: fractional product leadership, AI workflow consulting, rapid prototyping, and strategy advisory."
     },
     "headline": "Four ways I work with operators.",
@@ -213,8 +213,8 @@
           "style": "primary"
         },
         {
-          "label": "See the labs",
-          "url": "/labs",
+          "label": "See the projects",
+          "url": "/projects",
           "style": "secondary"
         }
       ]
@@ -222,7 +222,7 @@
   },
   "labsPage": {
     "meta": {
-      "title": "Labs | Fourteen64 Studios",
+      "title": "Projects | Fourteen64 Studios",
       "description": "Selected case studies and side projects. Applied AI work and weekend experiments."
     },
     "headline": "AI agents built for real operational work.",
