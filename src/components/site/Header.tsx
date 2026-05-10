@@ -19,8 +19,8 @@ export function Header() {
             <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "is-active" }}>
               Home
             </Link>
-            <Link to="/how-i-work" activeProps={{ className: "is-active" }}>
-              How I Work
+            <Link to="/work-with-me" activeProps={{ className: "is-active" }}>
+              Work With Me
             </Link>
             <Link to="/projects" activeProps={{ className: "is-active" }}>
               Projects
