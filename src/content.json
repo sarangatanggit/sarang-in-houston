@@ -225,15 +225,15 @@
           "context": "Services client · multi-tenant billing",
           "status": "Shipped",
           "category": "Workflow",
-          "headline": "A plain-language invoicing agent that replaced a Google Sheets ritual with a five-minute workflow.",
+          "headline": "A plain-language invoicing agent that cut billing prep by 95% and accelerated cash collection — without buying new software.",
           "role": "PM and builder, working directly with the operator generating invoices",
           "team": "Solo build, deployed into a finance ops workflow",
-          "stack": ["Claude Code", "Google Sheets", "YAML configs", "GitHub", "PDF export"],
+          "stack": ["Claude Code", "GitHub", "Google Sheets", "PDF export"],
           "problem": "There was no dedicated invoicing platform, so each invoice was hand-built in Google Sheets. Every client had different formatting, naming conventions, banking details, and billing preferences, and those rules lived in informal notes. Urgent invoice requests interrupted other work and slowed cash collection.",
-          "approach": "I structured client preferences as a versioned YAML config in GitHub so they became a real source of truth, then built a Claude Code agent that takes a plain-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config.",
-          "outcome": "Invoice prep dropped from 30 to 60 minutes down to under 5. Account managers can now generate invoices without spreadsheet expertise, billing is consistent across clients, and faster delivery improved cash collection timing without buying a billing platform.",
+          "approach": "I mapped the client billing rules before touching any automation — each client's preferences, naming conventions, and banking details needed to be a real source of truth, not informal notes. I structured these as versioned YAML configs in GitHub, then built a Claude Code agent that takes a plain-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the existing Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config so each invoice is marginally faster than the last.",
+          "outcome": "Invoice prep dropped from 30–60 minutes to under 5. Account managers generate invoices without spreadsheet expertise, billing is consistent across all clients, and faster delivery tightened cash collection timing. The decision not to purchase a dedicated billing platform saved recurring SaaS spend while achieving the same outcome.",
           "inputs": [
-            "Plain-language request such as 'invoice ABC School for April services, $24,500'",
+            "Plain-language request from any team member — e.g., 'Invoice ABC School for April services, $24,500, add a memo for spring semester wrap-up'",
             "Historical invoice examples for tone and structure",
             "Google Sheets invoice template",
             "Per-client YAML config with banking, naming, and formatting rules"
@@ -243,7 +243,8 @@
             "Apply invoice numbering and filename conventions",
             "Populate banking, addresses, and billing contacts from config",
             "Structure line items per client formatting rules",
-            "Prompt only for missing information, then persist new details to config"
+            "Prompt only when something is genuinely missing — don't interrupt for details already in config",
+            "Write confirmed new decisions back to the YAML config so the next invoice requires less input"
           ],
           "outputs": [
             "Completed invoice in Google Sheets",
@@ -251,10 +252,10 @@
             "Updated client configuration committed back to GitHub"
           ],
           "metrics": [
-            { "value": "−95%", "label": "Reduction in invoice preparation time" },
-            { "value": "<1 min", "label": "Per invoice" },
-            { "value": "$0", "label": "New SaaS spend" },
-            { "value": "1", "label": "Source of truth for billing rules" }
+            { "value": "−95%", "label": "Invoice prep time" },
+            { "value": "<5 min", "label": "End-to-end per invoice" },
+            { "value": "$0", "label": "New tooling cost" },
+            { "value": "1", "label": "Source of truth for all client billing rules" }
           ]
         },
         {
