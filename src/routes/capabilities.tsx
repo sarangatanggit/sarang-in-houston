@@ -34,7 +34,7 @@ function CapabilitiesPage() {
             <span className="byline">{c.services.length} Services</span>
           </div>
           <h1 className="h-display reveal">{c.headline}</h1>
-          <p className="deck reveal" style={{ marginTop: 24, maxWidth: "60ch" }}>{c.subhead}</p>
+          <p className="deck reveal" style={{ marginTop: 24 }}>{c.subhead}</p>
         </div>
       </section>
 
@@ -93,7 +93,7 @@ function CapabilitiesPage() {
             </div>
           </div>
           <h2 className="h1 reveal">{c.closingPrinciple}</h2>
-          <p className="body-lg reveal" style={{ marginTop: 24, maxWidth: "70ch" }}>{c.closingBody}</p>
+          <p className="body-lg reveal" style={{ marginTop: 24 }}>{c.closingBody}</p>
         </div>
       </section>
 
