@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "Fourteen64 Studios",
-    "tagline": "AI-native product leadership",
-    "description": "Fourteen64 Studios showcases Sarang Patel's AI workflow agent development and case studies.",
+    "tagline": "Builder. Operator. Product leader.",
+    "description": "Fourteen64 Studios is Sarang Patel's product practice: fractional PM leadership for teams that build with AI, not just talk about it.",
     "author": "Sarang Patel",
     "email": "sarang@1464studios.com",
     "location": "Houston, TX",
@@ -13,22 +13,22 @@
     "availability": "Available · Q3"
   },
   "hero": {
-    "eyebrow": "Sarang Patel · Fourteen64 Studios · Product, AI, Operations",
-    "headline": "Build AI-native products, systems and workflows that move faster.",
-    "practiceBlurb": "Product leadership for startups and growth-stage teams making the shift from traditional software to AI-powered experiences.",
-    "approachBlurb": "I help founders and teams find high-leverage opportunities across product, operations, and AI enablement, including workflow automation, internal tooling, and customer-facing AI experiences.",
+    "eyebrow": "Sarang Patel · Fourteen64 Studios · Builder · Operator · Product",
+    "headline": "The PM who builds. Ship code, automate operations, lead with leverage.",
+    "practiceBlurb": "Product leadership for founders and operators who need a builder, not a coordinator. I work embedded, ship real systems, and help teams move faster by doing less of the wrong things.",
+    "approachBlurb": "The 'information mover' PM is being automated out. What's left is system-level judgment, hands-on building, and the willingness to redesign how the team operates, not just manage the roadmap. That's what I do.",
     "ctas": [
       { "label": "Book a strategy call", "url": "https://book.vimcal.com/p/sarangpatel/30mins", "style": "primary" },
       { "label": "Explore AI experiments", "url": "/labs", "style": "secondary" },
       { "label": "See how I work", "url": "/capabilities", "style": "secondary" }
     ],
-    "ticker": ["Ship faster", "Reduce operational drag", "Prototype AI-enabled products", "Improve customer workflows", "Align product strategy with business outcomes"]
+    "ticker": ["Ship code, not slides", "Automate your own role first", "Build with system-level judgment", "Reduce operational drag", "From coordinator to builder"]
   },
   "experience": {
     "companies": ["CSID", "Experian", "Hello Alice", "Fintech", "B2B SaaS", "Consumer"]
   },
   "focus": {
-    "headline": "AI-forward product leadership for modern teams.",
+    "headline": "For teams ready to build, not just coordinate.",
     "areas": [
       "AI-assisted workflows",
       "Internal tooling",
@@ -39,15 +39,15 @@
       "Experimentation frameworks",
       "Customer experience modernization"
     ],
-    "philosophy": "The companies that win in the next decade won't simply use AI. They'll redesign how decisions get made, how teams operate, how software gets built, and how customers experience value. I work with startups and operators to find where AI creates real leverage, not noise."
+    "philosophy": "The next 12 to 24 months will separate teams that build from teams that coordinate. The coordinators are being replaced: 30,000 shed, 8,000 rehired AI-first. The builders who stayed close to the craft, who automate their own roles before automating anyone else's, are the ones with leverage. I work on that side of the line."
   },
   "about": {
-    "headline": "Twelve years in the messy middle.",
+    "headline": "Twelve years building. Not managing. Building.",
     "name": "Sarang Patel",
     "role": "Founder · Operator",
     "location": "Houston, TX",
     "tenure": "12+ yrs",
-    "bio": "I've spent the last 12+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution.\n\nLately, I've focused on how AI can reshape product development and operations, not as a magic wand but as a real tool for speed, insight, and leverage."
+    "bio": "I've spent the last 12+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution.\n\nLately, I've gone deep on what it means to be a PM who actually builds: writing agents, automating workflows I used to manage by hand, shipping tools that create real leverage. The profession is splitting. Information movers are out. Builders with system-level judgment are in. I'm on that side."
   },
   "labs": {
     "headline": "Applied AI experiments and product systems.",
@@ -60,8 +60,8 @@
     ]
   },
   "contact": {
-    "headline": "Looking to modernize how your team builds and operates?",
-    "subhead": "Whether you're exploring AI adoption, refining product strategy, or improving operational leverage, I help teams move from ideas to execution quickly.",
+    "headline": "Ready to stop coordinating and start building?",
+    "subhead": "Whether you're a founder who needs a PM that ships real things, or an operator who's tired of AI hype without working systems, I help teams move from ideas to execution. Quickly. Without the ceremony.",
     "responseTime": "Within 24 hours, weekdays."
   },
 
@@ -105,7 +105,7 @@
         "engagement": "4 to 10 weeks, sprint format",
         "bestFor": "Ops-heavy SaaS, CX teams, internal platforms",
         "headline": "Most companies are layering AI onto broken workflows. I help redesign the workflow first.",
-        "description": "We map the operational system from the ground up: where humans add judgment, where software belongs, where automation creates leverage. Then we introduce practical AI in the seams. The goal is not replacing people. The goal is reducing friction and increasing leverage.",
+        "description": "I map the operational system from the ground up: where humans add judgment, where software belongs, where automation creates leverage. Then I introduce practical AI in the seams. The goal is not replacing people. The goal is reducing friction and increasing leverage.",
         "helps": [
           "Internal AI copilots",
           "Documentation systems",
@@ -125,7 +125,7 @@
         "engagement": "1 to 4 weeks, per concept",
         "bestFor": "Founders and PMs validating new directions",
         "headline": "From idea to working proof-of-concept in days instead of months.",
-        "description": "Using modern AI tooling, no-code systems, and lightweight engineering workflows, I help teams validate concepts quickly before committing significant resources. The output is something you can put in front of real users, not a slide deck.",
+        "description": "Using modern AI tooling and lightweight agentic workflows, I help teams validate concepts quickly before committing significant resources. The output is something you can put in front of real users, not a slide deck.",
         "helps": [
           "AI-enabled product concepts",
           "MVP workflows",
@@ -145,7 +145,7 @@
         "engagement": "Monthly, ongoing retainer",
         "bestFor": "Founders and CPOs navigating ambiguity",
         "headline": "A pragmatic operator perspective grounded in execution, not just frameworks.",
-        "description": "For founders and executives navigating product ambiguity, organizational scaling, or platform evolution. We work through real decisions, not abstract slides. The kind of conversations that shape what your team ships next quarter.",
+        "description": "For founders and executives navigating product ambiguity, organizational scaling, or platform evolution. I work through real decisions, not abstract slides. The kind of conversations that shape what your team ships next quarter.",
         "helps": [
           "Product-market fit",
           "Prioritization",
@@ -160,9 +160,9 @@
       }
     ],
     "closingPrinciple": "Technology is only useful if it improves decisions and execution.",
-    "closingBody": "AI accelerates teams, but only when paired with strong systems, thoughtful strategy, and disciplined execution. The future belongs to organizations that learn faster, iterate faster, and reduce unnecessary complexity.",
+    "closingBody": "AI accelerates teams, but only when paired with strong systems and disciplined execution. The leverage is real. So is the work required to get there.",
     "closingCta": {
-      "question": "Where would AI create the most leverage on your team?",
+      "question": "Ready to stop coordinating and start building?",
       "links": [
         { "label": "Book a strategy call", "url": "https://book.vimcal.com/p/sarangpatel/30mins", "style": "primary" },
         { "label": "See the labs", "url": "/labs", "style": "secondary" }
