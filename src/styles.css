@@ -153,7 +153,7 @@ body {
   .alert-banner { font-size: 11px; padding: 7px 12px; letter-spacing: 0.1em; }
   .alert-banner .star { margin: 0 6px; }
   .masthead-inner {
-    height: auto; padding: 14px 0; gap: 10px;
+    height: auto; padding-block: 14px; gap: 10px;
     flex-direction: column; align-items: flex-start;
   }
   .brand { font-size: 18px; }
