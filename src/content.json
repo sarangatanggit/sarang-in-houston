@@ -264,13 +264,13 @@
           "context": "White-glove onboarding for a payouts platform",
           "status": "Shipped",
           "category": "Onboarding",
-          "headline": "An extraction agent that turned 100+ comp agreements into 3,000+ payout rows ready for import.",
+          "headline": "An extraction agent that turned 100+ comp agreements into 3,000+ platform-ready payout rows — and laid the data model for self-service onboarding.",
           "role": "PM and builder, partnered with the onboarding team",
           "team": "Solo build, deployed into a client onboarding squad",
-          "stack": ["Claude Cowork", "Claude", "GitHub", "PDF, Word, Excel ingestion", "Platform import pipeline"],
+          "stack": ["Claude", "GitHub", "PDF / Word / Excel", "CSV/XLSX import pipeline"],
           "problem": "White-glove onboarding required reviewing 100+ contracts, offer letters, and comp schedules per client and converting them into a strict import spreadsheet. The work was repetitive and error-prone, schedules varied wildly (one-time, monthly, custom dates, ad hoc bonuses), and slow prep delayed client go-live and first payouts.",
-          "approach": "I encoded the platform's import rules and payout-expansion logic so the agent could reason about them, then built a Claude Cowork agent that ingests a folder of mixed documents, extracts member and compensation details, expands recurring payments into one row per payout event, and flags ambiguous or conflicting data instead of guessing. Reviewers shifted from data entry to exception handling.",
-          "outcome": "Onboarding prep collapsed from multiple days to a few hours. Manual entry errors dropped sharply, time to first payout shortened, and the team's role moved up the value chain from typing to judgment on flagged exceptions.",
+          "approach": "Before writing any prompts, I encoded the platform's import schema, payout-expansion rules, and validation requirements so the agent could reason about them accurately — getting these rules wrong meant incorrect payouts for real people. The agent ingests a folder of mixed documents, extracts member details and comp terms, classifies each payment type, expands recurring schedules into one row per payout event, and flags ambiguous or conflicting data instead of guessing. The design kept humans in the loop for exceptions, not routine entry. The same encoded rules later became the foundation for the platform's self-service onboarding logic.",
+          "outcome": "Onboarding prep collapsed from multiple days to a few hours per client. Error rates dropped as the agent flagged ambiguities rather than guessing. Time to first payout shortened, and the team's role shifted from data entry to judgment on flagged exceptions — a meaningful step up the value chain. The encoded rules and data model built for this agent later informed the platform's self-service onboarding design.",
           "inputs": [
             "Folder of comp documents (PDF, Word, Excel)",
             "Platform import template with strict schema",
@@ -287,13 +287,14 @@
           "outputs": [
             "Structured CSV/XLSX import file",
             "Exception report highlighting discrepancies",
-            "Summary of assumptions requiring confirmation"
+            "Summary of assumptions requiring confirmation",
+            "Encoded payout rules and data model that informed the platform's self-service onboarding design"
           ],
           "metrics": [
-            { "value": "Days → hours", "label": "Onboarding prep" },
-            { "value": "3,000+", "label": "Payout rows generated" },
-            { "value": "100+", "label": "Docs per batch" },
-            { "value": "Exceptions", "label": "New reviewer focus" }
+            { "value": "Days → hours", "label": "Onboarding prep per client" },
+            { "value": "3,000+", "label": "Payout rows per batch" },
+            { "value": "100+", "label": "Documents ingested per client" },
+            { "value": "Exceptions only", "label": "Reviewer focus post-automation" }
           ]
         }
       ]
