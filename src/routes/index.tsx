@@ -144,7 +144,7 @@ function Index() {
               <span className="kicker">Background</span>
             </div>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "18ch" }}>{about.headline}</h2>
+          <h2 className="h1 reveal">{about.headline}</h2>
 
           <div className="article-grid" style={{ marginTop: 40 }}>
             <div className="reveal">
