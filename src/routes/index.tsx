@@ -112,7 +112,7 @@ function Index() {
               <span className="kicker">What I Do</span>
             </div>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "16ch" }}>{focus.headline}</h2>
+          <h2 className="h1 reveal">{focus.headline}</h2>
 
           <div className="article-grid" style={{ marginTop: 40 }}>
             <div className="reveal">
@@ -144,7 +144,7 @@ function Index() {
               <span className="kicker">Background</span>
             </div>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "18ch" }}>{about.headline}</h2>
+          <h2 className="h1 reveal">{about.headline}</h2>
 
           <div className="article-grid" style={{ marginTop: 40 }}>
             <div className="reveal">
@@ -176,7 +176,7 @@ function Index() {
             </div>
             <Link to="/labs" className="link-arrow">View all <span aria-hidden="true">→</span></Link>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "20ch" }}>{labs.headline}</h2>
+          <h2 className="h1 reveal">{labs.headline}</h2>
           <p className="deck reveal" style={{ marginTop: 18, maxWidth: "60ch" }}>{labs.description}</p>
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
@@ -205,7 +205,7 @@ function Index() {
               <span className="kicker">Engage</span>
             </div>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "20ch" }}>{contact.headline}</h2>
+          <h2 className="h1 reveal">{contact.headline}</h2>
 
           <div className="article-grid" style={{ marginTop: 40 }}>
             <div className="reveal">

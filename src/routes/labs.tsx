@@ -49,7 +49,7 @@ function LabsPage() {
               <span className="kicker">{lp.caseStudies.sectionLabel}</span>
             </div>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "20ch" }}>{lp.caseStudies.sectionHeadline}</h2>
+          <h2 className="h1 reveal">{lp.caseStudies.sectionHeadline}</h2>
 
           <div style={{ marginTop: 40 }}>
             {lp.caseStudies.items.map((cs, idx) => (
@@ -62,7 +62,7 @@ function LabsPage() {
                   <span className="kicker">{cs.category}</span>
                 </div>
 
-                <h3 className="h2" style={{ marginTop: 24, maxWidth: "32ch" }}>
+                <h3 className="h2" style={{ marginTop: 24 }}>
                   {idx === 0 && <span style={{ color: "var(--press)" }}>★ </span>}
                   {cs.headline}
                 </h3>
@@ -137,7 +137,7 @@ function LabsPage() {
               <span className="kicker">{lp.sideProjects.sectionLabel}</span>
             </div>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "20ch" }}>{lp.sideProjects.sectionHeadline}</h2>
+          <h2 className="h1 reveal">{lp.sideProjects.sectionHeadline}</h2>
           <p className="deck reveal" style={{ marginTop: 18, maxWidth: "60ch" }}>{lp.sideProjects.description}</p>
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
