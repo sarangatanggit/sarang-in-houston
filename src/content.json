@@ -43,7 +43,16 @@
     ]
   },
   "experience": {
-    "companies": ["CSID", "Experian", "Hello Alice", "Scout", "Fintech", "B2B SaaS", "Consumer"]
+    "companies": [
+      { "name": "CSID (Experian)", "url": "https://www.experianplc.com/newsroom/press-releases/2016/definitive-agreement-to-acquire-csidentity-corporation?intcmp=Insightsblog-051116-experian-acquires-csid" },
+      { "name": "Hello Alice", "url": "https://helloalice.com/" },
+      { "name": "Scout", "url": "https://www.scout-financial.com/" },
+      { "name": "Charles Schwab", "url": "https://www.schwab.com/" },
+      { "name": "Jackrabbit Mobile", "url": "https://www.jackrabbitmobile.com/" },
+      { "name": "Fintech", "url": null },
+      { "name": "B2B SaaS", "url": null },
+      { "name": "SMB", "url": null }
+    ]
   },
   "focus": {
     "headline": "For teams ready to build, not just coordinate.",
