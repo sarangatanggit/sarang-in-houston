@@ -225,15 +225,15 @@
           "context": "Services client · multi-tenant billing",
           "status": "Shipped",
           "category": "Workflow",
-          "headline": "A plain-language invoicing agent that cut billing prep by 95% and accelerated cash collection without buying new software.",
+          "headline": "A natural-language invoicing agent that cut billing prep by 95% and accelerated cash collection without buying new software.",
           "role": "PM and builder, working directly with the operator generating invoices",
           "team": "Solo build, deployed into a finance ops workflow",
           "stack": ["Claude Code", "GitHub", "Google Sheets", "PDF export"],
           "problem": "There was no dedicated invoicing platform, so each invoice was hand-built in Google Sheets. Every client had different formatting, naming conventions, banking details, and billing preferences, and those rules lived in informal notes. Urgent invoice requests interrupted other work and slowed cash collection.",
-          "approach": "I mapped the client billing rules before touching any automation. Each client's preferences, naming conventions, and banking details needed to be a real source of truth, not informal notes. I structured these as versioned YAML configs in GitHub, then built a Claude Code agent that takes a plain-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the existing Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config so each invoice is marginally faster than the last.",
+          "approach": "I mapped the client billing rules before touching any automation. Each client's preferences, naming conventions, and banking details needed to be a real source of truth, not informal notes. I structured these as versioned YAML configs in GitHub, then built a Claude Code agent that takes a natural-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the existing Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config so each invoice is marginally faster than the last.",
           "outcome": "Invoice prep dropped from 30–60 minutes to under 5. Account managers generate invoices without spreadsheet expertise, billing is consistent across all clients, and faster delivery tightened cash collection timing. The decision not to purchase a dedicated billing platform saved recurring SaaS spend while achieving the same outcome.",
           "inputs": [
-            "Plain-language request from any team member, for example: 'Invoice ABC School for April services, $24,500, add a memo for spring semester wrap-up'",
+            "Natural-language request from any team member, for example: 'Invoice ABC School for April services, $24,500, add a memo for spring semester wrap-up'",
             "Historical invoice examples for tone and structure",
             "Google Sheets invoice template",
             "Per-client YAML config with banking, naming, and formatting rules"
