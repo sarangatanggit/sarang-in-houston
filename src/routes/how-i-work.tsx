@@ -81,7 +81,7 @@ function CapabilitiesPage() {
       </section>
 
       <div className="shell">
-        <div className="ornament"></div>
+        <div className="ornament" aria-hidden="true"><span className="star">★</span></div>
       </div>
 
       <section>
