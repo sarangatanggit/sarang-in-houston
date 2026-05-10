@@ -422,7 +422,7 @@ body {
   margin-top: 28px; border-top: 0.5px solid var(--ink);
 }
 .case-details-summary {
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; align-items: center; gap: 10px;
   padding: 12px 0; cursor: pointer; list-style: none;
   font-family: var(--f-label); font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.12em;
@@ -430,8 +430,16 @@ body {
   user-select: none;
 }
 .case-details-summary::-webkit-details-marker { display: none; }
-.case-details-chevron { transition: transform 0.2s ease; }
-details[open] .case-details-chevron { transform: rotate(180deg); }
+.case-details-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; flex-shrink: 0;
+  border: 1px solid currentColor; border-radius: 2px;
+  font-size: 14px; line-height: 1; font-weight: 400;
+  letter-spacing: 0; font-family: var(--f-body);
+}
+.case-details-icon-open { display: none; }
+details[open] .case-details-icon-closed { display: none; }
+details[open] .case-details-icon-open { display: inline; }
 .case-details .case-grid { margin-top: 16px; padding-bottom: 4px; }
 .case-stats {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;

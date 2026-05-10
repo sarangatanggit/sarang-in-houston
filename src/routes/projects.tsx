@@ -104,8 +104,11 @@ function LabsPage() {
 
                 <details className="case-details">
                   <summary className="case-details-summary">
-                    <span>Inputs · Decision logic · Outputs</span>
-                    <span className="case-details-chevron" aria-hidden="true">↓</span>
+                    <span className="case-details-toggle" aria-hidden="true">
+                      <span className="case-details-icon-closed">+</span>
+                      <span className="case-details-icon-open">−</span>
+                    </span>
+                    <span>Design breakdown</span>
                   </summary>
                   <div className="case-grid">
                     <div>
