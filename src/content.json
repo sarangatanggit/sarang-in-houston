@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Fourteen64 Studios",
-    "tagline": "Builder. Operator. Product leader.",
+    "tagline": "Builder. Operator. Product leader",
     "description": "Fourteen64 Studios is Sarang Patel's product practice: fractional PM leadership for teams that build with AI, not just talk about it.",
     "author": "Sarang Patel",
     "email": "sarang@1464studios.com",
@@ -10,7 +10,7 @@
     "established": "2024",
     "bookingUrl": "https://book.vimcal.com/p/sarangpatel/30mins",
     "linkedinUrl": "https://www.linkedin.com/in/sarangpatel1/",
-    "availability": "Available · Q3"
+    "availability": "Available · Q2"
   },
   "hero": {
     "eyebrow": "Sarang Patel · Fourteen64 Studios · Builder · Operator · Product",
@@ -25,7 +25,7 @@
     "ticker": ["Ship code, not slides", "Automate your own role first", "Build with system-level judgment", "Reduce operational drag", "From coordinator to builder"]
   },
   "experience": {
-    "companies": ["CSID", "Experian", "Hello Alice", "Fintech", "B2B SaaS", "Consumer"]
+    "companies": ["CSID", "Experian", "Hello Alice", "Scout", "Fintech", "B2B SaaS", "Consumer"]
   },
   "focus": {
     "headline": "For teams ready to build, not just coordinate.",
@@ -44,7 +44,7 @@
   "about": {
     "headline": "Twelve years building. Not managing. Building.",
     "name": "Sarang Patel",
-    "role": "Founder · Operator",
+    "role": "Product · Operator",
     "location": "Houston, TX",
     "tenure": "12+ yrs",
     "bio": "I've spent the last 12+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution.\n\nLately, I've gone deep on what it means to be a PM who actually builds: writing agents, automating workflows I used to manage by hand, shipping tools that create real leverage. The profession is splitting. Information movers are out. Builders with system-level judgment are in. I'm on that side."
