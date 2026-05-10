@@ -63,7 +63,7 @@ function LabsPage() {
                 </div>
 
                 <h3 className="h2" style={{ marginTop: 24 }}>
-                  {idx === 0 && <span style={{ color: "var(--press)" }}>★ </span>}
+                  
                   {cs.headline}
                 </h3>
 
