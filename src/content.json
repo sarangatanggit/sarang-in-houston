@@ -229,10 +229,10 @@
     "subhead": "I build AI-powered workflow agents that automate repetitive operational work, improve decision-making, and integrate with real business systems. Each project highlights how I identified a manual process, designed the automation logic, and shipped a working solution using modern tools like Claude, OpenAI, n8n, APIs, and dashboards.",
     "caseStudies": {
       "sectionLabel": "Primary · Case studies",
-      "sectionHeadline": "Three engagements worth pointing at.",
+      "sectionHeadline": "Selected client engagements.",
       "items": [
         {
-          "id": "CASE-002",
+          "id": "01",
           "year": "2025",
           "context": "Services client · multi-tenant billing",
           "status": "",
@@ -288,7 +288,7 @@
           ]
         },
         {
-          "id": "CASE-003",
+          "id": "02",
           "year": "2025",
           "context": "White-glove onboarding for a payouts platform",
           "status": "",
@@ -344,7 +344,7 @@
           ]
         },
         {
-          "id": "CASE-001",
+          "id": "03",
           "year": "2025",
           "context": "Internal · Fourteen64 Studios",
           "status": "",

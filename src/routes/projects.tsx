@@ -61,7 +61,6 @@ function LabsPage() {
               <article className="case reveal" id={cs.id} key={cs.id}>
                 <div className="case-meta-row">
                   <span className="pill">{cs.id}</span>
-                  <span>{cs.year}</span>
                   <span style={{ color: "var(--slug)" }}>{cs.context}</span>
                   <span className="kicker">{cs.category}</span>
                 </div>
