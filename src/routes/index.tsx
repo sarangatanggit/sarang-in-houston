@@ -31,7 +31,7 @@ function CTA({ label, url, style }: { label: string; url: string; style: string 
 
 function Index() {
   useReveal();
-  const { meta, hero, experience, focus, about, labs, contact } = content;
+  const { meta, hero, experience, focus, about, labs, labsPage, contact } = content;
 
   return (
     <div className="page">
@@ -176,14 +176,14 @@ function Index() {
           <p className="deck reveal" style={{ marginTop: 18, maxWidth: "60ch" }}>{labs.description}</p>
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
-            {labs.experiments.map((x, i) => (
-              <Link key={x.id} to="/labs" className={`card ${i === 0 ? "featured" : ""}`}>
+            {labsPage.caseStudies.items.map((cs, i) => (
+              <Link key={cs.id} to="/labs" className={`card ${i === 0 ? "featured" : ""}`}>
                 <div className="meta">
-                  <span>{x.id} · {x.date}</span>
-                  <span style={{ color: "var(--press)" }}>{x.status}</span>
+                  <span>{cs.id} · {cs.year}</span>
+                  <span style={{ color: "var(--press)" }}>{cs.status}</span>
                 </div>
-                <span className="kicker" style={{ alignSelf: "flex-start" }}>{x.category}</span>
-                <div className="title">{x.title}</div>
+                <span className="kicker" style={{ alignSelf: "flex-start" }}>{cs.category}</span>
+                <div className="title">{cs.headline}</div>
               </Link>
             ))}
           </div>
