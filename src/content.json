@@ -232,7 +232,7 @@
       "sectionHeadline": "Selected client engagements.",
       "items": [
         {
-          "id": "CASE-002",
+          "id": "01",
           "year": "2025",
           "context": "Services client · multi-tenant billing",
           "status": "",
@@ -288,7 +288,7 @@
           ]
         },
         {
-          "id": "CASE-003",
+          "id": "02",
           "year": "2025",
           "context": "White-glove onboarding for a payouts platform",
           "status": "",
@@ -344,7 +344,7 @@
           ]
         },
         {
-          "id": "CASE-001",
+          "id": "03",
           "year": "2025",
           "context": "Internal · Fourteen64 Studios",
           "status": "",
