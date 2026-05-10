@@ -18,14 +18,40 @@
     "practiceBlurb": "Product leadership for founders and operators who need a builder, not a coordinator. I work embedded, ship real systems, and help teams move faster by doing less of the wrong things.",
     "approachBlurb": "The 'information mover' PM is being automated out. What's left is system-level judgment, hands-on building, and the willingness to redesign how the team operates, not just manage the roadmap. That's what I do.",
     "ctas": [
-      { "label": "Book a strategy call", "url": "https://book.vimcal.com/p/sarangpatel/30mins", "style": "primary" },
-      { "label": "Explore AI experiments", "url": "/labs", "style": "secondary" },
-      { "label": "See how I work", "url": "/capabilities", "style": "secondary" }
+      {
+        "label": "Book a strategy call",
+        "url": "https://book.vimcal.com/p/sarangpatel/30mins",
+        "style": "primary"
+      },
+      {
+        "label": "Explore AI experiments",
+        "url": "/labs",
+        "style": "secondary"
+      },
+      {
+        "label": "See how I work",
+        "url": "/capabilities",
+        "style": "secondary"
+      }
     ],
-    "ticker": ["Ship code, not slides", "Automate your own role first", "Build with system-level judgment", "Reduce operational drag", "From coordinator to builder"]
+    "ticker": [
+      "Ship code, not slides",
+      "Automate your own role first",
+      "Build with system-level judgment",
+      "Reduce operational drag",
+      "From coordinator to builder"
+    ]
   },
   "experience": {
-    "companies": ["CSID", "Experian", "Hello Alice", "Scout", "Fintech", "B2B SaaS", "Consumer"]
+    "companies": [
+      "CSID",
+      "Experian",
+      "Hello Alice",
+      "Scout",
+      "Fintech",
+      "B2B SaaS",
+      "Consumer"
+    ]
   },
   "focus": {
     "headline": "For teams ready to build, not just coordinate.",
@@ -54,9 +80,27 @@
     "subhead": "Not trend-chasing. Practical implementation.",
     "description": "Rapid prototypes, workflow experiments, internal tooling concepts, and AI-assisted product systems built to solve real business problems.",
     "experiments": [
-      { "id": "L-001", "date": "2025-08", "category": "Internal Copilot", "title": "Sales enablement agent for a B2B fintech.", "status": "complete" },
-      { "id": "L-002", "date": "2025-09", "category": "Workflow", "title": "Doc-aware research synthesis pipeline.", "status": "complete" },
-      { "id": "L-003", "date": "2025-11", "category": "Onboarding", "title": "AI-assisted onboarding for grants platform.", "status": "complete" }
+      {
+        "id": "L-001",
+        "date": "2025-08",
+        "category": "Internal Copilot",
+        "title": "Sales enablement agent for a B2B fintech.",
+        "status": "complete"
+      },
+      {
+        "id": "L-002",
+        "date": "2025-09",
+        "category": "Workflow",
+        "title": "Doc-aware research synthesis pipeline.",
+        "status": "complete"
+      },
+      {
+        "id": "L-003",
+        "date": "2025-11",
+        "category": "Onboarding",
+        "title": "AI-assisted onboarding for grants platform.",
+        "status": "complete"
+      }
     ]
   },
   "contact": {
@@ -64,7 +108,6 @@
     "subhead": "Whether you're a founder who needs a PM that ships real things, or an operator who's tired of AI hype without working systems, I help teams move from ideas to execution. Quickly. Without the ceremony.",
     "responseTime": "Within 24 hours, weekdays."
   },
-
   "capabilities": {
     "meta": {
       "title": "Capabilities | Fourteen64 Studios",
@@ -164,12 +207,19 @@
     "closingCta": {
       "question": "Ready to stop coordinating and start building?",
       "links": [
-        { "label": "Book a strategy call", "url": "https://book.vimcal.com/p/sarangpatel/30mins", "style": "primary" },
-        { "label": "See the labs", "url": "/labs", "style": "secondary" }
+        {
+          "label": "Book a strategy call",
+          "url": "https://book.vimcal.com/p/sarangpatel/30mins",
+          "style": "primary"
+        },
+        {
+          "label": "See the labs",
+          "url": "/labs",
+          "style": "secondary"
+        }
       ]
     }
   },
-
   "labsPage": {
     "meta": {
       "title": "Labs | Fourteen64 Studios",
@@ -182,44 +232,6 @@
       "sectionHeadline": "Three engagements worth pointing at.",
       "items": [
         {
-          "id": "CASE-001",
-          "year": "2025",
-          "context": "Internal · Fourteen64 Studios",
-          "status": "Shipped",
-          "category": "Internal Copilot",
-          "headline": "An AI runbook generator that turned ad hoc Loom walkthroughs into structured Notion docs, preserving not just what the product does but why.",
-          "role": "PM, team lead, and builder of the agent workflow",
-          "team": "Solo build, validated with new hires",
-          "stack": ["Claude Code", "Notion", "GitHub", "Loom"],
-          "problem": "New hires were ramping on the product through ad hoc Loom recordings and scattered Notion pages. Critical context lived in one person's head, videos went stale fast, and existing docs explained what the product did but never why it worked that way.",
-          "approach": "I mapped the actual onboarding flow before automating anything. That meant understanding what questions new hires actually asked, where context was missing, and why existing docs kept going stale. Then I built a Claude Code skill that ingests a Loom transcript, the relevant Notion pages, and the linked GitHub repo, and produces a structured runbook covering product behavior, decision rationale, and code references. The agent merges new context into existing docs instead of overwriting them, so institutional knowledge compounds rather than resets with each update.",
-          "outcome": "Onboarding repetition dropped by more than 80%. New hires answer their own questions from runbooks instead of pinging me on Slack, and decision rationale is preserved alongside implementation details as institutional knowledge that survives personnel changes.",
-          "inputs": [
-            "Loom transcript of a product walkthrough",
-            "New and existing Notion documentation",
-            "Source code from linked GitHub repo",
-            "Structured prompt skill encoding what to extract, how to merge, and what to prioritize"
-          ],
-          "decisionLogic": [
-            "Extract product concepts, workflows, and decision rationale from the transcript",
-            "Cross reference implementation details in the codebase",
-            "Merge findings with existing documentation instead of duplicating it",
-            "Structure output to capture decision rationale alongside implementation, specifically the context that disappears when knowledge only lives in someone's head"
-          ],
-          "outputs": [
-            "Step by step product runbooks in Notion",
-            "Architecture and workflow explanations",
-            "Operational notes with linked code references",
-            "FAQ section seeded from real questions"
-          ],
-          "metrics": [
-            { "value": "80%", "label": "Reduction in onboarding repetition" },
-            { "value": "24/7", "label": "Self-serve access, no Slack required" },
-            { "value": "3", "label": "Systems unified into one runbook workflow" },
-            { "value": "1", "label": "Reusable skill, works across any product or codebase" }
-          ]
-        },
-        {
           "id": "CASE-002",
           "year": "2025",
           "context": "Services client · multi-tenant billing",
@@ -228,7 +240,12 @@
           "headline": "A natural-language invoicing agent that cut billing prep by 95% and accelerated cash collection without buying new software.",
           "role": "PM and builder, working directly with AP/AR team",
           "team": "Solo build, deployed into a finance ops workflow",
-          "stack": ["Claude Code", "GitHub", "Google Sheets", "PDF export"],
+          "stack": [
+            "Claude Code",
+            "GitHub",
+            "Google Sheets",
+            "PDF export"
+          ],
           "problem": "There was no dedicated invoicing platform, so each invoice was hand-built in Google Sheets. Every client had different formatting, naming conventions, banking details, and billing preferences, and those rules lived in informal notes. Urgent invoice requests interrupted other work and slowed cash collection.",
           "approach": "I mapped the client billing rules before touching any automation. Each client's preferences, naming conventions, and banking details needed to be a real source of truth, not informal notes. I structured these as versioned YAML configs in GitHub, then built a Claude Code agent that takes a natural-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the existing Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config so each invoice is marginally faster than the last.",
           "outcome": "Invoice prep dropped from 10 minutes to seconds. Account managers generate invoices without spreadsheet expertise, billing is consistent across all clients, and faster delivery tightened cash collection timing. The decision not to purchase a dedicated billing platform saved recurring SaaS spend while achieving the same outcome.",
@@ -252,10 +269,22 @@
             "Updated client configuration committed back to GitHub"
           ],
           "metrics": [
-            { "value": "95%", "label": "Reduction in invoice prep time" },
-            { "value": "<1 min", "label": "End-to-end per invoice" },
-            { "value": "0", "label": "Dollars spent on new tools" },
-            { "value": "1", "label": "Source of truth for all client billing rules" }
+            {
+              "value": "95%",
+              "label": "Reduction in invoice prep time"
+            },
+            {
+              "value": "<1 min",
+              "label": "End-to-end per invoice"
+            },
+            {
+              "value": "0",
+              "label": "Dollars spent on new tools"
+            },
+            {
+              "value": "1",
+              "label": "Source of truth for all client billing rules"
+            }
           ]
         },
         {
@@ -267,7 +296,12 @@
           "headline": "An extraction agent that turned 100+ legal documents into 1,200+ platform-ready payout rows and laid the data model for self-service onboarding.",
           "role": "PM and builder, partnered with the account managers",
           "team": "Solo build, deployed into a client onboarding squad",
-          "stack": ["Claude Cowork", "GitHub", "PDF / Word / Excel", "CSV/XLSX import pipeline"],
+          "stack": [
+            "Claude Cowork",
+            "GitHub",
+            "PDF / Word / Excel",
+            "CSV/XLSX import pipeline"
+          ],
           "problem": "White-glove onboarding required reviewing 100+ contracts, offer letters, and comp schedules per client and converting them into a strict import spreadsheet. The work was repetitive and error-prone, schedules varied wildly (one-time, monthly, custom dates, ad hoc bonuses), and slow prep delayed client go-live and first payouts.",
           "approach": "Before writing any prompts, I encoded the platform's import schema, payout-expansion rules, and validation requirements so the agent could reason about them accurately. Getting these rules wrong meant incorrect payouts for real people. The agent ingests a folder of mixed documents, extracts member details and comp terms, classifies each payment type, expands recurring schedules into one row per payout event, and flags ambiguous or conflicting data instead of guessing. The design kept humans in the loop for exceptions, not routine entry. The same encoded rules later became the foundation for the platform's self-service onboarding logic.",
           "outcome": "Onboarding prep collapsed from multiple days to a few hours per client. Error rates dropped as the agent flagged ambiguities rather than guessing. Time to first payout shortened, and the team's role shifted from data entry to judgment on flagged exceptions, a meaningful step up the value chain. The encoded rules and data model built for this agent later informed the platform's self-service onboarding design.",
@@ -291,10 +325,77 @@
             "Encoded payout rules and data model that informed the platform's self-service onboarding design"
           ],
           "metrics": [
-            { "value": "Days → hours", "label": "Onboarding prep per client" },
-            { "value": "1,200+", "label": "Payout rows per batch" },
-            { "value": "100+", "label": "Documents ingested per client" },
-            { "value": "Exceptions only", "label": "Reviewer focus post-automation" }
+            {
+              "value": "Days → hours",
+              "label": "Onboarding prep per client"
+            },
+            {
+              "value": "1,200+",
+              "label": "Payout rows per batch"
+            },
+            {
+              "value": "100+",
+              "label": "Documents ingested per client"
+            },
+            {
+              "value": "Exceptions only",
+              "label": "Reviewer focus post-automation"
+            }
+          ]
+        },
+        {
+          "id": "CASE-001",
+          "year": "2025",
+          "context": "Internal · Fourteen64 Studios",
+          "status": "Shipped",
+          "category": "Internal Copilot",
+          "headline": "An AI runbook generator that turned ad hoc Loom walkthroughs into structured Notion docs, preserving not just what the product does but why.",
+          "role": "PM, team lead, and builder of the agent workflow",
+          "team": "Solo build, validated with new hires",
+          "stack": [
+            "Claude Code",
+            "Notion",
+            "GitHub",
+            "Loom"
+          ],
+          "problem": "New hires were ramping on the product through ad hoc Loom recordings and scattered Notion pages. Critical context lived in one person's head, videos went stale fast, and existing docs explained what the product did but never why it worked that way.",
+          "approach": "I mapped the actual onboarding flow before automating anything. That meant understanding what questions new hires actually asked, where context was missing, and why existing docs kept going stale. Then I built a Claude Code skill that ingests a Loom transcript, the relevant Notion pages, and the linked GitHub repo, and produces a structured runbook covering product behavior, decision rationale, and code references. The agent merges new context into existing docs instead of overwriting them, so institutional knowledge compounds rather than resets with each update.",
+          "outcome": "Onboarding repetition dropped by more than 80%. New hires answer their own questions from runbooks instead of pinging me on Slack, and decision rationale is preserved alongside implementation details as institutional knowledge that survives personnel changes.",
+          "inputs": [
+            "Loom transcript of a product walkthrough",
+            "New and existing Notion documentation",
+            "Source code from linked GitHub repo",
+            "Structured prompt skill encoding what to extract, how to merge, and what to prioritize"
+          ],
+          "decisionLogic": [
+            "Extract product concepts, workflows, and decision rationale from the transcript",
+            "Cross reference implementation details in the codebase",
+            "Merge findings with existing documentation instead of duplicating it",
+            "Structure output to capture decision rationale alongside implementation, specifically the context that disappears when knowledge only lives in someone's head"
+          ],
+          "outputs": [
+            "Step by step product runbooks in Notion",
+            "Architecture and workflow explanations",
+            "Operational notes with linked code references",
+            "FAQ section seeded from real questions"
+          ],
+          "metrics": [
+            {
+              "value": "80%",
+              "label": "Reduction in onboarding repetition"
+            },
+            {
+              "value": "24/7",
+              "label": "Self-serve access, no Slack required"
+            },
+            {
+              "value": "3",
+              "label": "Systems unified into one runbook workflow"
+            },
+            {
+              "value": "1",
+              "label": "Reusable skill, works across any product or codebase"
+            }
           ]
         }
       ]
