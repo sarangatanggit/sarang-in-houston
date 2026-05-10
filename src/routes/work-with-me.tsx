@@ -102,8 +102,7 @@ function CapabilitiesPage() {
 
       <section>
         <div className="shell">
-          <h2 className="h2 reveal">{c.closingCta.question}</h2>
-          <div className="reveal" style={{ display: "flex", gap: 12, marginTop: 24, flexWrap: "wrap" }}>
+          <div className="reveal" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             {c.closingCta.links.map((l) => {
               const ext = /^https?:/.test(l.url);
               const cls = l.style === "primary" ? "btn" : "btn-ghost";
