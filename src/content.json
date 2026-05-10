@@ -226,14 +226,14 @@
           "status": "Shipped",
           "category": "Workflow",
           "headline": "A natural-language invoicing agent that cut billing prep by 95% and accelerated cash collection without buying new software.",
-          "role": "PM and builder, working directly with the operator generating invoices",
+          "role": "PM and builder, working directly with AP/AR team",
           "team": "Solo build, deployed into a finance ops workflow",
           "stack": ["Claude Code", "GitHub", "Google Sheets", "PDF export"],
           "problem": "There was no dedicated invoicing platform, so each invoice was hand-built in Google Sheets. Every client had different formatting, naming conventions, banking details, and billing preferences, and those rules lived in informal notes. Urgent invoice requests interrupted other work and slowed cash collection.",
           "approach": "I mapped the client billing rules before touching any automation. Each client's preferences, naming conventions, and banking details needed to be a real source of truth, not informal notes. I structured these as versioned YAML configs in GitHub, then built a Claude Code agent that takes a natural-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the existing Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config so each invoice is marginally faster than the last.",
-          "outcome": "Invoice prep dropped from 30–60 minutes to under 5. Account managers generate invoices without spreadsheet expertise, billing is consistent across all clients, and faster delivery tightened cash collection timing. The decision not to purchase a dedicated billing platform saved recurring SaaS spend while achieving the same outcome.",
+          "outcome": "Invoice prep dropped from 10 minutes to seconds. Account managers generate invoices without spreadsheet expertise, billing is consistent across all clients, and faster delivery tightened cash collection timing. The decision not to purchase a dedicated billing platform saved recurring SaaS spend while achieving the same outcome.",
           "inputs": [
-            "Natural-language request from any team member, for example: 'Invoice ABC School for April services, $24,500, add a memo for spring semester wrap-up'",
+            "Natural-language request from any team member, for example: 'Invoice ACME University for April's funding, $24,500, add a memo for spring semester wrap-up'",
             "Historical invoice examples for tone and structure",
             "Google Sheets invoice template",
             "Per-client YAML config with banking, naming, and formatting rules"
@@ -252,9 +252,9 @@
             "Updated client configuration committed back to GitHub"
           ],
           "metrics": [
-            { "value": "−95%", "label": "Invoice prep time" },
-            { "value": "<5 min", "label": "End-to-end per invoice" },
-            { "value": "$0", "label": "New tooling cost" },
+            { "value": "95%", "label": "Reduction in invoice prep time" },
+            { "value": "<1 min", "label": "End-to-end per invoice" },
+            { "value": "0", "label": "Dollars spent on new tools" },
             { "value": "1", "label": "Source of truth for all client billing rules" }
           ]
         },
@@ -264,10 +264,10 @@
           "context": "White-glove onboarding for a payouts platform",
           "status": "Shipped",
           "category": "Onboarding",
-          "headline": "An extraction agent that turned 100+ comp agreements into 3,000+ platform-ready payout rows and laid the data model for self-service onboarding.",
-          "role": "PM and builder, partnered with the onboarding team",
+          "headline": "An extraction agent that turned 100+ legal documents into 1,200+ platform-ready payout rows and laid the data model for self-service onboarding.",
+          "role": "PM and builder, partnered with the account managers",
           "team": "Solo build, deployed into a client onboarding squad",
-          "stack": ["Claude", "GitHub", "PDF / Word / Excel", "CSV/XLSX import pipeline"],
+          "stack": ["Claude Cowork", "GitHub", "PDF / Word / Excel", "CSV/XLSX import pipeline"],
           "problem": "White-glove onboarding required reviewing 100+ contracts, offer letters, and comp schedules per client and converting them into a strict import spreadsheet. The work was repetitive and error-prone, schedules varied wildly (one-time, monthly, custom dates, ad hoc bonuses), and slow prep delayed client go-live and first payouts.",
           "approach": "Before writing any prompts, I encoded the platform's import schema, payout-expansion rules, and validation requirements so the agent could reason about them accurately. Getting these rules wrong meant incorrect payouts for real people. The agent ingests a folder of mixed documents, extracts member details and comp terms, classifies each payment type, expands recurring schedules into one row per payout event, and flags ambiguous or conflicting data instead of guessing. The design kept humans in the loop for exceptions, not routine entry. The same encoded rules later became the foundation for the platform's self-service onboarding logic.",
           "outcome": "Onboarding prep collapsed from multiple days to a few hours per client. Error rates dropped as the agent flagged ambiguities rather than guessing. Time to first payout shortened, and the team's role shifted from data entry to judgment on flagged exceptions, a meaningful step up the value chain. The encoded rules and data model built for this agent later informed the platform's self-service onboarding design.",
@@ -292,7 +292,7 @@
           ],
           "metrics": [
             { "value": "Days → hours", "label": "Onboarding prep per client" },
-            { "value": "3,000+", "label": "Payout rows per batch" },
+            { "value": "1,200+", "label": "Payout rows per batch" },
             { "value": "100+", "label": "Documents ingested per client" },
             { "value": "Exceptions only", "label": "Reviewer focus post-automation" }
           ]
