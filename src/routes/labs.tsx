@@ -28,7 +28,7 @@ function LabsPage() {
         <div className="shell">
           <div className="section-head reveal">
             <div className="left">
-              <span className="section-num">N° 001</span>
+              
               <span className="kicker">Labs</span>
             </div>
             <span className="byline">
@@ -128,7 +128,7 @@ function LabsPage() {
         </div>
       </section>
 
-      <div className="shell"><div className="ornament"><span className="star">★</span></div></div>
+      <div className="shell"><div className="ornament"></div></div>
 
       <section id="side-projects">
         <div className="shell">

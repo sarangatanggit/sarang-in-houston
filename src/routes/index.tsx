@@ -42,7 +42,7 @@ function Index() {
         <div className="shell">
           <div className="section-head reveal">
             <div className="left">
-              <span className="section-num">N° 001</span>
+              
               <span className="kicker">Front Page</span>
             </div>
             <span className="byline">By {meta.author} · {meta.location}</span>
@@ -91,7 +91,7 @@ function Index() {
             <span key={k} style={{ display: "inline-flex", gap: 40 }}>
               {hero.ticker.map((t, i) => (
                 <span key={`${k}-${i}`} style={{ display: "inline-flex", alignItems: "center", gap: 40 }}>
-                  {t}<span className="star">★</span>
+                  {t}
                 </span>
               ))}
             </span>
@@ -104,7 +104,7 @@ function Index() {
         <div className="shell">
           <div className="section-head reveal">
             <div className="left">
-              <span className="section-num">N° 002</span>
+              
               <span className="kicker">What I Do</span>
             </div>
           </div>
@@ -136,7 +136,7 @@ function Index() {
         <div className="shell">
           <div className="section-head reveal">
             <div className="left">
-              <span className="section-num">N° 003</span>
+              
               <span className="kicker">Background</span>
             </div>
           </div>
@@ -167,7 +167,7 @@ function Index() {
         <div className="shell">
           <div className="section-head reveal">
             <div className="left">
-              <span className="section-num">N° 004</span>
+              
               <span className="kicker">Labs</span>
             </div>
             <Link to="/labs" className="link-arrow">View all <span aria-hidden="true">→</span></Link>
@@ -197,7 +197,7 @@ function Index() {
         <div className="shell">
           <div className="section-head reveal">
             <div className="left">
-              <span className="section-num">N° 005</span>
+              
               <span className="kicker">Engage</span>
             </div>
           </div>
