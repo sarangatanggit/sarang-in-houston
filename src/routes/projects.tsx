@@ -102,20 +102,26 @@ function LabsPage() {
                   </div>
                 </div>
 
-                <div className="case-grid">
-                  <div>
-                    <span className="label-meta">Inputs</span>
-                    <ul className="dash-list">{cs.inputs.map((x) => <li key={x}>{x}</li>)}</ul>
+                <details className="case-details">
+                  <summary className="case-details-summary">
+                    <span>Inputs · Decision logic · Outputs</span>
+                    <span className="case-details-chevron" aria-hidden="true">↓</span>
+                  </summary>
+                  <div className="case-grid">
+                    <div>
+                      <span className="label-meta">Inputs</span>
+                      <ul className="dash-list">{cs.inputs.map((x) => <li key={x}>{x}</li>)}</ul>
+                    </div>
+                    <div>
+                      <span className="label-meta">Decision logic</span>
+                      <ul className="dash-list">{cs.decisionLogic.map((x) => <li key={x}>{x}</li>)}</ul>
+                    </div>
+                    <div>
+                      <span className="label-meta">Outputs</span>
+                      <ul className="dash-list">{cs.outputs.map((x) => <li key={x}>{x}</li>)}</ul>
+                    </div>
                   </div>
-                  <div>
-                    <span className="label-meta">Decision logic</span>
-                    <ul className="dash-list">{cs.decisionLogic.map((x) => <li key={x}>{x}</li>)}</ul>
-                  </div>
-                  <div>
-                    <span className="label-meta">Outputs</span>
-                    <ul className="dash-list">{cs.outputs.map((x) => <li key={x}>{x}</li>)}</ul>
-                  </div>
-                </div>
+                </details>
 
                 <div className="case-stats">
                   {cs.metrics.map((m) => (
