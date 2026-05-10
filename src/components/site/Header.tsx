@@ -6,7 +6,9 @@ export function Header() {
   return (
     <>
       <div className="alert-banner" role="status">
-        {meta.availability}
+        <span className="star" aria-hidden="true">★</span>
+        <span>{meta.availability}</span>
+        <span className="star" aria-hidden="true">★</span>
       </div>
       <header className="masthead">
         <div className="shell masthead-inner">
