@@ -28,8 +28,8 @@ export function Header() {
               Contact
             </Link>
           </nav>
-          <div className="nav-meta">
-            <Clock />
+          <div className="nav-meta" aria-hidden="true">
+            <span className="nav-star">★</span>
           </div>
         </div>
       </header>
