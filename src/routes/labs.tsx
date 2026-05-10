@@ -114,13 +114,6 @@ function LabsPage() {
                   </div>
                 </div>
 
-                <div style={{ marginTop: 24 }}>
-                  <span className="label-meta">Integrations</span>
-                  <div className="tag-row">
-                    {cs.integrations.map((i) => <span key={i} className="tag">{i}</span>)}
-                  </div>
-                </div>
-
                 <div className="case-stats">
                   {cs.metrics.map((m) => (
                     <div key={m.label}>

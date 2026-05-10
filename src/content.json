@@ -212,7 +212,6 @@
             "Operational notes with linked code references",
             "FAQ section seeded from real questions"
           ],
-          "integrations": ["Claude Code", "Notion", "Loom"],
           "metrics": [
             { "value": "80%", "label": "Reduction in onboarding repetition" },
             { "value": "1", "label": "Reusable skill" },
@@ -229,7 +228,7 @@
           "headline": "A plain-language invoicing agent that replaced a Google Sheets ritual with a five-minute workflow.",
           "role": "PM and builder, working directly with the operator generating invoices",
           "team": "Solo build, deployed into a finance ops workflow",
-          "stack": ["Claude Code", "Google Sheets", "YAML configs", "GitHub"],
+          "stack": ["Claude Code", "Google Sheets", "YAML configs", "GitHub", "PDF export"],
           "problem": "There was no dedicated invoicing platform, so each invoice was hand-built in Google Sheets. Every client had different formatting, naming conventions, banking details, and billing preferences, and those rules lived in informal notes. Urgent invoice requests interrupted other work and slowed cash collection.",
           "approach": "I structured client preferences as a versioned YAML config in GitHub so they became a real source of truth, then built a Claude Code agent that takes a plain-language request, loads the right client profile, applies numbering and filename rules, populates banking and line items in the Sheets template, and prompts only when something is genuinely missing. New decisions are written back to the config.",
           "outcome": "Invoice prep dropped from 30 to 60 minutes down to under 5. Account managers can now generate invoices without spreadsheet expertise, billing is consistent across clients, and faster delivery improved cash collection timing without buying a billing platform.",
@@ -251,7 +250,6 @@
             "PDF-ready export with the right filename and number",
             "Updated client configuration committed back to GitHub"
           ],
-          "integrations": ["Claude Code", "Google Sheets", "GitHub config repo", "PDF export"],
           "metrics": [
             { "value": "−95%", "label": "Reduction in invoice preparation time" },
             { "value": "<1 min", "label": "Per invoice" },
@@ -268,7 +266,7 @@
           "headline": "An extraction agent that turned 100+ comp agreements into 3,000+ payout rows ready for import.",
           "role": "PM and builder, partnered with the onboarding team",
           "team": "Solo build, deployed into a client onboarding squad",
-          "stack": ["Claude Cowork", "Claude", "GitHub", "PDF, Word, Excel ingestion"],
+          "stack": ["Claude Cowork", "Claude", "GitHub", "PDF, Word, Excel ingestion", "Platform import pipeline"],
           "problem": "White-glove onboarding required reviewing 100+ contracts, offer letters, and comp schedules per client and converting them into a strict import spreadsheet. The work was repetitive and error-prone, schedules varied wildly (one-time, monthly, custom dates, ad hoc bonuses), and slow prep delayed client go-live and first payouts.",
           "approach": "I encoded the platform's import rules and payout-expansion logic so the agent could reason about them, then built a Claude Cowork agent that ingests a folder of mixed documents, extracts member and compensation details, expands recurring payments into one row per payout event, and flags ambiguous or conflicting data instead of guessing. Reviewers shifted from data entry to exception handling.",
           "outcome": "Onboarding prep collapsed from multiple days to a few hours. Manual entry errors dropped sharply, time to first payout shortened, and the team's role moved up the value chain from typing to judgment on flagged exceptions.",
@@ -290,7 +288,6 @@
             "Exception report highlighting discrepancies",
             "Summary of assumptions requiring confirmation"
           ],
-          "integrations": ["Claude Cowork", "Claude", "GitHub", "Platform import pipeline"],
           "metrics": [
             { "value": "Days → hours", "label": "Onboarding prep" },
             { "value": "3,000+", "label": "Payout rows generated" },
