@@ -11,7 +11,9 @@ export const Route = createFileRoute("/projects")({
       { name: "description", content: content.labsPage.meta.description },
       { property: "og:title", content: content.labsPage.meta.title },
       { property: "og:description", content: content.labsPage.meta.description },
+      { property: "og:url", content: "https://1464studios.com/projects" },
     ],
+    links: [{ rel: "canonical", href: "https://1464studios.com/projects" }],
   }),
   component: LabsPage,
 });
@@ -23,6 +25,7 @@ function LabsPage() {
   return (
     <div className="page page-tight">
       <Header />
+      <main id="main-content">
 
       <section>
         <div className="shell">
@@ -180,6 +183,7 @@ function LabsPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

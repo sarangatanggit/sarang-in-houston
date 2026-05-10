@@ -6,6 +6,9 @@ import content from "@/content.json";
 import sarangHeadshot from "@/assets/sarang-headshot.jpg";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://1464studios.com/" }],
+  }),
   component: Index,
 });
 
@@ -41,6 +44,7 @@ function Index() {
   return (
     <div className="page page-tight">
       <Header />
+      <main id="main-content">
 
       {/* HERO */}
       <section id="hero">
@@ -160,6 +164,8 @@ function Index() {
               <img
                 src={sarangHeadshot}
                 alt={`Portrait of ${about.name}`}
+                width={999}
+                height={1001}
                 style={{ width: "100%", height: "auto", borderRadius: 4, marginBottom: 24, display: "block" }}
                 loading="lazy"
               />
@@ -241,11 +247,11 @@ function Index() {
                 </div>
                 <div className="row">
                   <span className="k">Booking</span>
-                  <a className="v" href={meta.bookingUrl} target="_blank" rel="noreferrer">schedule ↗</a>
+                  <a className="v" href={meta.bookingUrl} target="_blank" rel="noreferrer">Book a call ↗</a>
                 </div>
                 <div className="row">
                   <span className="k">LinkedIn</span>
-                  <a className="v" href={meta.linkedinUrl} target="_blank" rel="noreferrer">connect ↗</a>
+                  <a className="v" href={meta.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn ↗</a>
                 </div>
                 <div className="row">
                   <span className="k">Response</span>
@@ -257,6 +263,7 @@ function Index() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

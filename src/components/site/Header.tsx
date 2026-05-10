@@ -5,6 +5,7 @@ export function Header() {
   const { meta } = content;
   return (
     <>
+      <a href="#main-content" className="skip-nav">Skip to main content</a>
       <div className="alert-banner" role="status">
         <span className="star" aria-hidden="true">★</span>
         <span>{meta.availability}</span>

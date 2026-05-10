@@ -27,11 +27,6 @@
         "label": "Explore AI experiments",
         "url": "/projects",
         "style": "secondary"
-      },
-      {
-        "label": "Work With Me",
-        "url": "/work-with-me",
-        "style": "secondary"
       }
     ],
     "ticker": [
