@@ -49,7 +49,7 @@ function LabsPage() {
               <span className="kicker">{lp.caseStudies.sectionLabel}</span>
             </div>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "20ch" }}>{lp.caseStudies.sectionHeadline}</h2>
+          <h2 className="h1 reveal">{lp.caseStudies.sectionHeadline}</h2>
 
           <div style={{ marginTop: 40 }}>
             {lp.caseStudies.items.map((cs, idx) => (
