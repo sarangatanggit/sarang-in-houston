@@ -11,7 +11,7 @@ export function Header() {
       <header className="masthead">
         <div className="shell masthead-inner">
           <Link to="/" className="brand" aria-label={meta.siteName}>
-            <span>{meta.siteName}</span>
+            <span>{meta.author}</span>
           </Link>
           <nav className="nav" aria-label="Primary">
             <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "is-active" }}>
