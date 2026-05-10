@@ -3,6 +3,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { useReveal } from "@/components/site/useReveal";
 import content from "@/content.json";
+import sarangHeadshot from "@/assets/sarang-headshot.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
