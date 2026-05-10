@@ -10,7 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as WorkWithMeRouteImport } from './routes/work-with-me'
+import { Route as HowIWorkRouteImport } from './routes/how-i-work'
 import { Route as IndexRouteImport } from './routes/index'
 
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -18,9 +18,9 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkWithMeRoute = WorkWithMeRouteImport.update({
-  id: '/work-with-me',
-  path: '/work-with-me',
+const HowIWorkRoute = HowIWorkRouteImport.update({
+  id: '/how-i-work',
+  path: '/how-i-work',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -31,31 +31,31 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/work-with-me': typeof WorkWithMeRoute
+  '/how-i-work': typeof HowIWorkRoute
   '/projects': typeof ProjectsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/work-with-me': typeof WorkWithMeRoute
+  '/how-i-work': typeof HowIWorkRoute
   '/projects': typeof ProjectsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/work-with-me': typeof WorkWithMeRoute
+  '/how-i-work': typeof HowIWorkRoute
   '/projects': typeof ProjectsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work-with-me' | '/projects'
+  fullPaths: '/' | '/how-i-work' | '/projects'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work-with-me' | '/projects'
-  id: '__root__' | '/' | '/work-with-me' | '/projects'
+  to: '/' | '/how-i-work' | '/projects'
+  id: '__root__' | '/' | '/how-i-work' | '/projects'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  WorkWithMeRoute: typeof WorkWithMeRoute
+  HowIWorkRoute: typeof HowIWorkRoute
   ProjectsRoute: typeof ProjectsRoute
 }
 
@@ -68,11 +68,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work-with-me': {
-      id: '/work-with-me'
-      path: '/work-with-me'
-      fullPath: '/work-with-me'
-      preLoaderRoute: typeof WorkWithMeRouteImport
+    '/how-i-work': {
+      id: '/how-i-work'
+      path: '/how-i-work'
+      fullPath: '/how-i-work'
+      preLoaderRoute: typeof HowIWorkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -87,7 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  WorkWithMeRoute: WorkWithMeRoute,
+  HowIWorkRoute: HowIWorkRoute,
   ProjectsRoute: ProjectsRoute,
 }
 export const routeTree = rootRouteImport
