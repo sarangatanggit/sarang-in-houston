@@ -392,55 +392,25 @@
       "description": "Things I build on weekends to stay sharp. Not client work, just curiosity, plus a soft spot for tiny browser games and weird tools.",
       "items": [
         {
-          "id": "SIDE-001",
-          "year": "2024",
           "category": "Game",
-          "title": "Glyph",
-          "description": "A one-button typing roguelike. 7-day jam build. ~12k plays. Surprisingly addictive given the only verb is 'type.'",
-          "url": "#"
+          "title": "Word Ball",
+          "description": "A daily sports-themed before & after word puzzle. Connect two sports phrases through a shared word. Quick to play, hard to put down.",
+          "url": "https://wordball.vercel.app/"
         },
         {
-          "id": "SIDE-002",
-          "year": "2024",
-          "category": "Tool",
-          "title": "Loop",
-          "description": "A tiny weekly review app. Five questions, one screen, no settings. I use it every Friday. ~600 weekly active.",
-          "url": "#"
-        },
-        {
-          "id": "SIDE-003",
-          "year": "2025",
           "category": "Game",
-          "title": "Subway",
-          "description": "A NYC-themed daily puzzle. Wordle-shaped, but for stations. Plays nicely on a phone in transit.",
-          "url": "#"
+          "title": "VC (Thirteen)",
+          "description": "A digital version of Tiến Lên, the Vietnamese card game. Play the classic 13-card shedding game in your browser.",
+          "url": "https://ti-n-l-n-online.vercel.app/"
         },
         {
-          "id": "SIDE-004",
-          "year": "2025",
-          "category": "AI · Toy",
-          "title": "Roomtone",
-          "description": "Ambient soundscapes from a prompt. Type a vibe ('rainy bookstore, 3pm'), get a 30-min loop. People use it to focus. I use it to test prompts.",
-          "url": "#"
-        },
-        {
-          "id": "SIDE-005",
-          "year": "2025",
-          "category": "Game",
-          "title": "Mover",
-          "description": "A physics sandbox for couches. Inspired by the worst day of moving I've ever had. Featured on a few indie game blogs.",
-          "url": "#"
-        },
-        {
-          "id": "SIDE-006",
-          "year": "2026",
-          "category": "Toy",
-          "title": "Type-Off",
-          "description": "A typography duel for two players. Pick a typeface, defend its honor. A silly thing that taught me a lot about real-time state sync.",
-          "url": "#"
+          "category": "Design",
+          "title": "Harris County",
+          "description": "A redesign of the Harris County government website. What public-sector UX could look like if it was built with residents in mind.",
+          "url": "https://harris-county.vercel.app/"
         }
       ],
-      "footer": "More on GitHub. Most of these are open source and unmaintained on purpose."
+      "footer": ""
     },
     "closingNote": "Case studies are real engagements, anonymized where required. Side projects are real too. I just don't pretend they're strategy."
   }

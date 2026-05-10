@@ -145,17 +145,13 @@ function LabsPage() {
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
             {lp.sideProjects.items.map((s) => (
-              <a key={s.id} href={s.url} className="card">
-                <div className="meta">
-                  <span>{s.id} · {s.year}</span>
-                </div>
+              <a key={s.title} href={s.url} className="card" target="_blank" rel="noopener noreferrer">
                 <span className="kicker" style={{ alignSelf: "flex-start" }}>{s.category}</span>
                 <div className="title">{s.title}</div>
                 <p className="body" style={{ color: "var(--slug)" }}>{s.description}</p>
               </a>
             ))}
           </div>
-          <p className="label-meta reveal" style={{ marginTop: 32 }}>{lp.sideProjects.footer}</p>
         </div>
       </section>
 
