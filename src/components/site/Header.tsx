@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import content from "@/content.json";
-import { Clock } from "./Clock";
 
 export function Header() {
   const { meta } = content;
@@ -28,8 +27,8 @@ export function Header() {
               Contact
             </Link>
           </nav>
-          <div className="nav-meta">
-            <Clock />
+          <div className="nav-meta" aria-hidden="true">
+            <span className="nav-star">★</span>
           </div>
         </div>
       </header>
