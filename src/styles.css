@@ -176,7 +176,11 @@ body {
   font-size: 13px; color: var(--press);
   border-bottom: 1px solid var(--press);
   padding-bottom: 2px; display: inline-block;
+  margin-bottom: 20px;
 }
+.section-head .kicker,
+.creds-inner .kicker,
+.case-meta-row .kicker { margin-bottom: 0; }
 .label-meta {
   font-family: var(--f-label); font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.12em;
