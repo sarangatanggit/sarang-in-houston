@@ -34,7 +34,7 @@ function Index() {
   const { meta, hero, experience, focus, about, labs, labsPage, contact } = content;
 
   return (
-    <div className="page">
+    <div className="page page-tight">
       <Header />
 
       {/* HERO */}
