@@ -35,7 +35,7 @@ export function Footer() {
         </div>
         <div className="colophon">
           <span>© {new Date().getFullYear()} {meta.siteName}</span>
-          <span>★ Set in Playfair Display, Source Serif 4 &amp; Barlow Condensed</span>
+          <span>Set in Playfair Display, Source Serif 4 &amp; Barlow Condensed</span>
           <span><Clock /></span>
         </div>
       </div>

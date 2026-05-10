@@ -28,7 +28,7 @@ function CapabilitiesPage() {
         <div className="shell">
           <div className="section-head reveal">
             <div className="left">
-              <span className="section-num">N° 001</span>
+              
               <span className="kicker">Capabilities</span>
             </div>
             <span className="byline">{c.services.length} Services</span>
@@ -81,14 +81,14 @@ function CapabilitiesPage() {
       </section>
 
       <div className="shell">
-        <div className="ornament"><span className="star">★</span></div>
+        <div className="ornament"></div>
       </div>
 
       <section>
         <div className="shell">
           <div className="section-head reveal">
             <div className="left">
-              <span className="section-num">N° 002</span>
+              
               <span className="kicker">Operating Principle</span>
             </div>
           </div>
