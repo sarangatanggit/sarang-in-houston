@@ -63,7 +63,6 @@ function LabsPage() {
                   <span className="pill">{cs.id}</span>
                   <span>{cs.year}</span>
                   <span style={{ color: "var(--slug)" }}>{cs.context}</span>
-                  <span className="tag">{cs.status}</span>
                   <span className="kicker">{cs.category}</span>
                 </div>
 

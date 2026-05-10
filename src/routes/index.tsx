@@ -180,7 +180,6 @@ function Index() {
               <Link key={cs.id} to="/labs" className={`card ${i === 0 ? "featured" : ""}`}>
                 <div className="meta">
                   <span>{cs.id} · {cs.year}</span>
-                  <span style={{ color: "var(--press)" }}>{cs.status}</span>
                 </div>
                 <span className="kicker" style={{ alignSelf: "flex-start" }}>{cs.category}</span>
                 <div className="title">{cs.headline}</div>
