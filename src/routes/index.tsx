@@ -196,7 +196,7 @@ function Index() {
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
             {labsPage.caseStudies.items.map((cs, i) => (
-              <Link key={cs.id} to="/projects" className="card">
+              <Link key={cs.id} to="/projects" hash={cs.id} className="card">
                 <div className="meta">
                   <span>{cs.id}</span>
                 </div>
