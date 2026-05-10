@@ -72,7 +72,7 @@
     "headline": "Fifteen years building. Not managing. Building.",
     "name": "Sarang Patel",
     "role": "Product · Builder · Operator · Leader",
-    "location": "Houston, TX",
+    "location": "Houston, Texas",
     "tenure": "15+ yrs",
     "bio": "I've spent the last 15+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution. At Scout, I facilitated over $25MM in name, image & likeness (NIL) payments to student athletes, including a top NBA draft pick."
   },
@@ -203,7 +203,7 @@
         "deliverables": []
       }
     ],
-    "closingPrinciple": "Technology is only useful if it improves decisions and execution.",
+    "closingPrinciple": "My mission is to wake up on behalf of someone else to solve a problem for them.",
     "closingBody": "AI accelerates teams, but only when paired with strong systems and disciplined execution. The leverage is real. So is the work required to get there.",
     "closingCta": {
       "question": "Ready to stop coordinating and start building?",
@@ -227,7 +227,7 @@
       "description": "Selected case studies and side projects. Applied AI work and weekend experiments."
     },
     "headline": "AI agents built for real operational work.",
-    "subhead": "I build AI-powered workflow agents that automate repetitive operational work, improve decision-making, and integrate with real business systems. Each project highlights how I identified a manual process, designed the automation logic, and shipped a working solution using modern tools like Claude, OpenAI, n8n, APIs, and dashboards.",
+    "subhead": "I build AI-powered workflow agents that automate repetitive operational work, improve decision-making, and integrate with real business systems. Each project highlights how I identified a manual process, designed the automation logic, and shipped a working solution using modern tools like Claude, Lovable, MCPs, APIs, and more.",
     "caseStudies": {
       "sectionLabel": "Primary · Case studies",
       "sectionHeadline": "Designing systems, judgment loops, and workflows",
@@ -286,7 +286,7 @@
         {
           "id": "02",
           "year": "2025",
-          "context": "White-glove onboarding for a payouts platform",
+          "context": "White-glove service for clients",
           "status": "",
           "category": "Onboarding",
           "headline": "An extraction agent that turned 100+ legal documents into 1,200+ platform-ready payout rows and laid the data model for self-service onboarding.",
