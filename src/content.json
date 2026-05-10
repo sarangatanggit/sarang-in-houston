@@ -175,8 +175,8 @@
       "title": "Labs | Fourteen64 Studios",
       "description": "Selected case studies and side projects. Applied AI work and weekend experiments."
     },
-    "headline": "Selected work, shipped & in motion.",
-    "subhead": "Three professional case studies, plus a few side projects that exist mostly because they were fun to build.",
+    "headline": "AI agents built for real operational work.",
+    "subhead": "I build AI-powered workflow agents that automate repetitive operational work, improve decision-making, and integrate with real business systems. Each project highlights how I identified a manual process, designed the automation logic, and shipped a working solution using modern tools like Claude, OpenAI, n8n, APIs, and dashboards.",
     "caseStudies": {
       "sectionLabel": "Primary · Case studies",
       "sectionHeadline": "Three engagements worth pointing at.",

@@ -36,7 +36,12 @@ function LabsPage() {
             </span>
           </div>
           <h1 className="h-display reveal">{lp.headline}</h1>
-          <p className="deck reveal" style={{ marginTop: 24, maxWidth: "60ch" }}>{lp.subhead}</p>
+          <p className="deck reveal" style={{ marginTop: 24, maxWidth: "64ch" }}>{lp.subhead}</p>
+          <div className="reveal" style={{ marginTop: 24 }}>
+            <a href="#side-projects" className="link-arrow">
+              Jump to side projects <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </section>
 
