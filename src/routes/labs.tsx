@@ -62,7 +62,7 @@ function LabsPage() {
                   <span className="kicker">{cs.category}</span>
                 </div>
 
-                <h3 className="h2" style={{ marginTop: 24, maxWidth: "32ch" }}>
+                <h3 className="h2" style={{ marginTop: 24 }}>
                   {idx === 0 && <span style={{ color: "var(--press)" }}>★ </span>}
                   {cs.headline}
                 </h3>
