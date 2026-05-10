@@ -82,7 +82,15 @@ function Index() {
           <div className="creds-inner">
             <span className="kicker">Selected Experience</span>
             <ul aria-label="Companies">
-              {experience.companies.map((c) => <li key={c}>{c}</li>)}
+              {experience.companies.map((c) => (
+                <li key={c.name}>
+                  {c.url ? (
+                    <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a>
+                  ) : (
+                    c.name
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
