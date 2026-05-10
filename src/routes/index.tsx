@@ -3,6 +3,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { useReveal } from "@/components/site/useReveal";
 import content from "@/content.json";
+import sarangHeadshot from "@/assets/sarang-headshot.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -156,6 +157,12 @@ function Index() {
 
           <div className="article-grid" style={{ marginTop: 40 }}>
             <div className="reveal">
+              <img
+                src={sarangHeadshot}
+                alt={`Portrait of ${about.name}`}
+                style={{ width: "100%", height: "auto", borderRadius: 4, marginBottom: 24, display: "block" }}
+                loading="lazy"
+              />
               <div className="vitals">
                 <div className="row"><span className="k">Name</span><span>{about.name}</span></div>
                 <div className="row"><span className="k">Role</span><span>{about.role}</span></div>
