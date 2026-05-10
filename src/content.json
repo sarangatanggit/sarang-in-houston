@@ -5,7 +5,7 @@
     "description": "Fourteen64 Studios is Sarang Patel's product practice: fractional PM leadership for teams that build with AI, not just talk about it.",
     "author": "Sarang Patel",
     "email": "sarang@1464studios.com",
-    "location": "Houston, TX",
+    "location": "Houston, Texas",
     "timezone": "Central Time",
     "established": "2024",
     "bookingUrl": "https://book.vimcal.com/p/sarangpatel/30mins",
@@ -69,22 +69,22 @@
     "philosophy": "The next 12 to 24 months will separate teams that build from teams that coordinate. The coordinators are being replaced: 30,000 shed, 8,000 rehired AI-first. The builders who stayed close to the craft, who automate their own roles before automating anyone else's, are the ones with leverage. I work on that side of the line."
   },
   "about": {
-    "headline": "Twelve years building. Not managing. Building.",
+    "headline": "Fifteen years building. Not managing. Building.",
     "name": "Sarang Patel",
-    "role": "Product · Operator",
+    "role": "Product · Builder · Operator · Leader",
     "location": "Houston, TX",
     "tenure": "15+ yrs",
-    "bio": "I've spent the last 15+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution.\n\nLately, I've gone deep on what it means to be a PM who actually builds: writing agents, automating workflows I used to manage by hand, shipping tools that create real leverage. The profession is splitting. Information movers are out. Builders with system-level judgment are in. I'm on that side."
+    "bio": "I've spent the last 15+ years helping early and mid-stage companies navigate the messy middle by building products, leading teams, and standing up the operational backbone that helps businesses scale. My experience spans fintech, B2B SaaS, and consumer platforms, where I've led not just product but also operations and customer success.\n\nAt CSID, I helped scale features and services ahead of our acquisition by Experian. At Hello Alice, I defined product strategy through 60x user growth, combining data, empathy, and urgency to turn vision into execution. At Scout, I facilitated over $25MM in name, image & likeness (NIL) payments to student athletes, including a top NBA draft pick."
   },
   "labs": {
     "headline": "AI agents built for real operational work.",
     "subhead": "Not trend-chasing. Practical implementation.",
-    "description": "Three case studies. Real clients, real automation, measurable results. Invoice agents, document extraction, onboarding systems — built and shipped.",
+    "description": "Three case studies. Real impact, real automation, measurable results. Invoice agents, document extraction, onboarding systems...all built and shipped.",
     "experiments": [
       {
         "id": "L-001",
         "date": "2025-08",
-        "category": "Internal Copilot",
+        "category": "Copilot",
         "title": "Sales enablement agent for a B2B fintech.",
         "status": "complete"
       },
@@ -230,12 +230,12 @@
     "subhead": "I build AI-powered workflow agents that automate repetitive operational work, improve decision-making, and integrate with real business systems. Each project highlights how I identified a manual process, designed the automation logic, and shipped a working solution using modern tools like Claude, OpenAI, n8n, APIs, and dashboards.",
     "caseStudies": {
       "sectionLabel": "Primary · Case studies",
-      "sectionHeadline": "Selected client engagements.",
+      "sectionHeadline": "Designing systems, judgment loops, and workflows",
       "items": [
         {
           "id": "01",
           "year": "2025",
-          "context": "Services client · multi-tenant billing",
+          "context": "Multi-tenant billing",
           "status": "",
           "category": "Workflow",
           "headline": "A natural-language invoicing agent that cut billing prep by 95% and accelerated cash collection without buying new software.",
@@ -337,9 +337,9 @@
         {
           "id": "03",
           "year": "2025",
-          "context": "Internal · Fourteen64 Studios",
+          "context": "New employee onboarding",
           "status": "",
-          "category": "Internal Copilot",
+          "category": "Copilot",
           "headline": "An AI runbook generator that turned ad hoc Loom walkthroughs into structured Notion docs, preserving not just what the product does but why.",
           "role": "PM, team lead, and builder of the agent workflow",
           "team": "Solo build, validated with new hires",
