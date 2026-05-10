@@ -295,7 +295,7 @@ body {
   text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px;
 }
 .creds-inner ul { display: flex; gap: 24px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
-.creds-inner ul li::before { content: "★"; color: var(--gold); margin-right: 8px; font-size: 11px; }
+.creds-inner ul li::before { content: "—"; color: var(--press); margin-right: 8px; font-weight: 700; }
 
 /* ===== Marquee ticker ===== */
 .ticker {
