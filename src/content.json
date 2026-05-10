@@ -1,8 +1,8 @@
 {
   "meta": {
-    "siteName": "Fourteen64 Studios",
+    "siteName": "Sarang Patel",
     "tagline": "Builder. Operator. Product leader",
-    "description": "Fourteen64 Studios is Sarang Patel's product practice: fractional PM leadership for teams that build with AI, not just talk about it.",
+    "description": "Sarang Patel is a product leader and builder based in Texas: AI workflow consulting and hands-on product leadership for teams that build with AI, not just talk about it.",
     "author": "Sarang Patel",
     "email": "sarang@1464studios.com",
     "location": "Houston, Texas",
@@ -106,8 +106,8 @@
   },
   "capabilities": {
     "meta": {
-      "title": "Work With Me | Fourteen64 Studios",
-      "description": "Four ways to work together: fractional product leadership, AI workflow consulting, rapid builds, and strategy advisory."
+      "title": "Work With Me | Sarang Patel",
+      "description": "Four ways to work together: AI workflow consulting, product leadership, rapid builds, and strategy advisory."
     },
     "headline": "Four ways to work together.",
     "subhead": "From embedded product leadership to rapid AI builds, scoped around real leverage, not billable hours.",
@@ -218,7 +218,7 @@
   },
   "labsPage": {
     "meta": {
-      "title": "Projects | Fourteen64 Studios",
+      "title": "Projects | Sarang Patel",
       "description": "Selected case studies and side projects. Applied AI work and weekend experiments."
     },
     "headline": "AI agents built for real operational work.",
