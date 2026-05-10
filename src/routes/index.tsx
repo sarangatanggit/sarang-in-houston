@@ -120,7 +120,7 @@ function Index() {
             <div className="reveal">
               <p className="body-lg">{focus.philosophy}</p>
               <div style={{ marginTop: 28 }}>
-                <Link to="/work-with-me" className="link-arrow">
+                <Link to="/how-i-work" className="link-arrow">
                   View services <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -209,8 +209,8 @@ function Index() {
                 <a className="btn" href={`mailto:${meta.email}`}>
                   <span>Let's talk</span><span aria-hidden="true">→</span>
                 </a>
-                <Link to="/work-with-me" className="btn-ghost">
-                  <span>Work With Me</span><span aria-hidden="true">→</span>
+                <Link to="/how-i-work" className="btn-ghost">
+                  <span>How I Work</span><span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
