@@ -341,7 +341,7 @@ body {
   display: flex; gap: 12px; align-items: baseline;
 }
 .focus-list li::before {
-  content: "★"; color: var(--gold); font-size: 11px;
+  content: "—"; color: var(--press); font-weight: 700;
 }
 
 /* ===== Cards (labs, capabilities) ===== */
