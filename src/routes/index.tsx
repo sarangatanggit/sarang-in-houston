@@ -176,7 +176,7 @@ function Index() {
             </div>
             <Link to="/labs" className="link-arrow">View all <span aria-hidden="true">→</span></Link>
           </div>
-          <h2 className="h1 reveal" style={{ maxWidth: "20ch" }}>{labs.headline}</h2>
+          <h2 className="h1 reveal">{labs.headline}</h2>
           <p className="deck reveal" style={{ marginTop: 18, maxWidth: "60ch" }}>{labs.description}</p>
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
