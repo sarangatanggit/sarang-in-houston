@@ -76,7 +76,7 @@
   --f-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
   --f-label: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
 
-  --gutter: clamp(28px, 4vw, 56px);
+  --gutter: clamp(36px, 5vw, 56px);
   --section-y: clamp(56px, 9vw, 120px);
   --max-w: 1320px;
 }
