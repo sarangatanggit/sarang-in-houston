@@ -4,7 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { useReveal } from "@/components/site/useReveal";
 import content from "@/content.json";
 
-export const Route = createFileRoute("/labs")({
+export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
       { title: content.labsPage.meta.title },
@@ -29,7 +29,7 @@ function LabsPage() {
           <div className="section-head reveal">
             <div className="left">
               
-              <span className="kicker">Labs</span>
+              <span className="kicker">Projects</span>
             </div>
             <span className="byline">
               {lp.caseStudies.items.length} Case Studies · {lp.sideProjects.items.length} Side Projects

@@ -120,8 +120,8 @@ function Index() {
             <div className="reveal">
               <p className="body-lg">{focus.philosophy}</p>
               <div style={{ marginTop: 28 }}>
-                <Link to="/capabilities" className="link-arrow">
-                  View capabilities <span aria-hidden="true">→</span>
+                <Link to="/work-with-me" className="link-arrow">
+                  View services <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -168,16 +168,16 @@ function Index() {
           <div className="section-head reveal">
             <div className="left">
               
-              <span className="kicker">Labs</span>
+              <span className="kicker">Projects</span>
             </div>
-            <Link to="/labs" className="link-arrow">View all <span aria-hidden="true">→</span></Link>
+            <Link to="/projects" className="link-arrow">View all <span aria-hidden="true">→</span></Link>
           </div>
           <h2 className="h1 reveal">{labs.headline}</h2>
           <p className="deck reveal" style={{ marginTop: 18, maxWidth: "60ch" }}>{labs.description}</p>
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
             {labsPage.caseStudies.items.map((cs, i) => (
-              <Link key={cs.id} to="/labs" className="card">
+              <Link key={cs.id} to="/projects" className="card">
                 <div className="meta">
                   <span>{cs.id} · {cs.year}</span>
                 </div>
@@ -209,8 +209,8 @@ function Index() {
                 <a className="btn" href={`mailto:${meta.email}`}>
                   <span>Let's talk</span><span aria-hidden="true">→</span>
                 </a>
-                <Link to="/capabilities" className="btn-ghost">
-                  <span>Capabilities</span><span aria-hidden="true">→</span>
+                <Link to="/work-with-me" className="btn-ghost">
+                  <span>Work With Me</span><span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>

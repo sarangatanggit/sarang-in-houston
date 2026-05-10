@@ -4,7 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { useReveal } from "@/components/site/useReveal";
 import content from "@/content.json";
 
-export const Route = createFileRoute("/capabilities")({
+export const Route = createFileRoute("/work-with-me")({
   head: () => ({
     meta: [
       { title: content.capabilities.meta.title },
@@ -29,7 +29,7 @@ function CapabilitiesPage() {
           <div className="section-head reveal">
             <div className="left">
               
-              <span className="kicker">Capabilities</span>
+              <span className="kicker">Work With Me</span>
             </div>
             <span className="byline">{c.services.length} Services</span>
           </div>
