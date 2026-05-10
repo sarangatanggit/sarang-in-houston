@@ -72,28 +72,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Fourteen64 Studios | AI-native product leadership" },
+      { title: "Sarang Patel | AI-native product leadership" },
       {
         name: "description",
         content:
-          "Fourteen64 Studios is Sarang Patel's product practice: fractional PM leadership and AI workflow consulting for teams that build with AI, not just talk about it.",
+          "Sarang Patel is a product leader and builder based in Texas: AI workflow consulting and hands-on product leadership for teams that build with AI, not just talk about it.",
       },
       { name: "author", content: "Sarang Patel" },
-      { property: "og:title", content: "Fourteen64 Studios | AI-native product leadership" },
+      { property: "og:title", content: "Sarang Patel | AI-native product leadership" },
       {
         property: "og:description",
         content:
-          "Fractional product leadership and AI workflow consulting for founders and operators who need a builder, not a coordinator.",
+          "Product leadership and AI workflow consulting for founders and operators who need a builder, not a coordinator.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://1464studios.com/" },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/62f66269-5201-492b-9f39-1d4db2aba056/id-preview-7d3b8ca8--213c0fbc-af57-4b6d-8c42-14bf0158462b.lovable.app-1778306668074.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Fourteen64 Studios | AI-native product leadership" },
+      { name: "twitter:title", content: "Sarang Patel | AI-native product leadership" },
       {
         name: "twitter:description",
         content:
-          "Fractional product leadership and AI workflow consulting for founders and operators who need a builder, not a coordinator.",
+          "Product leadership and AI workflow consulting for founders and operators who need a builder, not a coordinator.",
       },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/62f66269-5201-492b-9f39-1d4db2aba056/id-preview-7d3b8ca8--213c0fbc-af57-4b6d-8c42-14bf0158462b.lovable.app-1778306668074.png" },
     ],
