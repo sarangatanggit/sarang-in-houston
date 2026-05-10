@@ -105,7 +105,7 @@
         "engagement": "4 to 10 weeks, sprint format",
         "bestFor": "Ops-heavy SaaS, CX teams, internal platforms",
         "headline": "Most companies are layering AI onto broken workflows. I help redesign the workflow first.",
-        "description": "We map the operational system from the ground up: where humans add judgment, where software belongs, where automation creates leverage. Then we introduce practical AI in the seams. The goal is not replacing people. The goal is reducing friction and increasing leverage.",
+        "description": "I map the operational system from the ground up: where humans add judgment, where software belongs, where automation creates leverage. Then I introduce practical AI in the seams. The goal is not replacing people. The goal is reducing friction and increasing leverage.",
         "helps": [
           "Internal AI copilots",
           "Documentation systems",
@@ -125,7 +125,7 @@
         "engagement": "1 to 4 weeks, per concept",
         "bestFor": "Founders and PMs validating new directions",
         "headline": "From idea to working proof-of-concept in days instead of months.",
-        "description": "Using modern AI tooling, no-code systems, and lightweight engineering workflows, I help teams validate concepts quickly before committing significant resources. The output is something you can put in front of real users, not a slide deck.",
+        "description": "Using modern AI tooling and lightweight agentic workflows, I help teams validate concepts quickly before committing significant resources. The output is something you can put in front of real users, not a slide deck.",
         "helps": [
           "AI-enabled product concepts",
           "MVP workflows",
@@ -145,7 +145,7 @@
         "engagement": "Monthly, ongoing retainer",
         "bestFor": "Founders and CPOs navigating ambiguity",
         "headline": "A pragmatic operator perspective grounded in execution, not just frameworks.",
-        "description": "For founders and executives navigating product ambiguity, organizational scaling, or platform evolution. We work through real decisions, not abstract slides. The kind of conversations that shape what your team ships next quarter.",
+        "description": "For founders and executives navigating product ambiguity, organizational scaling, or platform evolution. I work through real decisions, not abstract slides. The kind of conversations that shape what your team ships next quarter.",
         "helps": [
           "Product-market fit",
           "Prioritization",
@@ -160,9 +160,9 @@
       }
     ],
     "closingPrinciple": "Technology is only useful if it improves decisions and execution.",
-    "closingBody": "AI accelerates teams, but only when paired with strong systems, thoughtful strategy, and disciplined execution. The future belongs to organizations that learn faster, iterate faster, and reduce unnecessary complexity.",
+    "closingBody": "AI accelerates teams, but only when paired with strong systems and disciplined execution. The leverage is real. So is the work required to get there.",
     "closingCta": {
-      "question": "Where would AI create the most leverage on your team?",
+      "question": "Ready to stop coordinating and start building?",
       "links": [
         { "label": "Book a strategy call", "url": "https://book.vimcal.com/p/sarangpatel/30mins", "style": "primary" },
         { "label": "See the labs", "url": "/labs", "style": "secondary" }
