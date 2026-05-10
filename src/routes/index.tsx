@@ -60,7 +60,7 @@ function Index() {
 
             <div className="hero-meta reveal">
               <span className="kicker">Practice</span>
-              <p className="deck" style={{ marginTop: 14 }}>{hero.practiceBlurb}</p>
+              <p className="body-lg" style={{ marginTop: 14 }}>{hero.practiceBlurb}</p>
             </div>
             <div className="hero-deck reveal">
               <span className="kicker">Approach</span>
