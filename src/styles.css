@@ -234,6 +234,10 @@ body {
 
 /* ===== Sections ===== */
 .page > section { padding: var(--section-y) 0; }
+.page-tight > section { padding: clamp(28px, 4vw, 56px) 0; }
+.page-tight .cap { padding: clamp(24px, 3.5vw, 44px) 0; }
+.page-tight .case { padding: clamp(24px, 3.5vw, 44px) 0; }
+.page-tight .section-head { margin-bottom: clamp(16px, 2.5vw, 28px); }
 .section-head {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); flex-wrap: wrap;

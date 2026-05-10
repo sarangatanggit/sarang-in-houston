@@ -21,7 +21,7 @@ function CapabilitiesPage() {
   const c = content.capabilities;
 
   return (
-    <div className="page">
+    <div className="page page-tight">
       <Header />
 
       <section>

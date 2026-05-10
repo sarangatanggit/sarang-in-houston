@@ -21,7 +21,7 @@ function LabsPage() {
   const lp = content.labsPage;
 
   return (
-    <div className="page">
+    <div className="page page-tight">
       <Header />
 
       <section>
