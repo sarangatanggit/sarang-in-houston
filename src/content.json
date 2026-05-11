@@ -25,7 +25,7 @@
       },
       {
         "label": "Explore AI experiments",
-        "url": "/projects",
+        "url": "/portfolio",
         "style": "secondary"
       }
     ],
@@ -210,7 +210,7 @@
         },
         {
           "label": "See the projects",
-          "url": "/projects",
+          "url": "/portfolio",
           "style": "secondary"
         }
       ]
@@ -222,7 +222,7 @@
       "description": "Selected case studies and side projects. Applied AI work and weekend experiments."
     },
     "headline": "AI agents built for real operational work.",
-    "subhead": "I build AI-powered workflow agents that automate repetitive operational work, improve decision-making, and integrate with real business systems. Each project highlights how I identified a manual process, designed the automation logic, and shipped a working solution using modern tools like Claude, Lovable, MCPs, APIs, and more.",
+    "subhead": "I build AI-powered workflow agents that automate repetitive operational work, improve decision-making, and integrate with real business systems. Each case study highlights how I identified a manual process, designed the automation logic, and shipped a working solution using modern tools like Claude, Lovable, MCPs, APIs, and more.",
     "caseStudies": {
       "sectionLabel": "Primary · Case studies",
       "sectionHeadline": "Designing systems, judgment loops, and workflows",

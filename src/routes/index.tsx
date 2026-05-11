@@ -195,14 +195,14 @@ function Index() {
               
               <span className="kicker">Projects</span>
             </div>
-            <Link to="/projects" className="link-arrow">View all <span aria-hidden="true">→</span></Link>
+            <Link to="/portfolio" className="link-arrow">View all <span aria-hidden="true">→</span></Link>
           </div>
           <h2 className="h1 reveal">{labs.headline}</h2>
           <p className="deck reveal" style={{ marginTop: 18, maxWidth: "60ch" }}>{labs.description}</p>
 
           <div className="cards-grid reveal" style={{ marginTop: 40 }}>
             {labsPage.caseStudies.items.map((cs, i) => (
-              <Link key={cs.id} to="/projects" hash={cs.id} className="card">
+              <Link key={cs.id} to="/portfolio" hash={cs.id} className="card">
                 <div className="meta">
                   <span>{cs.id}</span>
                 </div>
