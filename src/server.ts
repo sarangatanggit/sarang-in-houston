@@ -51,7 +51,6 @@ function isCatastrophicSsrErrorBody(body: string, responseStatus: number): boole
 }
 
 const SECURITY_HEADERS: Record<string, string> = {
-  "X-Frame-Options": "DENY",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
@@ -62,7 +61,7 @@ const SECURITY_HEADERS: Record<string, string> = {
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev",
     "connect-src 'self'",
-    "frame-ancestors 'none'",
+    "frame-ancestors 'self' https://*.lovable.app https://*.gptengineer.app",
   ].join("; "),
 };
 
