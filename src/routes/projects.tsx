@@ -48,8 +48,6 @@ function LabsPage() {
         </div>
       </section>
 
-      <div className="section-rule" />
-
       <section id="case-studies">
         <div className="shell">
           <div className="section-head reveal">

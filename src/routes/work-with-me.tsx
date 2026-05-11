@@ -41,8 +41,6 @@ function CapabilitiesPage() {
         </div>
       </section>
 
-      <div className="section-rule" />
-
       <section>
         <div className="shell">
           {c.services.map((s) => (
