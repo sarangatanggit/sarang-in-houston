@@ -109,7 +109,7 @@ function LabsPage() {
                       <span className="case-details-icon-closed">+</span>
                       <span className="case-details-icon-open">−</span>
                     </span>
-                    <span>Design breakdown</span>
+                    <span>More details</span>
                   </summary>
                   <div className="case-grid">
                     <div>
