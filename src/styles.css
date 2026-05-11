@@ -433,7 +433,7 @@ body {
 }
 @media (max-width: 800px) { .case-grid { grid-template-columns: 1fr; } }
 .case-details {
-  margin-top: 28px; border-top: 0.5px solid var(--ink);
+  margin-top: 28px;
 }
 .case-details-summary {
   display: flex; align-items: center; gap: 10px;
@@ -457,7 +457,7 @@ details[open] .case-details-icon-open { display: inline; }
 .case-details .case-grid { margin-top: 16px; padding-bottom: 4px; }
 .case-stats {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-  margin-top: 32px; padding-top: 24px; border-top: 0.5px solid var(--ink);
+  margin-top: 32px; padding-top: 24px;
 }
 @media (max-width: 700px) { .case-stats { grid-template-columns: repeat(2, 1fr); } }
 .stat-num {
