@@ -101,21 +101,6 @@ function Index() {
         </div>
       </div>
 
-      {/* TICKER */}
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker-track">
-          {[0, 1].map((k) => (
-            <span key={k} style={{ display: "inline-flex", gap: 40 }}>
-              {hero.ticker.map((t, i) => (
-                <span key={`${k}-${i}`} style={{ display: "inline-flex", alignItems: "center", gap: 40 }}>
-                  {t}
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* FOCUS */}
       <section id="focus">
         <div className="shell">
@@ -181,6 +166,21 @@ function Index() {
                 <p key={i} className="body-lg" style={{ marginBottom: 18 }}>{p}</p>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* TICKER */}
+        <div className="ticker" aria-hidden="true">
+          <div className="ticker-track">
+            {[0, 1].map((k) => (
+              <span key={k} style={{ display: "inline-flex", gap: 40 }}>
+                {hero.ticker.map((t, i) => (
+                  <span key={`${k}-${i}`} style={{ display: "inline-flex", alignItems: "center", gap: 40 }}>
+                    {t}
+                  </span>
+                ))}
+              </span>
+            ))}
           </div>
         </div>
       </section>
