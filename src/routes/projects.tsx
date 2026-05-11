@@ -158,7 +158,7 @@ function LabsPage() {
               <a key={s.title} href={s.url} className="card" target="_blank" rel="noopener noreferrer">
                 <span className="kicker" style={{ alignSelf: "flex-start" }}>{s.category}</span>
                 <div className="title">{s.title}</div>
-                <p className="body" style={{ color: "var(--slug)" }}>{s.description}</p>
+                <p className="body">{s.description}</p>
               </a>
             ))}
           </div>
