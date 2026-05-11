@@ -17,7 +17,7 @@ export function Footer() {
             <strong>Site</strong>
             <Link to="/">Home</Link>
             <Link to="/work-with-me">Work With Me</Link>
-            <Link to="/projects">Portfolio</Link>
+            <Link to="/portfolio">Portfolio</Link>
             <Link to="/" hash="contact">Contact</Link>
           </div>
           <div className="col">

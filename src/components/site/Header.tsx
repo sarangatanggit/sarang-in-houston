@@ -23,7 +23,7 @@ export function Header() {
             <Link to="/work-with-me" activeProps={{ className: "is-active" }}>
               Work With Me
             </Link>
-            <Link to="/projects" activeProps={{ className: "is-active" }}>
+            <Link to="/portfolio" activeProps={{ className: "is-active" }}>
               Portfolio
             </Link>
             <Link to="/" hash="contact">

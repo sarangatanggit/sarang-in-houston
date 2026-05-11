@@ -4,16 +4,16 @@ import { Footer } from "@/components/site/Footer";
 import { useReveal } from "@/components/site/useReveal";
 import content from "@/content.json";
 
-export const Route = createFileRoute("/projects")({
+export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
       { title: content.labsPage.meta.title },
       { name: "description", content: content.labsPage.meta.description },
       { property: "og:title", content: content.labsPage.meta.title },
       { property: "og:description", content: content.labsPage.meta.description },
-      { property: "og:url", content: "https://1464studios.com/projects" },
+      { property: "og:url", content: "https://1464studios.com/portfolio" },
     ],
-    links: [{ rel: "canonical", href: "https://1464studios.com/projects" }],
+    links: [{ rel: "canonical", href: "https://1464studios.com/portfolio" }],
   }),
   component: LabsPage,
 });
@@ -32,7 +32,7 @@ function LabsPage() {
           <div className="section-head reveal">
             <div className="left">
               
-              <span className="kicker">Projects</span>
+              <span className="kicker">Portfolio</span>
             </div>
             <span className="byline">
               {lp.caseStudies.items.length} Case Studies · {lp.sideProjects.items.length} Side Projects
