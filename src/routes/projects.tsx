@@ -48,6 +48,16 @@ function LabsPage() {
         </div>
       </section>
 
+      <section>
+        <div className="shell">
+          <div className="reveal">
+            <a href="https://docs.google.com/document/d/141hQsNpy9ceyzp-MShtnkxprlsQYstWBY21ORtotSNM/edit?tab=t.0" className="link-arrow" target="_blank" rel="noopener noreferrer">
+              Prompting tips doc <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="case-studies">
         <div className="shell">
           <div className="section-head reveal">
