@@ -41,18 +41,14 @@ function LabsPage() {
           <h1 className="h-display reveal">{lp.headline}</h1>
           <p className="deck reveal" style={{ marginTop: 24, maxWidth: "64ch" }}>{lp.subhead}</p>
           <div className="reveal" style={{ marginTop: 24 }}>
-            <a href="#side-projects" className="link-arrow">
-              Jump to side projects <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="shell">
-          <div className="reveal">
+            <p style={{ marginBottom: 8, color: "var(--slug)" }}>Check out my prompting style!</p>
             <a href="https://docs.google.com/document/d/141hQsNpy9ceyzp-MShtnkxprlsQYstWBY21ORtotSNM/edit?tab=t.0" className="link-arrow" target="_blank" rel="noopener noreferrer">
               Prompting tips doc <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="reveal" style={{ marginTop: 24 }}>
+            <a href="#side-projects" className="link-arrow">
+              Jump to side projects <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
