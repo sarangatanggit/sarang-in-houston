@@ -7,6 +7,9 @@ import sarangHeadshot from "@/assets/sarang-headshot.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    meta: [
+      { property: "og:url", content: "https://1464studios.com/" },
+    ],
     links: [{ rel: "canonical", href: "https://1464studios.com/" }],
   }),
   component: Index,

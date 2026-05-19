@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Product leadership and AI workflow consulting for founders and operators who need a builder, not a coordinator.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://1464studios.com/" },
+      
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/62f66269-5201-492b-9f39-1d4db2aba056/id-preview-7d3b8ca8--213c0fbc-af57-4b6d-8c42-14bf0158462b.lovable.app-1778306668074.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Sarang Patel | AI-native product leadership" },
