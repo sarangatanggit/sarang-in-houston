@@ -1,0 +1,14 @@
+# Sarang Patel
+
+> Product leader and builder based in Texas: AI workflow consulting and hands-on product leadership for teams that build with AI, not just talk about it.
+
+## Pages
+
+- [Home](/): Front page with practice overview, experience, focus areas, background, projects preview, and contact.
+- [Portfolio](/portfolio): Selected case studies and side projects — applied AI work including invoicing agents, document extraction, and onboarding systems.
+- [Work With Me](/work-with-me): Four services — fractional product leadership, AI workflow consulting, rapid prototyping, and product strategy advisory.
+
+## Optional
+
+- [Book a call](https://book.vimcal.com/p/sarangpatel/30mins): Schedule a 30-minute strategy call.
+- [LinkedIn](https://www.linkedin.com/in/sarangpatel1/): Professional profile and updates.
