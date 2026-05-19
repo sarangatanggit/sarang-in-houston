@@ -11,6 +11,26 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://1464studios.com/" },
     ],
     links: [{ rel: "canonical", href: "https://1464studios.com/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Sarang Patel",
+          jobTitle: "Product Leader & Builder",
+          url: "https://1464studios.com/",
+          email: "mailto:sarang@1464studios.com",
+          address: { "@type": "PostalAddress", addressLocality: "Houston", addressRegion: "TX", addressCountry: "US" },
+          sameAs: ["https://www.linkedin.com/in/sarangpatel1/"],
+          worksFor: {
+            "@type": "Organization",
+            name: "Fourteen64 Studios",
+            url: "https://1464studios.com/",
+          },
+        }),
+      },
+    ],
   }),
   component: Index,
 });

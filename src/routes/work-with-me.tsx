@@ -14,6 +14,27 @@ export const Route = createFileRoute("/work-with-me")({
       { property: "og:url", content: "https://1464studios.com/work-with-me" },
     ],
     links: [{ rel: "canonical", href: "https://1464studios.com/work-with-me" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": content.capabilities.services.map((s) => ({
+            "@type": "Service",
+            name: s.title,
+            serviceType: s.category,
+            description: s.description,
+            provider: {
+              "@type": "Person",
+              name: "Sarang Patel",
+              url: "https://1464studios.com/",
+            },
+            areaServed: "Worldwide",
+            url: "https://1464studios.com/work-with-me",
+          })),
+        }),
+      },
+    ],
   }),
   component: CapabilitiesPage,
 });
