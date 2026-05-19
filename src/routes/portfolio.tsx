@@ -14,6 +14,33 @@ export const Route = createFileRoute("/portfolio")({
       { property: "og:url", content: "https://1464studios.com/portfolio" },
     ],
     links: [{ rel: "canonical", href: "https://1464studios.com/portfolio" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: content.labsPage.meta.title,
+          description: content.labsPage.meta.description,
+          url: "https://1464studios.com/portfolio",
+          author: { "@type": "Person", name: "Sarang Patel", url: "https://1464studios.com/" },
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: content.labsPage.caseStudies.items.map((cs, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "CreativeWork",
+                name: cs.headline,
+                about: cs.category,
+                url: `https://1464studios.com/portfolio#${cs.id}`,
+                author: { "@type": "Person", name: "Sarang Patel" },
+              },
+            })),
+          },
+        }),
+      },
+    ],
   }),
   component: LabsPage,
 });
