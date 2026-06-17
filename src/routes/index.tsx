@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
           name: "Sarang Patel",
           jobTitle: "Product Leader & Builder",
           url: "https://fourteen64studios.com/",
-          email: "mailto:sarang@fourteen64studios.com",
+          email: "mailto:sarang@1464studios.com",
           address: { "@type": "PostalAddress", addressLocality: "Houston", addressRegion: "TX", addressCountry: "US" },
           sameAs: ["https://www.linkedin.com/in/sarangpatel1/"],
           worksFor: {
