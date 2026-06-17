@@ -72,9 +72,9 @@
   --press: #D4650A;
   --flag: #C41E3A;
 
-  --f-display: "Playfair Display", Georgia, serif;
-  --f-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
-  --f-label: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
+  --f-display: "Playfair Display", "Playfair Fallback", Georgia, serif;
+  --f-body: "Source Serif 4", "Source Serif Pro", "Source Serif Fallback", Georgia, serif;
+  --f-label: "Barlow Condensed", "Barlow Fallback", "Helvetica Neue", Arial, sans-serif;
 
   --gutter: clamp(36px, 5vw, 56px);
   --section-y: clamp(56px, 9vw, 120px);
