@@ -2,6 +2,32 @@
 @source "../src";
 @import "tw-animate-css";
 
+/* Fallback font metric overrides to minimize CLS during web-font swap */
+@font-face {
+  font-family: "Playfair Fallback";
+  src: local("Georgia");
+  size-adjust: 103%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Serif Fallback";
+  src: local("Georgia");
+  size-adjust: 100%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Arial Narrow"), local("Arial");
+  size-adjust: 88%;
+  ascent-override: 95%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -72,9 +98,9 @@
   --press: #D4650A;
   --flag: #C41E3A;
 
-  --f-display: "Playfair Display", Georgia, serif;
-  --f-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
-  --f-label: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
+  --f-display: "Playfair Display", "Playfair Fallback", Georgia, serif;
+  --f-body: "Source Serif 4", "Source Serif Pro", "Source Serif Fallback", Georgia, serif;
+  --f-label: "Barlow Condensed", "Barlow Fallback", "Helvetica Neue", Arial, sans-serif;
 
   --gutter: clamp(36px, 5vw, 56px);
   --section-y: clamp(56px, 9vw, 120px);
