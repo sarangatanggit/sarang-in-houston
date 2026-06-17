@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://1464studios.com/sitemap.xml
+Sitemap: https://fourteen64studios.com/sitemap.xml
