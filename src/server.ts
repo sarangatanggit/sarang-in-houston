@@ -77,13 +77,13 @@ function addSecurityHeaders(response: Response): Response {
   });
 }
 
-const ROBOTS_TXT = `User-agent: *\nAllow: /\n\nSitemap: https://1464studios.com/sitemap.xml\n`;
+const ROBOTS_TXT = `User-agent: *\nAllow: /\n\nSitemap: https://fourteen64studios.com/sitemap.xml\n`;
 
 const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://1464studios.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://1464studios.com/portfolio</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://1464studios.com/work-with-me</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fourteen64studios.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://fourteen64studios.com/portfolio</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fourteen64studios.com/work-with-me</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>`;
 
 // h3 swallows in-handler throws into a normal 500 Response with body

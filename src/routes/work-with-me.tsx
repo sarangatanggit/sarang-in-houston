@@ -11,9 +11,9 @@ export const Route = createFileRoute("/work-with-me")({
       { name: "description", content: content.capabilities.meta.description },
       { property: "og:title", content: content.capabilities.meta.title },
       { property: "og:description", content: content.capabilities.meta.description },
-      { property: "og:url", content: "https://1464studios.com/work-with-me" },
+      { property: "og:url", content: "https://fourteen64studios.com/work-with-me" },
     ],
-    links: [{ rel: "canonical", href: "https://1464studios.com/work-with-me" }],
+    links: [{ rel: "canonical", href: "https://fourteen64studios.com/work-with-me" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -27,10 +27,10 @@ export const Route = createFileRoute("/work-with-me")({
             provider: {
               "@type": "Person",
               name: "Sarang Patel",
-              url: "https://1464studios.com/",
+              url: "https://fourteen64studios.com/",
             },
             areaServed: "Worldwide",
-            url: "https://1464studios.com/work-with-me",
+            url: "https://fourteen64studios.com/work-with-me",
           })),
         }),
       },

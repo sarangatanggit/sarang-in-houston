@@ -8,9 +8,9 @@ import sarangHeadshot from "@/assets/sarang-headshot.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { property: "og:url", content: "https://1464studios.com/" },
+      { property: "og:url", content: "https://fourteen64studios.com/" },
     ],
-    links: [{ rel: "canonical", href: "https://1464studios.com/" }],
+    links: [{ rel: "canonical", href: "https://fourteen64studios.com/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -19,14 +19,14 @@ export const Route = createFileRoute("/")({
           "@type": "Person",
           name: "Sarang Patel",
           jobTitle: "Product Leader & Builder",
-          url: "https://1464studios.com/",
-          email: "mailto:sarang@1464studios.com",
+          url: "https://fourteen64studios.com/",
+          email: "mailto:sarang@fourteen64studios.com",
           address: { "@type": "PostalAddress", addressLocality: "Houston", addressRegion: "TX", addressCountry: "US" },
           sameAs: ["https://www.linkedin.com/in/sarangpatel1/"],
           worksFor: {
             "@type": "Organization",
             name: "Fourteen64 Studios",
-            url: "https://1464studios.com/",
+            url: "https://fourteen64studios.com/",
           },
         }),
       },
