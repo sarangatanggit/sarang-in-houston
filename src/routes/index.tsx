@@ -174,7 +174,7 @@ function Index() {
                 alt={`Portrait of ${about.name}`}
                 width={999}
                 height={1001}
-                style={{ width: "100%", height: "auto", borderRadius: 4, marginBottom: 24, display: "block" }}
+                style={{ width: "100%", height: "auto", aspectRatio: "999 / 1001", borderRadius: 4, marginBottom: 24, display: "block" }}
                 loading="lazy"
               />
               <div className="vitals">
