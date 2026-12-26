@@ -1,112 +1,156 @@
-import { type Event, type Item, ITEMS, RAIN_LIFT } from "./items.ts";
+import { GAME_DAY, type Item, ITEMS, RAIN_DAYS, RAIN_LIFT, WEEK } from "./items.ts";
 
 /** Plain arithmetic, so the owner can follow every number. No AI in this file. */
 
-export type Forecast = {
-  /** Used in a normal week, after the event is counted in. */
-  weekly: number;
-  /** Everything next week needs, customer orders included. */
-  need: number;
-  order: number;
+export type Period = 7 | 14;
+
+export type PlanState = {
+  period: Period;
+  game: boolean;
+  rain: boolean;
+  /** Count weeks with a one-time party as normal weeks. */
+  countParty: boolean;
+  /** Amounts the owner set for an item's first order. */
+  amounts: Record<string, number>;
+  /** Items in today's order, once the owner approved it. */
+  approved: string[];
 };
 
-export function forecast(item: Item, event: Event, skipParty: boolean): Forecast {
-  const weeks = item.used.filter((_, i) => !(skipParty && i === item.party));
-  const average = weeks.reduce((sum, n) => sum + n, 0) / weeks.length;
-  const lift = event === "game" ? item.gameLift : event === "rain" ? RAIN_LIFT : 0;
-  const weekly = average * (1 + lift);
-  const need = weekly + item.booked;
-  // Rounding first keeps 12.000000001 from becoming 13.
-  const steps = Math.ceil(Number(((need - item.onHand) / item.step).toFixed(6)));
-  return { weekly, need, order: Math.max(0, steps) * item.step };
-}
+export type PlanAction =
+  | { type: "period"; period: Period }
+  | { type: "toggle"; what: "game" | "rain" | "countParty" }
+  | { type: "change"; id: string; by: 1 | -1 }
+  | { type: "approve" }
+  | { type: "undoApprove" };
 
-export type Decision = { id: string; order: number; changed: boolean };
-
-export type OrderState = {
-  phase: "event" | "item" | "result" | "done";
-  event: Event;
-  index: number;
-  skipParty: boolean;
-  /** What the owner changed the current number to. */
-  draft: number | null;
-  decisions: Decision[];
-  alone: boolean;
-};
-
-export type OrderAction =
-  | { type: "event"; event: Event }
-  | { type: "change"; by: 1 | -1 }
-  | { type: "skipParty" }
-  | { type: "order" }
-  | { type: "alone"; yes: boolean };
-
-export const startOrder = (): OrderState => ({
-  phase: "event",
-  event: "none",
-  index: 0,
-  skipParty: false,
-  draft: null,
-  decisions: [],
-  alone: false,
+export const startPlan = (): PlanState => ({
+  period: 7,
+  game: true,
+  rain: false,
+  countParty: false,
+  amounts: {},
+  approved: [],
 });
 
-export function stepOrder(s: OrderState, action: OrderAction): OrderState {
-  if (s.phase === "event") {
-    return action.type === "event" ? { ...s, phase: "item", event: action.event } : s;
-  }
-  if (s.phase === "result") {
-    if (action.type === "skipParty") return { ...s, skipParty: true };
-    return action.type === "alone" ? { ...s, phase: "done", alone: action.yes } : s;
-  }
-  if (s.phase === "done") return s;
+export type Order = { item: Item; day: number; arrives: number; amount: number };
+/** One day's need, and where it comes from. */
+export type Day = { need: number; have: number; ordered: number; short: number };
+export type ItemPlan = {
+  item: Item;
+  /** Used in a normal week. */
+  weekly: number;
+  days: Day[];
+  orders: Order[];
+  /** What the math suggests for the first order, before the owner changes it. */
+  suggested: number;
+  /** First day the stock on hand is not enough. */
+  runsOut?: number;
+  /** The first order is more than the kitchen can use while it stays good. */
+  tooMuch: boolean;
+};
 
-  const item = ITEMS[s.index];
-  const suggested = forecast(item, s.event, s.skipParty).order;
-  const current = s.draft ?? suggested;
+const EPSILON = 1e-6;
+const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+
+export function weeklyUse(item: Item, countParty: boolean): number {
+  const weeks = item.used.filter((_, i) => countParty || i !== item.party);
+  return sum(weeks) / weeks.length;
+}
+
+export function needOn(day: number, item: Item, s: PlanState): number {
+  const game = s.game && day === GAME_DAY ? item.gameLift : 0;
+  const rain = s.rain && RAIN_DAYS.includes(day) ? RAIN_LIFT : 0;
+  const booked = item.booked?.day === day ? item.booked.amount : 0;
+  return weeklyUse(item, s.countParty) * WEEK[day % 7] * (1 + game + rain) + booked;
+}
+
+export function planItem(item: Item, s: PlanState): ItemPlan {
+  const need = (from: number, to: number) =>
+    sum(Array.from({ length: Math.max(0, to - from) }, (_, i) => needOn(from + i, item, s)));
+  const plan: ItemPlan = {
+    item,
+    weekly: weeklyUse(item, s.countParty),
+    days: [],
+    orders: [],
+    suggested: 0,
+    tooMuch: false,
+  };
+  let have = item.onHand;
+  let ordered = 0;
+
+  for (let day = 0; day < s.period; day++) {
+    const today = needOn(day, item, s);
+    const stock = have + ordered;
+    if (stock < today - EPSILON) {
+      plan.runsOut ??= day;
+      // Nothing ordered today can arrive sooner than the supplier's lead time.
+      if (day >= item.lead) {
+        const fresh = day + item.keeps;
+        const missing = need(day, Math.min(s.period, fresh)) - stock;
+        let amount = Math.ceil(missing / item.step - EPSILON) * item.step;
+        if (plan.orders.length === 0) {
+          plan.suggested = amount;
+          amount = s.amounts[item.id] ?? amount;
+          plan.tooMuch = amount - item.step >= need(day, fresh) - stock;
+        }
+        plan.orders.push({ item, day: day - item.lead, arrives: day, amount });
+        ordered += amount;
+      }
+    }
+    const fromHave = Math.min(have, today);
+    const fromOrdered = Math.min(ordered, today - fromHave);
+    have -= fromHave;
+    ordered -= fromOrdered;
+    const short = today - fromHave - fromOrdered;
+    plan.days.push({
+      need: today,
+      have: fromHave,
+      ordered: fromOrdered,
+      short: short > EPSILON ? short : 0,
+    });
+  }
+  return plan;
+}
+
+export const cost = (orders: Order[]) => sum(orders.map((o) => o.amount * o.item.price));
+
+export function planAll(s: PlanState) {
+  const items = ITEMS.map((item) => planItem(item, s));
+  const orders = items.flatMap((p) => p.orders).sort((a, b) => a.day - b.day);
+  const days = [...new Set(orders.map((o) => o.day))];
+  return {
+    items,
+    orders,
+    byDay: days.map((day) => ({ day, orders: orders.filter((o) => o.day === day) })),
+    today: orders.filter((o) => o.day === 0),
+  };
+}
+
+export function stepPlan(s: PlanState, action: PlanAction): PlanState {
   switch (action.type) {
-    case "change":
-      return { ...s, draft: Math.max(0, current + action.by * item.step) };
-    case "skipParty":
-      return item.party === undefined ? s : { ...s, skipParty: true, draft: null };
-    case "order": {
-      const decision = { id: item.id, order: current, changed: current !== suggested };
-      const index = s.index + 1;
+    case "period":
+      return { ...s, period: action.period };
+    case "toggle":
+      return { ...s, [action.what]: !s[action.what] };
+    case "change": {
+      const item = ITEMS.find((i) => i.id === action.id);
+      if (!item || s.approved.includes(item.id)) return s;
+      const current = planItem(item, s).orders[0]?.amount;
+      if (current === undefined) return s;
+      const amount = Math.max(item.step, current + action.by * item.step);
+      return { ...s, amounts: { ...s.amounts, [item.id]: amount } };
+    }
+    case "approve": {
+      // Approved amounts are fixed. Later orders adjust around them.
+      const { today } = planAll(s);
+      const fixed = Object.fromEntries(today.map((o) => [o.item.id, o.amount]));
       return {
         ...s,
-        index,
-        draft: null,
-        decisions: [...s.decisions, decision],
-        phase: index === ITEMS.length ? "result" : "item",
+        amounts: { ...s.amounts, ...fixed },
+        approved: today.map((o) => o.item.id),
       };
     }
-    default:
-      return s;
+    case "undoApprove":
+      return { ...s, approved: [] };
   }
-}
-
-export type Outcome = { item: Item; order: number; left: number; short: number };
-
-export function outcome(item: Item, order: number, event: Event): Outcome {
-  const gap = item.onHand + order - item.actual[event];
-  return { item, order, left: Math.max(0, gap), short: Math.max(0, -gap) };
-}
-
-/** Close enough: nothing ran out, and little was left over. */
-export const isGood = ({ item, left, short }: Outcome, event: Event) =>
-  short === 0 && left <= Math.max(1, item.actual[event] * 0.1);
-
-export function results(s: OrderState) {
-  const yours = s.decisions.map((d, i) => outcome(ITEMS[i], d.order, s.event));
-  const repeat = ITEMS.map((item) => outcome(item, item.used[item.used.length - 1], s.event));
-  const total = (list: Outcome[]) => ({
-    wasted: list.reduce((sum, o) => sum + o.left * o.item.price, 0),
-    ranOut: list.filter((o) => o.short > 0).length,
-  });
-  return {
-    yours,
-    totals: { yours: total(yours), repeat: total(repeat) },
-    /** Items the owner left alone and the forecast got right. */
-    earned: yours.filter((o, i) => !s.decisions[i].changed && isGood(o, s.event)),
-  };
 }

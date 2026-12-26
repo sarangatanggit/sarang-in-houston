@@ -1,181 +1,214 @@
 import type { Lang } from "../lang.ts";
-import type { Event } from "./items.ts";
+import { TODAY } from "./items.ts";
 
 const en = {
-  title: "Next week's order",
+  title: "What to order",
   intro: "Don't run out. Don't throw food away.",
   sample: "Sample business. No live AI yet.",
-  itemOf: (n: number, total: number) => `Item ${n} of ${total}`,
+  today: "Today",
 
-  ask: "Anything special next week?",
-  events: { game: "Rockets game", rain: "Lots of rain", none: "Nothing special" } as Record<
-    Event,
-    string
-  >,
-  effects: {
-    game: "Rockets game: a little more.",
-    rain: "Rain: a little less.",
-    none: "",
-  } as Record<Event, string>,
+  period: { 7: "This week", 14: "Next 2 weeks" },
+  coming: "Coming up?",
+  game: "Rockets game Friday",
+  rain: "Rainy weekend",
 
-  orderAsk: (amount: string) => `Order ${amount}?`,
-  order: (amount: string) => `Order ${amount}`,
-  less: "Less",
-  more: "More",
-  skipParty: "That was a party. Skip that week.",
-  skipped: "Party week skipped.",
-  weekly: "Each week",
-  booked: "Customer orders",
-  onHand: "Have now",
-
-  chart: "Used each week",
-  next: "Next",
-  note: "Kitchen note",
-  soFar: "This order",
+  orderToday: "Order today",
+  runsOutFirst: "Runs out first",
   total: "Total",
 
-  result: "How the week went",
-  leftOver: "Left over",
-  ranOut: "Ran out",
-  yours: "This order",
-  repeat: "Same as last week",
-  perfect: "Just right",
-  partyMissed: "Too many tortillas. Week 3 was a wedding.",
-  partyFix: "Skip party weeks from now on",
-  partyLearned: "Learned: skip party weeks.",
-  letIt: (items: string) => `It got these right: ${items}. Let AI order them next time?`,
-  yes: "Yes",
-  no: "Keep asking me",
+  lasts: "How long food lasts",
+  have: "Have now",
+  toOrder: "From new orders",
+  short: "Not enough",
+  orderBy: "Order by",
 
-  doneAlone: "Next time, AI orders those. You see the list first.",
-  doneAsk: "Next time, AI asks you about everything.",
-  done: "All done",
-  restart: "Start over",
+  list: "Order list",
+  by: (day: string) => `By ${day}`,
+  approve: (cost: string) => `Yes, order these: ${cost}`,
+  ordered: "Ordered",
+  undo: "Undo",
+  nextWeek: "Next week",
+  asks: "AI asks you before every order.",
+
+  headToday: (amount: string) => `Order ${amount} today`,
+  headBy: (amount: string, day: string) => `Order ${amount} by ${day}`,
+  headNone: "Nothing to order",
+  why: (day: string, wait: number) =>
+    `Runs out ${day}. Delivery takes ${wait === 1 ? "1 day" : `${wait} days`}.`,
+  then: "Then",
+  less: "Less",
+  more: "More",
+  suggests: (amount: string) => `AI suggested ${amount}.`,
+  tooMuch: "Too much. Some may go bad.",
+  notEnough: (day: string) => `Not enough for ${day}.`,
+
+  weekly: "Normal week",
+  booked: "Customer orders",
+  chart: "Needed each day",
+  gameShort: "Rockets game",
+  rainShort: "Rain",
+  note: "Kitchen note",
+  partySkipped: "AI left out the wedding week.",
+  partyCounted: "The wedding week is counted.",
+  countParty: "Count it",
+  skipParty: "Leave it out",
 
   how: "How it's built",
   split: [
     ["AI reads", "Sales, customer orders and kitchen notes, in any language."],
-    ["Simple math", "Weekly use, plus customer orders, minus what you have. No AI in this step."],
-    ["The owner decides", "You know about the game, the rain and the wedding. It learns from you."],
+    ["Simple math", "What you need each day, minus what you have. No AI in this step."],
+    ["The owner decides", "Change any amount. Nothing is ordered until you say yes."],
   ],
   real: "What's real here",
   realBody:
-    "The math really works, so your answers change the result. The business, its sales and the week that follows are made up. Live AI is not connected yet.",
+    "The math really works, so your changes move the days and amounts. The business and its numbers are made up. No order is sent. Live AI is not connected yet.",
 };
 
 export type OrderText = typeof en;
 
 const es: OrderText = {
-  title: "El pedido de la semana",
+  title: "Qué pedir",
   intro: "Que no falte. Que no se tire comida.",
   sample: "Negocio de ejemplo. Todavía sin IA en vivo.",
-  itemOf: (n, total) => `Producto ${n} de ${total}`,
+  today: "Hoy",
 
-  ask: "¿Hay algo especial la próxima semana?",
-  events: { game: "Juego de los Rockets", rain: "Mucha lluvia", none: "Nada especial" },
-  effects: { game: "Juego de los Rockets: un poco más.", rain: "Lluvia: un poco menos.", none: "" },
+  period: { 7: "Esta semana", 14: "Próximas 2 semanas" },
+  coming: "¿Qué viene?",
+  game: "Juego de los Rockets el viernes",
+  rain: "Fin de semana con lluvia",
 
-  orderAsk: (amount) => `¿Pedir ${amount}?`,
-  order: (amount) => `Pedir ${amount}`,
-  less: "Menos",
-  more: "Más",
-  skipParty: "Eso fue una fiesta. No cuentes esa semana.",
-  skipped: "Sin contar la semana de la fiesta.",
-  weekly: "Por semana",
-  booked: "Pedidos de clientes",
-  onHand: "Hay ahora",
-
-  chart: "Usado por semana",
-  next: "Próx.",
-  note: "Nota de cocina",
-  soFar: "Este pedido",
+  orderToday: "Pedir hoy",
+  runsOutFirst: "Se acaba primero",
   total: "Total",
 
-  result: "Así salió la semana",
-  leftOver: "Sobró",
-  ranOut: "Se acabó",
-  yours: "Este pedido",
-  repeat: "Igual que la semana pasada",
-  perfect: "Justo",
-  partyMissed: "Sobraron tortillas. La semana 3 hubo una boda.",
-  partyFix: "No contar semanas de fiesta",
-  partyLearned: "Aprendió a no contar las fiestas.",
-  letIt: (items) => `Acertó con: ${items}. ¿Que la IA los pida la próxima vez?`,
-  yes: "Sí",
-  no: "Sigue preguntándome",
+  lasts: "Cuánto dura la comida",
+  have: "Hay ahora",
+  toOrder: "De pedidos nuevos",
+  short: "No alcanza",
+  orderBy: "Pedir a más tardar",
 
-  doneAlone: "La próxima vez, la IA pide esos. Tú ves la lista primero.",
-  doneAsk: "La próxima vez, la IA te pregunta todo.",
-  done: "Listo",
-  restart: "Empezar de nuevo",
+  list: "Lista de pedidos",
+  by: (day) => `Para el ${day}`,
+  approve: (cost) => `Sí, pedir esto: ${cost}`,
+  ordered: "Pedido",
+  undo: "Deshacer",
+  nextWeek: "La próxima semana",
+  asks: "La IA te pregunta antes de cada pedido.",
+
+  headToday: (amount) => `Pide ${amount} hoy`,
+  headBy: (amount, day) => `Pide ${amount} a más tardar el ${day}`,
+  headNone: "Nada que pedir",
+  why: (day, wait) =>
+    `Se acaba el ${day}. La entrega tarda ${wait === 1 ? "1 día" : `${wait} días`}.`,
+  then: "Después",
+  less: "Menos",
+  more: "Más",
+  suggests: (amount) => `La IA sugirió ${amount}.`,
+  tooMuch: "Es demasiado. Se puede echar a perder.",
+  notEnough: (day) => `No alcanza para el ${day}.`,
+
+  weekly: "Semana normal",
+  booked: "Pedidos de clientes",
+  chart: "Lo que necesitas cada día",
+  gameShort: "Juego de los Rockets",
+  rainShort: "Lluvia",
+  note: "Nota de cocina",
+  partySkipped: "La IA no contó la semana de la boda.",
+  partyCounted: "La semana de la boda sí cuenta.",
+  countParty: "Contarla",
+  skipParty: "No contarla",
 
   how: "Cómo está hecho",
   split: [
     ["La IA lee", "Ventas, pedidos de clientes y notas de cocina, en cualquier idioma."],
-    ["Cuentas sencillas", "Lo que usas por semana, más pedidos, menos lo que hay. Aquí no hay IA."],
-    ["El dueño decide", "Tú sabes del juego, la lluvia y la boda. La IA aprende de ti."],
+    ["Cuentas sencillas", "Lo que necesitas cada día, menos lo que hay. Aquí no hay IA."],
+    ["El dueño decide", "Cambia cualquier cantidad. Nada se pide hasta que digas que sí."],
   ],
   real: "Qué es real aquí",
   realBody:
-    "Las cuentas funcionan de verdad, así que tus respuestas cambian el resultado. El negocio, sus ventas y la semana que sigue son inventados. Todavía no hay IA en vivo.",
+    "Las cuentas funcionan de verdad, así que tus cambios mueven los días y las cantidades. El negocio y sus números son inventados. No se envía ningún pedido. Todavía no hay IA en vivo.",
 };
 
 const vi: OrderText = {
-  title: "Đặt hàng tuần tới",
+  title: "Cần đặt gì",
   intro: "Không để hết hàng. Không bỏ phí đồ ăn.",
   sample: "Tiệm mẫu. Chưa kết nối AI thật.",
-  itemOf: (n, total) => `Món ${n}/${total}`,
+  today: "Hôm nay",
 
-  ask: "Tuần tới có gì đặc biệt không?",
-  events: { game: "Trận Rockets", rain: "Mưa nhiều", none: "Không có gì" },
-  effects: { game: "Trận Rockets: thêm một chút.", rain: "Mưa: bớt một chút.", none: "" },
+  period: { 7: "Tuần này", 14: "2 tuần tới" },
+  coming: "Sắp tới có gì?",
+  game: "Trận Rockets thứ Sáu",
+  rain: "Cuối tuần mưa",
 
-  orderAsk: (amount) => `Đặt ${amount}?`,
-  order: (amount) => `Đặt ${amount}`,
-  less: "Bớt",
-  more: "Thêm",
-  skipParty: "Đó là tiệc. Đừng tính tuần đó.",
-  skipped: "Không tính tuần có tiệc.",
-  weekly: "Mỗi tuần",
-  booked: "Khách đã đặt",
-  onHand: "Đang có",
-
-  chart: "Đã dùng mỗi tuần",
-  next: "Tới",
-  note: "Ghi chú của bếp",
-  soFar: "Đơn này",
+  orderToday: "Đặt hôm nay",
+  runsOutFirst: "Hết trước tiên",
   total: "Tổng",
 
-  result: "Tuần đó ra sao",
-  leftOver: "Còn dư",
-  ranOut: "Hết hàng",
-  yours: "Đơn này",
-  repeat: "Giống tuần trước",
-  perfect: "Vừa đủ",
-  partyMissed: "Dư bánh tortilla. Tuần 3 có đám cưới.",
-  partyFix: "Từ nay không tính tuần có tiệc",
-  partyLearned: "AI đã học: không tính tuần có tiệc.",
-  letIt: (items) => `AI đúng với: ${items}. Lần sau để AI tự đặt nhé?`,
-  yes: "Đồng ý",
-  no: "Cứ hỏi tôi",
+  lasts: "Đồ ăn đủ đến khi nào",
+  have: "Đang có",
+  toOrder: "Từ đơn mới",
+  short: "Không đủ",
+  orderBy: "Hạn đặt",
 
-  doneAlone: "Lần sau AI đặt các món đó. Bạn xem danh sách trước.",
-  doneAsk: "Lần sau AI hỏi bạn mọi món.",
-  done: "Xong",
-  restart: "Làm lại",
+  list: "Danh sách đặt hàng",
+  by: (day) => `Trước hết ${day}`,
+  approve: (cost) => `Đồng ý, đặt: ${cost}`,
+  ordered: "Đã đặt",
+  undo: "Hoàn tác",
+  nextWeek: "Tuần sau",
+  asks: "AI luôn hỏi bạn trước khi đặt.",
+
+  headToday: (amount) => `Đặt ${amount} hôm nay`,
+  headBy: (amount, day) => `Đặt ${amount}, hạn là ${day}`,
+  headNone: "Không cần đặt",
+  why: (day, wait) => `Sẽ hết vào ${day}. Giao hàng mất ${wait} ngày.`,
+  then: "Sau đó",
+  less: "Bớt",
+  more: "Thêm",
+  suggests: (amount) => `AI đề nghị ${amount}.`,
+  tooMuch: "Nhiều quá. Có thể bị hỏng.",
+  notEnough: (day) => `Không đủ cho ${day}.`,
+
+  weekly: "Tuần bình thường",
+  booked: "Khách đã đặt",
+  chart: "Cần mỗi ngày",
+  gameShort: "Trận Rockets",
+  rainShort: "Mưa",
+  note: "Ghi chú của bếp",
+  partySkipped: "AI không tính tuần có đám cưới.",
+  partyCounted: "Đang tính cả tuần có đám cưới.",
+  countParty: "Tính tuần đó",
+  skipParty: "Đừng tính",
 
   how: "Cách làm ra",
   split: [
     ["AI đọc", "Doanh số, đơn của khách và ghi chú của bếp, bằng mọi ngôn ngữ."],
-    [
-      "Phép tính đơn giản",
-      "Lượng dùng mỗi tuần, cộng đơn của khách, trừ hàng đang có. Không dùng AI.",
-    ],
-    ["Chủ tiệm quyết định", "Bạn biết về trận đấu, cơn mưa và đám cưới. AI học từ bạn."],
+    ["Phép tính đơn giản", "Lượng cần mỗi ngày, trừ hàng đang có. Không dùng AI."],
+    ["Chủ tiệm quyết định", "Đổi số lượng tùy ý. Bạn đồng ý thì mới đặt."],
   ],
   real: "Điều gì là thật",
   realBody:
-    "Phép tính chạy thật, nên câu trả lời của bạn làm thay đổi kết quả. Tiệm, doanh số và tuần tiếp theo đều là ví dụ. Chưa kết nối AI thật.",
+    "Phép tính chạy thật, nên thay đổi của bạn làm đổi ngày và số lượng. Tiệm và các con số đều là ví dụ. Không có đơn nào được gửi đi. Chưa kết nối AI thật.",
 };
 
 export const ORDER_TEXT: Record<Lang, OrderText> = { en, es, vi };
+
+const LETTERS: Record<Lang, string[]> = {
+  en: ["M", "T", "W", "T", "F", "S", "S"],
+  es: ["L", "M", "M", "J", "V", "S", "D"],
+  vi: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
+};
+
+const dateOf = (day: number) => new Date(TODAY.year, TODAY.month, TODAY.date + day);
+
+/** "Friday 8", in the visitor's language. Vietnamese writes the month too. */
+export function dayName(day: number, lang: Lang): string {
+  const name = dateOf(day).toLocaleDateString(lang, { weekday: "long" });
+  const date = dateOf(day).getDate();
+  return lang === "vi"
+    ? `${name.replace("Thứ", "thứ")} ${date}/${TODAY.month + 1}`
+    : `${name} ${date}`;
+}
+
+export const dayLetter = (day: number, lang: Lang) => LETTERS[lang][day % 7];
+export const dayDate = (day: number) => dateOf(day).getDate();

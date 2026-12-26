@@ -9,7 +9,7 @@ const caveat = Caveat({ subsets: ["latin"], weight: "600", variable: "--desk-han
 export const metadata: Metadata = {
   title: "Try it: run a taqueria",
   description:
-    "Run a made-up Montrose taqueria. Pay the bills, order the food, and decide what AI may do alone.",
+    "Run a made-up Montrose taqueria. Pay the bills, plan the food orders, and decide what AI may do alone.",
 };
 
 export default function DemoPage() {

@@ -10,9 +10,9 @@ const TABS = ["bills", "order"] as const;
 type Tab = (typeof TABS)[number];
 
 const NAMES: Record<Lang, Record<Tab, string>> = {
-  en: { bills: "Pay bills", order: "Order food" },
-  es: { bills: "Pagar facturas", order: "Pedir comida" },
-  vi: { bills: "Trả hóa đơn", order: "Đặt hàng" },
+  en: { bills: "Pay bills", order: "Plan orders" },
+  es: { bills: "Pagar facturas", order: "Planear pedidos" },
+  vi: { bills: "Trả hóa đơn", order: "Kế hoạch đặt" },
 };
 
 /** Both demos on one page. #order opens the second one, and ?lang=es opens in Spanish. */

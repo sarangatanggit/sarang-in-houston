@@ -1,170 +1,360 @@
 "use client";
 
-import { useReducer } from "react";
+import { useReducer, useRef, useState } from "react";
 import { amount, type Lang } from "../lang";
-import { DeskBar, useNextQuestion } from "../shared";
+import { DeskBar } from "../shared";
 import {
-  forecast,
-  isGood,
-  type OrderAction,
-  type OrderState,
-  results,
-  startOrder,
-  stepOrder,
+  cost,
+  type Day,
+  type ItemPlan,
+  type PlanAction,
+  type PlanState,
+  planAll,
+  startPlan,
+  stepPlan,
 } from "./engine";
-import { EVENTS, type Item, ITEMS } from "./items";
-import { ORDER_TEXT, type OrderText } from "./text";
+import { GAME_DAY, type Item, ITEMS, RAIN_DAYS } from "./items";
+import { dayDate, dayLetter, dayName, ORDER_TEXT, type OrderText } from "./text";
 
-type History = { past: OrderState[]; now: OrderState };
-type Send = (action: OrderAction | { type: "undo" } | { type: "restart" }) => void;
-
-function reduce(h: History, action: Parameters<Send>[0]): History {
-  if (action.type === "restart") return { past: [], now: startOrder() };
-  if (action.type === "undo") {
-    const now = h.past.at(-1);
-    return now ? { past: h.past.slice(0, -1), now } : h;
-  }
-  const now = stepOrder(h.now, action);
-  return now === h.now ? h : { past: [...h.past, h.now], now };
-}
-
-const GROUNDS = ["#2e6f62", "#f2b632", "#e4574a", "#5b3a9e", "#e4574a"];
+const GROUNDS = ["#5b3a9e", "#e4574a", "#f2b632", "#2e6f62", "#e4574a"];
+const PERIODS = [7, 14] as const;
 
 const oneDecimal = (n: number) => Math.round(n * 10) / 10;
-const dollars = (n: number) => `$${Math.round(n)}`;
+const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
-type Heading = React.Ref<HTMLHeadingElement>;
-type ViewProps = { s: OrderState; t: OrderText; lang: Lang; heading: Heading; send: Send };
+type Send = (action: PlanAction) => void;
+type Shared = { s: PlanState; t: OrderText; lang: Lang };
+type Pick = { selected: string; select: (id: string) => void };
 
+/** What to order, how much and by when. Every change redraws the whole plan. */
 export function OrderDesk({ lang }: { lang: Lang }) {
-  const [{ past, now: s }, send] = useReducer(reduce, null, () => ({
-    past: [],
-    now: startOrder(),
-  }));
-  // Only move the page for a new question, not for every tap on More or Less.
-  const questions = { event: 0, item: 1 + s.index, result: 10, done: 11 };
-  const { root, heading } = useNextQuestion(questions[s.phase]);
+  const [s, send] = useReducer(stepPlan, null, startPlan);
+  const [selected, setSelected] = useState("brisket");
+  const detail = useRef<HTMLDivElement>(null);
   const t = ORDER_TEXT[lang];
-  const place = {
-    event: "",
-    item: t.itemOf(s.index + 1, ITEMS.length),
-    result: t.result,
-    done: t.done,
-  }[s.phase];
+  const plan = planAll(s);
+  const chosen = plan.items.find((p) => p.item.id === selected) ?? plan.items[0];
 
+  // On a phone the details sit below the list, so bring them into view.
+  const select = (id: string) => {
+    setSelected(id);
+    if (window.innerWidth >= 960) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    detail.current?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  };
+
+  const shared = { s, t, lang };
   return (
-    <section ref={root} aria-label={t.title}>
+    <section aria-label={t.title}>
       <h1>{t.title}</h1>
       <p className="desk-intro">{t.intro}</p>
       <p className="desk-sample">{t.sample}</p>
       <DeskBar
-        place={place}
-        words={aloud(s, t, lang)}
+        place={`${t.today}: ${dayName(0, lang)}`}
+        words={aloud(plan, chosen, s, t, lang)}
         lang={lang}
-        onUndo={past.length > 0 ? () => send({ type: "undo" }) : undefined}
       />
-      {s.phase === "event" && <EventView t={t} heading={heading} send={send} />}
-      {s.phase === "item" && <ItemView s={s} t={t} lang={lang} heading={heading} send={send} />}
-      {s.phase === "result" && <Result s={s} t={t} lang={lang} heading={heading} send={send} />}
-      {s.phase === "done" && (
-        <div className="desk-say desk-narrow">
-          <h2 ref={heading} tabIndex={-1}>
-            {t.done}
-          </h2>
-          <p>{s.alone ? t.doneAlone : t.doneAsk}</p>
-          <div className="desk-buttons">
-            <button type="button" className="desk-main" onClick={() => send({ type: "restart" })}>
-              {t.restart}
-            </button>
-          </div>
+      <Controls {...shared} send={send} />
+      <Summary {...shared} plan={plan} />
+      <div className="desk-main-row">
+        <OrderList {...shared} plan={plan} send={send} selected={selected} select={select} />
+        <div className="desk-papers" style={{ background: "#2e6f62" }}>
+          <Timeline {...shared} items={plan.items} selected={selected} select={select} />
         </div>
-      )}
-      {s.phase === "item" && s.decisions.length > 0 && <SoFar s={s} t={t} lang={lang} />}
+      </div>
+      <div ref={detail} className="desk-main-row desk-detail">
+        <Detail key={selected} {...shared} plan={chosen} send={send} />
+      </div>
       <HowItWorks t={t} />
     </section>
   );
 }
 
-function aloud(s: OrderState, t: OrderText, lang: Lang): string {
-  if (s.phase === "event") return `${t.ask} ${EVENTS.map((e) => t.events[e]).join(", ")}`;
-  if (s.phase === "result") return t.result;
-  if (s.phase === "done") return s.alone ? t.doneAlone : t.doneAsk;
-  const item = ITEMS[s.index];
-  const f = forecast(item, s.event, s.skipParty);
-  const facts = factsFor(item, f.weekly, t, lang).map(([term, value]) => `${term}: ${value}`);
-  const ask = t.orderAsk(amount(s.draft ?? f.order, item.unit, lang));
-  return [`${item.name[lang]}. ${ask}`, ...facts].join(" ");
+type Plan = ReturnType<typeof planAll>;
+
+function firstOut(items: ItemPlan[]) {
+  return items
+    .filter((p) => p.runsOut !== undefined)
+    .sort((a, b) => (a.runsOut ?? 0) - (b.runsOut ?? 0) || a.days[1].need - b.days[1].need)[0] as
+    ItemPlan | undefined;
 }
 
-function EventView({ t, heading, send }: Omit<ViewProps, "s" | "lang">) {
+function headline({ orders: [order], item }: ItemPlan, t: OrderText, lang: Lang): string {
+  if (!order) return t.headNone;
+  const size = amount(order.amount, item.unit, lang);
+  return order.day === 0 ? t.headToday(size) : t.headBy(size, dayName(order.day, lang));
+}
+
+function aloud(plan: Plan, chosen: ItemPlan, s: PlanState, t: OrderText, lang: Lang): string {
+  const today = plan.today
+    .map((o) => `${o.item.name[lang]}, ${amount(o.amount, o.item.unit, lang)}`)
+    .join(". ");
+  const status = s.approved.length > 0 ? t.ordered : t.orderToday;
+  const why =
+    chosen.runsOut === undefined ? "" : t.why(dayName(chosen.runsOut, lang), chosen.item.lead);
+  return `${status}: ${today}. ${chosen.item.name[lang]}. ${headline(chosen, t, lang)}. ${why}`;
+}
+
+/* ---------- What the owner knows ---------- */
+
+function Controls({ s, t, send }: Shared & { send: Send }) {
   return (
-    <div className="desk-say desk-narrow">
-      <h2 ref={heading} tabIndex={-1}>
-        {t.ask}
-      </h2>
-      <div className="desk-buttons">
-        {EVENTS.map((event) => (
-          <button key={event} type="button" onClick={() => send({ type: "event", event })}>
-            {t.events[event]}
+    <div className="desk-controls">
+      <div className="desk-switch">
+        {PERIODS.map((period) => (
+          <button
+            key={period}
+            type="button"
+            aria-pressed={s.period === period}
+            onClick={() => send({ type: "period", period })}
+          >
+            {t.period[period]}
           </button>
         ))}
       </div>
+      <fieldset>
+        <legend>{t.coming}</legend>
+        {(["game", "rain"] as const).map((what) => (
+          <label key={what}>
+            <input
+              type="checkbox"
+              checked={s[what]}
+              onChange={() => send({ type: "toggle", what })}
+            />
+            {t[what]}
+          </label>
+        ))}
+      </fieldset>
     </div>
   );
 }
 
-/* ---------- One item at a time ---------- */
-
-function factsFor(item: Item, weekly: number, t: OrderText, lang: Lang): [string, string][] {
-  const show = (n: number) => amount(oneDecimal(n), item.unit, lang);
-  return [
-    [t.weekly, show(weekly)],
-    [t.booked, `+ ${show(item.booked)}`],
-    [t.onHand, `− ${show(item.onHand)}`],
-  ];
+function Summary({ t, lang, plan }: Shared & { plan: Plan }) {
+  const out = firstOut(plan.items);
+  return (
+    <dl className="desk-tiles">
+      <div>
+        <dt>{t.orderToday}</dt>
+        <dd>{dollars(cost(plan.today))}</dd>
+      </div>
+      <div>
+        <dt>{t.total}</dt>
+        <dd>{dollars(cost(plan.orders))}</dd>
+      </div>
+      {out?.runsOut !== undefined && (
+        <div>
+          <dt>{t.runsOutFirst}</dt>
+          <dd>
+            {out.item.name[lang]} <small>{dayName(out.runsOut, lang)}</small>
+          </dd>
+        </div>
+      )}
+    </dl>
+  );
 }
 
-function ItemView({ s, t, lang, heading, send }: ViewProps) {
-  const item = ITEMS[s.index];
-  const f = forecast(item, s.event, s.skipParty);
-  const order = s.draft ?? f.order;
-  const skipped = s.skipParty && item.party !== undefined;
-  const notes = [t.effects[s.event], skipped && t.skipped].filter(Boolean).join(" ");
+/* ---------- The order list ---------- */
+
+type ListProps = Shared & Pick & { plan: Plan; send: Send };
+
+function OrderList({ s, t, lang, plan, send, selected, select }: ListProps) {
+  const approved = s.approved.length > 0;
+  const group = ({ day, orders }: Plan["byDay"][number]) => (
+    <div key={day}>
+      <h3>{day === 0 ? t.today : t.by(dayName(day, lang))}</h3>
+      <ul>
+        {orders.map(({ item, amount: size }) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              aria-pressed={item.id === selected}
+              onClick={() => select(item.id)}
+            >
+              <span>{item.name[lang]}</span>
+              <b>{amount(size, item.unit, lang)}</b>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {day === 0 && !approved && (
+        <button type="button" className="desk-main" onClick={() => send({ type: "approve" })}>
+          {t.approve(dollars(cost(orders)))}
+        </button>
+      )}
+      {day === 0 && approved && (
+        <p className="desk-ordered" role="status">
+          <b>✓ {t.ordered}</b>
+          <button type="button" className="desk-link" onClick={() => send({ type: "undoApprove" })}>
+            {t.undo}
+          </button>
+        </p>
+      )}
+    </div>
+  );
+  const later = plan.byDay.filter(({ day }) => day >= 7);
   return (
-    <div className="desk-main-row">
+    <div className="desk-say desk-order-list">
+      <h2>{t.list}</h2>
+      {plan.byDay.filter(({ day }) => day < 7).map(group)}
+      {later.length > 0 && (
+        <details>
+          <summary>{t.nextWeek}</summary>
+          {later.map(group)}
+        </details>
+      )}
+      <p>{t.asks}</p>
+    </div>
+  );
+}
+
+/* ---------- How long each item lasts ---------- */
+
+/** A day turns yellow as soon as what is on hand is not enough. */
+const lookOf = (d: Day) => (d.short > 0 ? "is-short" : d.ordered > 0 ? "is-ordered" : "is-have");
+
+function Timeline({ s, t, lang, items, selected, select }: Shared & Pick & { items: ItemPlan[] }) {
+  const days = Array.from({ length: s.period }, (_, i) => i);
+  const columns = { gridTemplateColumns: `repeat(${s.period}, minmax(0, 1fr))` };
+  return (
+    <div className="desk-wide">
+      <h2 className="desk-chart-title">{t.lasts}</h2>
+      <Key t={t} short={items.some((p) => p.days.some((d) => d.short > 0))} dot />
+      <div className="desk-days" style={columns} aria-hidden="true">
+        {days.map((day) => (
+          <DayLabel key={day} day={day} lang={lang} />
+        ))}
+      </div>
+      <ul>
+        {items.map(({ item, days: list, orders, runsOut }) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              className="desk-lasts"
+              aria-pressed={item.id === selected}
+              onClick={() => select(item.id)}
+            >
+              <span>{item.name[lang]}</span>
+              {runsOut !== undefined && (
+                <span className="desk-unseen">{t.why(dayName(runsOut, lang), item.lead)}</span>
+              )}
+              <span className="desk-cells" style={columns} aria-hidden="true">
+                {list.map((d, day) => (
+                  // Days never reorder, so the day number is a stable key.
+                  <i key={day} className={lookOf(d)}>
+                    {orders.some((o) => o.day === day) && <b />}
+                  </i>
+                ))}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function DayLabel({ day, lang }: { day: number; lang: Lang }) {
+  return (
+    <span>
+      {dayLetter(day, lang)}
+      <br />
+      {dayDate(day)}
+    </span>
+  );
+}
+
+function Key({ t, short, dot }: { t: OrderText; short: boolean; dot?: boolean }) {
+  return (
+    <ul className="desk-key">
+      <li>
+        <i className="is-have" />
+        {t.have}
+      </li>
+      <li>
+        <i className="is-ordered" />
+        {t.toOrder}
+      </li>
+      {short && (
+        <li>
+          <i className="is-short" />
+          {t.short}
+        </li>
+      )}
+      {dot && (
+        <li>
+          <i className="is-have">
+            <b />
+          </i>
+          {t.orderBy}
+        </li>
+      )}
+    </ul>
+  );
+}
+
+/* ---------- One item ---------- */
+
+function Detail({ s, t, lang, plan, send }: Shared & { plan: ItemPlan; send: Send }) {
+  const { item, orders, runsOut, suggested } = plan;
+  const [order, ...later] = orders;
+  const show = (n: number) => amount(oneDecimal(n), item.unit, lang);
+  const fixed = s.approved.includes(item.id);
+  const shortDay = plan.days.findIndex((d) => d.short > 0);
+  const facts: [string, string][] = [
+    [t.weekly, show(plan.weekly)],
+    [t.booked, item.booked ? `+ ${show(item.booked.amount)}` : "0"],
+    [t.have, show(item.onHand)],
+  ];
+  return (
+    <>
       <div className="desk-say">
         <p className="desk-item">{item.name[lang]}</p>
-        <h2 ref={heading} tabIndex={-1} aria-live="polite">
-          {t.orderAsk(amount(order, item.unit, lang))}
-        </h2>
-        {notes && <p>{notes}</p>}
+        <h2 aria-live="polite">{headline(plan, t, lang)}</h2>
+        {runsOut !== undefined && <p>{t.why(dayName(runsOut, lang), item.lead)}</p>}
+        {shortDay >= 0 && <p className="desk-warn">{t.notEnough(dayName(shortDay, lang))}</p>}
+        {plan.tooMuch && <p className="desk-warn">{t.tooMuch}</p>}
+        {order && order.amount !== suggested && (
+          <p>{t.suggests(amount(suggested, item.unit, lang))}</p>
+        )}
         <dl className="desk-facts">
-          {factsFor(item, f.weekly, t, lang).map(([term, value]) => (
+          {facts.map(([term, value]) => (
             <div key={term}>
               <dt>{term}</dt>
               <dd>{value}</dd>
             </div>
           ))}
         </dl>
-        <div className="desk-buttons">
-          <button type="button" className="desk-main" onClick={() => send({ type: "order" })}>
-            {t.order(amount(order, item.unit, lang))}
-          </button>
-          <button type="button" onClick={() => send({ type: "change", by: -1 })}>
-            − {t.less}
-          </button>
-          <button type="button" onClick={() => send({ type: "change", by: 1 })}>
-            + {t.more}
-          </button>
-          {item.party !== undefined && !s.skipParty && (
-            <button type="button" onClick={() => send({ type: "skipParty" })}>
-              {t.skipParty}
-            </button>
-          )}
-        </div>
+        {later.length > 0 && (
+          <p>
+            {t.then}:{" "}
+            {later
+              .map((o) => `${amount(o.amount, item.unit, lang)} (${dayName(o.day, lang)})`)
+              .join(", ")}
+          </p>
+        )}
+        {fixed ? (
+          <p>
+            <b>✓ {t.ordered}</b>
+          </p>
+        ) : (
+          order && (
+            <div className="desk-buttons">
+              <button
+                type="button"
+                disabled={order.amount <= item.step}
+                onClick={() => send({ type: "change", id: item.id, by: -1 })}
+              >
+                − {t.less}
+              </button>
+              <button type="button" onClick={() => send({ type: "change", id: item.id, by: 1 })}>
+                + {t.more}
+              </button>
+            </div>
+          )
+        )}
       </div>
-      <div className="desk-papers" style={{ background: GROUNDS[s.index] }}>
-        <Chart item={item} need={f.need} skipped={skipped} t={t} />
+      <div className="desk-papers" style={{ background: GROUNDS[ITEMS.indexOf(item)] }}>
+        <DailyChart s={s} t={t} lang={lang} plan={plan} />
         {item.note && (
           <div className="desk-slip desk-wide">
             <p className="desk-source">{t.note}</p>
@@ -172,143 +362,80 @@ function ItemView({ s, t, lang, heading, send }: ViewProps) {
               {item.note.text.es} <span>{item.note.by}</span>
             </p>
             {lang !== "es" && <p className="desk-translated">{item.note.text[lang]}</p>}
+            {item.party !== undefined && (
+              <p className="desk-party">
+                {s.countParty ? t.partyCounted : t.partySkipped}{" "}
+                <button
+                  type="button"
+                  className="desk-link"
+                  onClick={() => send({ type: "toggle", what: "countParty" })}
+                >
+                  {s.countParty ? t.skipParty : t.countParty}
+                </button>
+              </p>
+            )}
           </div>
         )}
       </div>
-    </div>
-  );
-}
-
-type ChartProps = { item: Item; need: number; skipped: boolean; t: OrderText };
-
-function Chart({ item, need, skipped, t }: ChartProps) {
-  const bars = [
-    ...item.used.map((n, i) => ({
-      label: String(i + 1),
-      n,
-      look: skipped && i === item.party ? "is-skipped" : "",
-    })),
-    { label: t.next, n: oneDecimal(need), look: "is-next" },
-  ];
-  const top = Math.max(...bars.map((b) => b.n));
-  return (
-    <div className="desk-wide">
-      <p className="desk-source">{t.chart}</p>
-      <ol className="desk-chart">
-        {bars.map(({ label, n, look }) => (
-          <li key={label} className={look}>
-            <b>{n}</b>
-            <i style={{ height: `${(n / top) * 130}px` }} />
-            <span>{label}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-function SoFar({ s, t, lang }: Pick<ViewProps, "s" | "t" | "lang">) {
-  const total = s.decisions.reduce((sum, d, i) => sum + d.order * ITEMS[i].price, 0);
-  return (
-    <>
-      <h2 className="desk-alone">{t.soFar}</h2>
-      <ul className="desk-list">
-        {s.decisions.map((d, i) => (
-          <li key={d.id}>
-            <span>{ITEMS[i].name[lang]}</span>
-            <b>{amount(d.order, ITEMS[i].unit, lang)}</b>
-          </li>
-        ))}
-        <li>
-          <span>{t.total}</span>
-          <b>{dollars(total)}</b>
-        </li>
-      </ul>
     </>
   );
 }
 
-/* ---------- What happened ---------- */
+function reasons(day: number, item: Item, s: PlanState, t: OrderText): string {
+  return [
+    s.game && day === GAME_DAY && t.gameShort,
+    s.rain && RAIN_DAYS.includes(day) && t.rainShort,
+    item.booked?.day === day && t.booked,
+  ]
+    .filter(Boolean)
+    .join(". ");
+}
 
-function Result({ s, t, lang, heading, send }: ViewProps) {
-  const { yours, totals, earned } = results(s);
-  const party = yours.find((o) => o.item.party !== undefined);
-  const missed = party !== undefined && !s.skipParty && !isGood(party, s.event) && party.left > 0;
-  const learned = s.skipParty && party !== undefined;
+/** Hover, tap or tab to a day to read it. Until then it explains the busiest one. */
+function DailyChart({ s, t, lang, plan }: Shared & { plan: ItemPlan }) {
+  const [looking, setLooking] = useState<number | null>(null);
+  const { item, days } = plan;
+  const top = Math.max(...days.map((d) => d.need));
+  const busiest = days.findIndex((d) => d.need === top);
+  const day = looking !== null && looking < days.length ? looking : busiest;
+  const words = (i: number) => {
+    const why = reasons(i, item, s, t);
+    const need = amount(oneDecimal(days[i].need), item.unit, lang);
+    return `${dayName(i, lang)}: ${need}${why && `. ${why}`}`;
+  };
   return (
-    <div className="desk-main-row">
-      <div className="desk-say">
-        <h2 ref={heading} tabIndex={-1}>
-          {t.result}
-        </h2>
-        <table className="desk-compare">
-          <thead>
-            <tr>
-              <td />
-              <th scope="col">{t.leftOver}</th>
-              <th scope="col">{t.ranOut}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">{t.yours}</th>
-              <td>{dollars(totals.yours.wasted)}</td>
-              <td>{totals.yours.ranOut}</td>
-            </tr>
-            <tr>
-              <th scope="row">{t.repeat}</th>
-              <td>{dollars(totals.repeat.wasted)}</td>
-              <td>{totals.repeat.ranOut}</td>
-            </tr>
-          </tbody>
-        </table>
-        {missed && (
-          <>
-            <p>{t.partyMissed}</p>
-            <div className="desk-buttons">
-              <button type="button" onClick={() => send({ type: "skipParty" })}>
-                {t.partyFix}
-              </button>
-            </div>
-          </>
-        )}
-        {learned && <p>{t.partyLearned}</p>}
-        {earned.length > 0 && (
-          <p className="desk-offer">{t.letIt(earned.map((o) => o.item.name[lang]).join(", "))}</p>
-        )}
-        <div className="desk-buttons">
-          {earned.length > 0 && (
+    <div className="desk-wide">
+      <h3 className="desk-chart-title">{t.chart}</h3>
+      <p className="desk-readout">{words(day)}</p>
+      <ol className="desk-daily" onMouseLeave={() => setLooking(null)}>
+        {days.map((d, i) => (
+          <li key={i}>
             <button
               type="button"
-              className="desk-main"
-              onClick={() => send({ type: "alone", yes: true })}
+              aria-label={words(i)}
+              className={i === day ? "is-looking" : undefined}
+              onMouseEnter={() => setLooking(i)}
+              onFocus={() => setLooking(i)}
+              onClick={() => setLooking(i)}
             >
-              {t.yes}
+              <span className="desk-bar-space">
+                {(["short", "ordered", "have"] as const).map(
+                  (part) =>
+                    d[part] > 0 && (
+                      <i
+                        key={part}
+                        className={`is-${part}`}
+                        style={{ height: `${(d[part] / top) * 100}%` }}
+                      />
+                    ),
+                )}
+              </span>
+              <DayLabel day={i} lang={lang} />
             </button>
-          )}
-          <button type="button" onClick={() => send({ type: "alone", yes: false })}>
-            {t.no}
-          </button>
-        </div>
-      </div>
-      <ul className="desk-list">
-        {yours.map(({ item, left, short }) => (
-          <li key={item.id}>
-            <span>{item.name[lang]}</span>
-            {short > 0 ? (
-              <b className="is-short">
-                {t.ranOut}: {amount(-short, item.unit, lang)}
-              </b>
-            ) : left > 0 ? (
-              <b>
-                {t.leftOver}: {amount(left, item.unit, lang)}
-              </b>
-            ) : (
-              <b>{t.perfect}</b>
-            )}
           </li>
         ))}
-      </ul>
+      </ol>
+      <Key t={t} short={days.some((d) => d.short > 0)} />
     </div>
   );
 }

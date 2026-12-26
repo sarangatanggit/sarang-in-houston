@@ -530,8 +530,146 @@
 
 /* ---------- Ordering ---------- */
 
-.desk-narrow {
-  max-width: 640px;
+.desk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+}
+
+.desk-controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.desk-controls legend {
+  float: left;
+  padding: 0;
+  font-weight: 700;
+}
+
+.desk-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.desk-controls input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--desk-ink);
+}
+
+.invoice-desk .desk-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0 28px;
+  border: 1px solid var(--desk-ink);
+}
+
+.desk-tiles > div {
+  padding: 12px 16px 14px;
+}
+
+.desk-tiles > div:nth-child(2) {
+  border-left: 1px solid var(--desk-ink);
+}
+
+.desk-tiles > div:nth-child(3) {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--desk-ink);
+}
+
+.desk-tiles dt {
+  font-size: 0.9375rem;
+  color: var(--desk-soft);
+}
+
+.desk-tiles dd {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.desk-tiles small {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.desk-order-list details {
+  margin-top: 12px;
+}
+
+.desk-order-list details > div + div,
+.desk-order-list > div {
+  margin-top: 20px;
+}
+
+.invoice-desk .desk-order-list h2,
+.invoice-desk .desk-chart-title {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.desk-order-list h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.desk-order-list h3::first-letter {
+  text-transform: uppercase;
+}
+
+.desk-order-list ul {
+  margin-top: 6px;
+  border-bottom: 1px solid var(--desk-ink);
+}
+
+.invoice-desk .desk-order-list li button {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 10px 12px;
+  border-width: 1px 0 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.desk-order-list li b {
+  flex: none;
+}
+
+.desk-order-list .desk-main {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.desk-ordered {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.desk-order-list > p {
+  margin-top: 20px;
+}
+
+.desk-detail {
+  margin-top: 28px;
+  scroll-margin-top: 12px;
 }
 
 .desk-say .desk-item {
@@ -539,106 +677,175 @@
   font-weight: 700;
 }
 
+.desk-say .desk-warn {
+  color: var(--desk-red);
+  font-weight: 700;
+}
+
+.invoice-desk button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.desk-facts + p {
+  margin-top: 16px;
+}
+
 .desk-papers > .desk-wide {
   grid-column: 1 / -1;
 }
 
-.desk-chart {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(8px, 3vw, 18px);
+.invoice-desk .desk-party {
   margin-top: 12px;
 }
 
-.desk-chart li {
-  flex: 1;
-  display: grid;
-  gap: 4px;
-  text-align: center;
-  font-size: 0.9375rem;
-}
-
-.desk-chart span {
-  white-space: nowrap;
-}
-
-.desk-chart i {
-  display: block;
+/* Marks: solid is on hand, yellow is from an order, dashed is missing. */
+.invoice-desk .is-have {
   background: var(--desk-ink);
 }
 
-.desk-chart .is-next i {
-  border: 3px solid var(--desk-ink);
-  background: #fff;
-}
-
-.desk-chart .is-skipped {
-  color: var(--desk-soft);
-  text-decoration: line-through;
-}
-
-.desk-chart .is-skipped i {
-  background: var(--steel, #d9dbdc);
-}
-
-.desk-list {
-  max-width: 640px;
+.invoice-desk .is-ordered {
+  background: #f2b632;
   border: 1px solid var(--desk-ink);
 }
 
-.desk-alone + .desk-list {
-  margin-top: 14px;
+.invoice-desk .is-short {
+  background: #fff;
+  border: 2px dashed var(--desk-red);
 }
 
-.desk-list li {
+.invoice-desk .desk-key {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 14px;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 10px;
+  font-size: 0.9375rem;
 }
 
-.desk-list li + li {
-  border-top: 1px solid var(--desk-ink);
+.desk-key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
-.desk-list b {
-  text-align: right;
+.desk-key i {
+  width: 18px;
+  height: 18px;
 }
 
-.desk-list .is-short {
-  color: var(--desk-red);
+.desk-key i,
+.desk-cells i {
+  display: grid;
+  place-items: center;
 }
 
-.desk-compare {
-  width: 100%;
-  margin-top: 18px;
-  border-collapse: collapse;
+.desk-key i b,
+.desk-cells i b {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--desk-ink);
+  border-radius: 50%;
+  background: #fff;
 }
 
-.desk-compare :is(th, td) {
-  padding: 10px 0 10px 12px;
-  text-align: right;
-  font-weight: 700;
+.desk-days,
+.desk-cells {
+  display: grid;
+  gap: 2px;
 }
 
-.desk-compare :is(th, td):first-child {
-  padding-left: 0;
-  text-align: left;
+.desk-days {
+  margin: 18px 6px 2px;
 }
 
-.desk-compare thead th {
-  font-size: 0.875rem;
+.desk-days span,
+.desk-daily button > span:last-child {
+  text-align: center;
+  font-size: 0.8125rem;
   font-weight: 400;
+  line-height: 1.25;
   color: var(--desk-soft);
 }
 
-.desk-compare tbody tr {
-  border-top: 1px solid var(--desk-ink);
+.invoice-desk .desk-lasts {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 7px 6px 9px;
+  border: 0;
+  text-align: left;
 }
 
-.desk-say > .desk-offer {
-  margin-top: 22px;
-  font-weight: 700;
+.invoice-desk .desk-order-list li [aria-pressed="true"],
+.invoice-desk .desk-lasts[aria-pressed="true"] {
+  background: #ececec;
+  color: var(--desk-ink);
+}
+
+.desk-cells i {
+  height: 22px;
+}
+
+.desk-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.invoice-desk .desk-readout {
+  min-height: 2.9em;
+  margin-top: 6px;
+}
+
+.desk-readout::first-letter {
+  text-transform: uppercase;
+}
+
+.desk-daily {
+  display: flex;
+  gap: 2px;
+}
+
+.desk-daily li {
+  flex: 1;
+}
+
+.invoice-desk .desk-daily button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 6px clamp(1px, 0.8vw, 8px) 4px;
+  border: 0;
+}
+
+.invoice-desk .desk-daily .is-looking {
+  background: #ececec;
+}
+
+.desk-bar-space {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  height: 130px;
+}
+
+.desk-bar-space i {
+  flex: 0 1 auto;
+}
+
+@media (min-width: 760px) {
+  .invoice-desk .desk-tiles {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+
+  .invoice-desk .desk-tiles > div:nth-child(3) {
+    grid-column: auto;
+    border-top: 0;
+    border-left: 1px solid var(--desk-ink);
+  }
 }
 
 /* ---------- How it's built ---------- */

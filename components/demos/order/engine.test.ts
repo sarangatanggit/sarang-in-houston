@@ -1,60 +1,73 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { forecast, type OrderAction, results, startOrder, stepOrder } from "./engine.ts";
-import { EVENTS, ITEMS } from "./items.ts";
+import { type PlanAction, planAll, planItem, startPlan, stepPlan } from "./engine.ts";
+import { ITEMS } from "./items.ts";
 
 const item = (id: string) => ITEMS.find((i) => i.id === id)!;
-const run = (actions: OrderAction[]) => actions.reduce(stepOrder, startOrder());
-const order: OrderAction = { type: "order" };
-const quiet: OrderAction = { type: "event", event: "none" };
+const run = (...actions: PlanAction[]) => actions.reduce(stepPlan, startPlan());
+const change = (id: string, by: 1 | -1): PlanAction => ({ type: "change", id, by });
+const first = (id: string, s = startPlan()) => planItem(item(id), s).orders[0];
 
-describe("forecast", () => {
-  test("is average use, plus customer orders, minus stock, rounded up", () => {
-    assert.deepEqual(forecast(item("avocados"), "none", false), {
-      weekly: 6.5,
-      need: 7.5,
-      order: 6,
-    });
+describe("when to order", () => {
+  test("is the day it runs out, minus delivery time", () => {
+    const plan = planItem(item("brisket"), startPlan());
+    assert.equal(plan.runsOut, 2);
+    assert.equal(plan.orders[0].day, 0);
+    assert.equal(plan.orders[0].arrives, 2);
   });
-  test("rounds to what the supplier sells", () => {
-    assert.equal(forecast(item("brisket"), "none", false).order, 75);
-  });
-  test("a party week inflates it until the owner says to skip it", () => {
-    assert.equal(forecast(item("tortillas"), "none", false).order, 12);
-    assert.equal(forecast(item("tortillas"), "none", true).order, 10);
-  });
-  test("a game raises it and rain lowers it", () => {
-    const cola = EVENTS.map((e) => forecast(item("cola"), e, false).order);
-    assert.deepEqual(cola, [16, 10, 12]);
+  test("a game brings the cola order forward a day", () => {
+    assert.equal(first("cola").day, 1);
+    assert.equal(first("cola", run({ type: "toggle", what: "game" })).day, 2);
   });
 });
 
-test("changing the number is kept, and marks the item as changed", () => {
-  const s = run([quiet, { type: "change", by: 1 }, order]);
-  assert.deepEqual(s.decisions, [{ id: "avocados", order: 7, changed: true }]);
+describe("how much to order", () => {
+  test("covers every day in every setting, with less than one step to spare", () => {
+    for (const period of [7, 14] as const)
+      for (const game of [true, false])
+        for (const rain of [true, false])
+          for (const countParty of [true, false]) {
+            const s = { ...startPlan(), period, game, rain, countParty };
+            for (const plan of planAll(s).items) {
+              assert.ok(
+                plan.days.every((d) => d.short === 0),
+                plan.item.id,
+              );
+              assert.equal(plan.tooMuch, false);
+              const need = plan.days.reduce((n, d) => n + d.need, 0);
+              const got = plan.orders.reduce((n, o) => n + o.amount, plan.item.onHand);
+              assert.ok(got - need < plan.item.step, plan.item.id);
+            }
+          }
+  });
+  test("a party week raises it only if the owner counts it", () => {
+    const counted = run({ type: "toggle", what: "countParty" });
+    assert.ok(first("tortillas", counted).amount > first("tortillas").amount);
+  });
+  test("food that spoils is split into more orders over two weeks", () => {
+    const s = run({ type: "period", period: 14 });
+    assert.equal(planItem(item("avocados"), s).orders.length, 3);
+    assert.equal(planItem(item("cola"), s).orders.length, 1);
+  });
 });
 
-test("a week of plain yeses over-orders tortillas, so they don't earn trust", () => {
-  const s = run([quiet, order, order, order, order, order]);
-  assert.equal(s.phase, "result");
-  const { yours, earned } = results(s);
-  assert.equal(yours[1].left, 2);
-  assert.ok(!earned.some((o) => o.item.id === "tortillas"));
-});
-
-test("skipping the party fixes tortillas in every kind of week", () => {
-  for (const event of EVENTS) {
-    const s = run([
-      { type: "event", event },
-      order,
-      { type: "skipParty" },
-      order,
-      order,
-      order,
-      order,
-    ]);
-    const { totals, earned } = results(s);
-    assert.equal(totals.yours.ranOut, 0, event);
-    assert.equal(earned.length, ITEMS.length, event);
-  }
+describe("the owner's changes", () => {
+  test("too little shows which days run short or adds a later order", () => {
+    const less = run(...Array.from({ length: 30 }, () => change("brisket", -1)));
+    const plan = planItem(item("brisket"), less);
+    assert.equal(plan.orders[0].amount, 5);
+    assert.ok(plan.orders.length > 1);
+  });
+  test("too much is flagged for food that spoils", () => {
+    const more = run(...Array.from({ length: 4 }, () => change("avocados", 1)));
+    assert.equal(planItem(item("avocados"), more).tooMuch, true);
+  });
+  test("approving fixes today's amounts until it is undone", () => {
+    const s = run({ type: "approve" });
+    assert.deepEqual([...s.approved].sort(), ["brisket", "limes"]);
+    assert.equal(stepPlan(s, change("brisket", 1)), s);
+    const twoWeeks = stepPlan(s, { type: "period", period: 14 });
+    assert.equal(first("limes", twoWeeks).amount, first("limes", s).amount);
+    assert.deepEqual(stepPlan(s, { type: "undoApprove" }).approved, []);
+  });
 });
