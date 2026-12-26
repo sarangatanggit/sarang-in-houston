@@ -182,6 +182,29 @@ button {
   margin-top: 24px;
 }
 
+/* A smaller piece, hung under the others */
+
+.small-work {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 340px);
+  gap: 32px;
+  align-items: end;
+}
+
+.small-work .frame {
+  padding: 10px;
+}
+
+.small-work .wall-label {
+  margin: 0;
+  padding-bottom: 16px;
+}
+
+.small-work p {
+  margin-top: 8px;
+}
+
 .frame {
   display: block;
   width: 100%;
@@ -223,6 +246,9 @@ button {
 }
 .c {
   fill: var(--c);
+}
+.ground {
+  fill: var(--ground);
 }
 .paper {
   fill: #fff;
@@ -553,6 +579,12 @@ button {
 
   .work:nth-child(n) {
     margin-top: 0;
+  }
+
+  .small-work {
+    grid-column: auto;
+    grid-template-columns: 2fr 3fr;
+    gap: 20px;
   }
 }
 

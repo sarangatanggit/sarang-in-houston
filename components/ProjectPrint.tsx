@@ -11,6 +11,8 @@ export function ProjectPrint({ project, start }: { project: Project; start: numb
   const [at, setAt] = useState(start);
   const colors = colorSets[at % colorSets.length];
 
+  const how = project.team ? "How we built it" : "How I built it";
+
   return (
     <article className="work">
       <button
@@ -39,8 +41,8 @@ export function ProjectPrint({ project, start }: { project: Project; start: numb
           </div>
         </dl>
         <p>{project.summary}</p>
-        <Link href={`/work/${project.slug}`} aria-label={`How I built it: ${project.title}`}>
-          How I built it
+        <Link href={`/work/${project.slug}`} aria-label={`${how}: ${project.title}`}>
+          {how}
         </Link>
       </div>
     </article>

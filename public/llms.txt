@@ -5,7 +5,7 @@ Sarang is a product manager in Houston, Texas who builds AI helpers that take on
 ## Work
 - https://fourteen64studios.com/work/invoices : an invoicing agent that turns one sentence into a finished invoice
 - https://fourteen64studios.com/work/contracts : a document agent that turns 100+ contracts into a payment schedule, with unclear items sent to a person
-- https://fourteen64studios.com/work/handbook : a documentation agent that keeps training guides current
+- https://fourteen64studios.com/work/food-bank : a team hackathon prototype for the Montgomery County Food Bank that sorts order comments, with staff approving every change
 
 ## Contact
 - Book a call: https://book.vimcal.com/p/sarangpatel/30mins

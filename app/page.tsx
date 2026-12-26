@@ -3,8 +3,10 @@ import Image from "next/image";
 import { Contact } from "@/components/Contact";
 import { ChoppedName } from "@/components/ChoppedName";
 import { Posters } from "@/components/Posters";
+import { Print } from "@/components/Print";
 import { ProjectPrint } from "@/components/ProjectPrint";
-import { projects, site, steps } from "@/content/site";
+import { colorSets, colorStyle } from "@/content/colors";
+import { privateWork, projects, site, steps } from "@/content/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -52,6 +54,17 @@ export default function Home() {
           {projects.map((p, i) => (
             <ProjectPrint key={p.slug} project={p} start={i} />
           ))}
+          <article className="small-work">
+            <div className="frame" style={colorStyle(colorSets[4])}>
+              <span className="print">
+                <Print art="covered" />
+              </span>
+            </div>
+            <div className="wall-label">
+              <h3>{privateWork.title}</h3>
+              <p>{privateWork.text}</p>
+            </div>
+          </article>
         </section>
 
         <section id="how" className="how">
@@ -82,7 +95,7 @@ export default function Home() {
               I’ve been building products for more than 15 years, at CSID (now part of Experian),
               Hello Alice, Scout and Charles Schwab. At Scout I helped get more than $25 million to
               student athletes, and nudged the people around me to try AI. I’ve also worked on AI
-              transformation at IFF, and joined a hackathon with the Montgomery County Food Bank.
+              transformation at IFF.
             </p>
             <p>
               Off the clock it’s Montrose, the Tex-Mex spots I’ve been going to since I was a kid,

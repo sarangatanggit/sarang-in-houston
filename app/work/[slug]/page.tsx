@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const index = projects.findIndex((p) => p.slug === slug);
   if (index < 0) notFound();
-  const { title, detail, art } = projects[index];
+  const { title, detail, art, team } = projects[index];
   const next = projects[(index + 1) % projects.length];
 
   return (
@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
             <p>{detail.before}</p>
           </section>
           <section>
-            <h2>What I built</h2>
+            <h2>{team ? "What we built" : "What I built"}</h2>
             <ol>
               {detail.built.map((b) => (
                 <li key={b}>{b}</li>
@@ -75,6 +75,11 @@ export default async function ProjectPage({ params }: Props) {
           <section>
             <h2>Made with</h2>
             <p>{detail.tools.join(", ")}</p>
+            {detail.link && (
+              <p>
+                <a href={detail.link.url}>{detail.link.text}</a>
+              </p>
+            )}
           </section>
           <p className="onward">
             <Link href="/#work">Back to all projects</Link>

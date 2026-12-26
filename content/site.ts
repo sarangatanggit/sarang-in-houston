@@ -15,6 +15,8 @@ export type Project = {
   title: string;
   summary: string;
   art: Art;
+  /** Built with others, so the page says "we". */
+  team?: boolean;
   /** Two facts for the wall label. */
   label: [string, string][];
   detail: {
@@ -24,6 +26,7 @@ export type Project = {
     person: string;
     after: string;
     tools: string[];
+    link?: { text: string; url: string };
   };
 };
 
@@ -83,33 +86,44 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "handbook",
-    art: "book",
+    slug: "food-bank",
+    art: "crate",
     label: [
-      ["Before", "Ask Sarang"],
-      ["Now", "Look it up"],
+      ["Made at", "Hackathon"],
+      ["Status", "Prototype"],
     ],
-    title: "A handbook that keeps itself current",
+    title: "Every food request, read",
     summary:
-      "Screen recordings and old notes become step-by-step guides. New hires find their own answers, and repeat training fell by more than 80%.",
+      "Food pantries type what they need into a comment box, and a lot of it gets missed. This sorts every request, then asks a person before changing an order.",
+    team: true,
     detail: {
-      lead: "A helper that writes the how-to guides nobody has time to write.",
+      lead: "A prototype for the Montgomery County Food Bank, built by our team of four at a Houston hackathon.",
       before:
-        "New people learned the job from old videos and scattered notes. The videos went out of date fast. The notes said what to do but never why. Everything else was in one person’s head.",
+        "Local partners order food from a list. When they can’t find something, they type it in a comment box: “Need 8 gallons of milk,” “leche 6 galones,” “any turkeys left?” One staff member reads all of it and adds the items by hand. In two weeks of sample orders, only 35 of 112 items asked for this way were added correctly.",
       built: [
-        "I started with the questions new hires were really asking, and where the old notes let them down.",
-        "Someone who knows the job records their screen and talks it through, once.",
-        "The helper takes that recording, along with the existing notes and the product itself, and writes a step-by-step guide. It covers how something works and why it’s done that way.",
-        "When something changes, it updates the guide that’s already there and keeps what people wrote before.",
+        "I wrote the plan for how a review should work, from the first comment to the packing list.",
+        "The helper reads every comment, in English or Spanish, and splits it into separate requests. The sample had 269.",
+        "It sorts them. 87 were clear enough to add right away. The rest were missing a detail, changed an order, or needed a person to answer.",
+        "At the end, it makes a simple packing list for each order that a volunteer can follow.",
       ],
       person:
-        "A person still does the explaining. The helper does the writing up. I checked the guides with new hires to make sure they made sense.",
+        "Nothing goes back to the food bank’s ordering system until a staff member signs off. The helper can’t make up an item or guess an amount. Phone numbers and emails are removed before the AI sees anything.",
       after:
-        "Repeat training dropped by more than 80%. New hires look things up themselves, and the know-how stays when someone leaves.",
-      tools: ["Claude Code", "Notion", "Loom", "GitHub"],
+        "It works on the sample orders. It isn’t connected to the food bank’s real system. The next step would be a practice run on one day of real orders.",
+      tools: ["Claude", "Python"],
+      link: {
+        text: "See the team’s code",
+        url: "https://github.com/rfh0393/Claude-impact-lab-hotpot",
+      },
     },
   },
 ];
+
+/** Work that can only be described in general terms. */
+export const privateWork = {
+  title: "From a private collection",
+  text: "AI transformation work at IFF. The details stay with them.",
+};
 
 export const steps = [
   { title: "At first", text: "It drafts. You check every one." },

@@ -1,7 +1,4 @@
-export type Art = "receipt" | "stack" | "book";
-
-// A half circle of rays behind the book.
-const RAYS = Array.from({ length: 9 }, (_, i) => i * 22.5 - 90);
+export type Art = "receipt" | "stack" | "crate" | "covered";
 
 const ART = {
   // One sentence goes in, a finished invoice comes out.
@@ -46,24 +43,33 @@ const ART = {
       </g>
     </g>
   ),
-  // What people know, opened up for everyone.
-  book: (
+  // A crate of groceries, ready for pickup.
+  crate: (
     <>
-      {RAYS.map((angle) => (
-        <path
-          key={angle}
-          d="M160 236L141 -40H179Z"
-          className="b"
-          transform={`rotate(${angle} 160 236)`}
-        />
-      ))}
-      <circle cx="160" cy="206" r="78" className="c" />
-      <path d="M160 226C124 196 72 192 22 208V322C72 306 124 310 160 338Z" className="paper" />
-      <path d="M160 226C196 196 248 192 298 208V322C248 306 196 310 160 338Z" className="a" />
-      <path d="M46 236C78 230 110 234 136 246M46 262C78 256 110 260 136 272" className="line" />
+      <circle cx="160" cy="150" r="128" className="b" />
+      <path d="M52 114L82 78V50H122V78L152 114V250H52Z" className="paper" />
+      <path d="M52 146H152V190H52Z" className="a" />
+      <path d="M176 92C176 66 196 54 222 54C248 54 268 66 268 92V250H176Z" className="c" />
+      <path d="M198 92L220 114M226 82L248 104" className="line" />
+      <circle cx="164" cy="204" r="46" className="ground" />
+      <path d="M164 164C164 148 172 138 186 134" className="line" />
+      <path d="M24 214H296V262H24ZM24 274H296V322H24Z" className="a" />
+      <path d="M40 214H64V322H40ZM256 214H280V322H256Z" className="paper" />
+      <path d="M96 238H224" className="stroke" />
+    </>
+  ),
+  // Work that stays private: a frame with a cloth over it.
+  covered: (
+    <>
+      <path d="M52 70H268V320H52Z" className="a" />
+      <path d="M72 90H248V300H72Z" className="b" />
       <path
-        d="M184 246C210 234 242 230 274 236M184 272C210 260 242 256 274 262"
-        className="stroke thin"
+        d="M36 52H284V214C272 236 256 236 244 216C232 250 210 254 196 224C184 262 158 264 146 228C132 252 110 250 100 220C86 242 50 240 36 212Z"
+        className="c"
+      />
+      <path
+        d="M100 220C104 170 98 120 106 84M146 228C150 180 142 150 148 116M196 224C190 170 200 130 194 84M244 216C240 176 248 150 242 120"
+        className="line"
       />
     </>
   ),
@@ -71,10 +77,10 @@ const ART = {
 
 /**
  * Colors come from the CSS variables a color set puts on a parent.
- * `wide` is for the banner, where the tall receipt has to fit instead of being cropped.
+ * `wide` is for the banner, where tall drawings have to fit instead of being cropped.
  */
 export function Print({ art, wide = false }: { art: Art; wide?: boolean }) {
-  const fit = wide && art === "receipt" ? "meet" : "slice";
+  const fit = wide && art !== "stack" ? "meet" : "slice";
   return (
     <svg
       className="art"
