@@ -101,7 +101,7 @@ export const projects: Project[] = [
       before:
         "Local partners order food from a list. When they can’t find something, they type it in a comment box: “Need 8 gallons of milk,” “leche 6 galones,” “any turkeys left?” One staff member reads all of it and adds the items by hand. In two weeks of sample orders, only 35 of 112 items asked for this way were added correctly.",
       built: [
-        "I wrote the plan for how a review should work, from the first comment to the packing list.",
+        "We started with a plan for how a review should work, from the first comment to the packing list.",
         "The helper reads every comment, in English or Spanish, and splits it into separate requests. The sample had 269.",
         "It sorts them. 87 were clear enough to add right away. The rest were missing a detail, changed an order, or needed a person to answer.",
         "At the end, it makes a simple packing list for each order that a volunteer can follow.",
@@ -122,7 +122,7 @@ export const projects: Project[] = [
 /** Work that can only be described in general terms. */
 export const privateWork = {
   title: "From a private collection",
-  text: "AI transformation work at IFF. The details stay with them.",
+  text: "At IFF I worked on AI transformation, helping teams bring AI into their everyday work. The details stay with them.",
 };
 
 export const steps = [
