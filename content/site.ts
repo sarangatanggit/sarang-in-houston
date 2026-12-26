@@ -1,4 +1,4 @@
-import type { Pattern } from "@/components/Sneaker";
+import type { Art } from "@/components/Print";
 
 export const site = {
   url: "https://fourteen64studios.com",
@@ -14,8 +14,8 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
-  pattern: Pattern;
-  /** Two facts for the shoebox label. */
+  art: Art;
+  /** Two facts for the wall label. */
   label: [string, string][];
   detail: {
     lead: string;
@@ -30,7 +30,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "invoices",
-    pattern: "lines",
+    art: "receipt",
     label: [
       ["Before", "10 minutes"],
       ["Now", "Under 1"],
@@ -39,25 +39,25 @@ export const projects: Project[] = [
     summary:
       "Someone types “Invoice Acme University for April, $24,500.” A finished invoice comes back in under a minute. It used to take ten.",
     detail: {
-      lead: "A billing agent for a finance team that was building every invoice by hand.",
+      lead: "A helper for a finance team that was making every invoice by hand.",
       before:
-        "Every invoice was built by hand in Google Sheets. Each client had their own format, bank details and naming rules, and those rules lived in informal notes. An urgent request meant dropping other work, and slow invoices meant slow payments.",
+        "Someone filled in a spreadsheet for every invoice. Each client wanted it a different way, and those details lived in people’s notes. A rush request meant dropping everything else. And when invoices go out late, the money comes in late.",
       built: [
-        "I wrote down every client’s billing rules first and stored them as versioned YAML files in GitHub, so there was one place to look.",
-        "A Claude Code agent reads a plain-English request, loads that client’s file, and applies the right invoice number and file name.",
-        "It fills in the team’s existing Google Sheets template and leaves it ready to export as a PDF.",
-        "When someone confirms a new preference, the agent writes it back to the client’s file, so the next invoice needs fewer questions.",
+        "I started by writing down how each client likes to be billed, and put it all in one place.",
+        "Now someone types a request the way they’d text a coworker. The helper looks up that client and works out the details, down to the invoice number.",
+        "It fills in the same spreadsheet the team already used, ready to save as a PDF and send.",
+        "When a client’s preferences change, it remembers, so the next invoice takes fewer questions.",
       ],
       person:
-        "If something is missing, the agent stops and asks. It doesn’t ask for anything it already has on file.",
+        "If something is missing, the helper stops and asks. It never asks for something it already knows.",
       after:
-        "Prep time fell by 95%, from about ten minutes to less than one. Account managers can make an invoice without knowing the spreadsheet, and the team didn’t have to buy a billing platform.",
+        "An invoice that took about ten minutes now takes less than one. Anyone on the team can make one, and the company didn’t have to buy new billing software.",
       tools: ["Claude Code", "GitHub", "Google Sheets"],
     },
   },
   {
     slug: "contracts",
-    pattern: "grid",
+    art: "stack",
     label: [
       ["Before", "Days"],
       ["Now", "Hours"],
@@ -66,25 +66,25 @@ export const projects: Project[] = [
     summary:
       "More than 100 contracts go in. One clean spreadsheet comes out, in hours instead of days. Anything unclear goes to a person.",
     detail: {
-      lead: "A document agent that turns a folder of legal paperwork into a payment schedule.",
+      lead: "A helper that reads a pile of contracts and works out who gets paid, how much and when.",
       before:
-        "Bringing on a client meant reading 100 or more contracts, offer letters and pay schedules, then converting them into a strict import spreadsheet. Some payments were monthly, some were one-time, some had their own dates. It took days, and people waited longer for their first payment.",
+        "Every new client arrived with 100 or more contracts, offer letters and pay schedules. Someone had to read them all and type the details into one spreadsheet, exactly right. Some people were paid monthly, some once, some on their own dates. It took days, and people waited longer for their first payment.",
       built: [
-        "Before writing a prompt, I encoded the platform’s import format, its payment rules and its validation checks. A wrong rule here meant a wrong payment to a real person.",
-        "The agent reads a mixed folder of PDF, Word and Excel files and pulls out names, amounts and terms.",
-        "It sorts each payment as one-time, recurring or ad hoc, and expands recurring ones into a row per payment. A batch came to more than 1,200 rows.",
-        "It hands back the import file, an exceptions report, and a list of the assumptions it made.",
+        "I wrote the rules down first: what a correct payment looks like, and what to double-check. A mistake here means a real person gets paid the wrong amount.",
+        "The helper reads the whole folder, whether a file is a PDF, a Word document or a spreadsheet. It pulls out the names, amounts and terms.",
+        "It turns each contract into a list of payments with dates. One batch came to more than 1,200 payments.",
+        "It hands back the finished spreadsheet, a list of anything that looked off, and a note of every assumption it made.",
       ],
       person:
-        "Missing or conflicting details go on the exceptions report instead of being guessed. The team spends its time on those, and no longer on retyping.",
+        "When a detail is missing or two papers disagree, the helper doesn’t guess. It puts the question on a list for a person. The team spends its time on those, not on typing.",
       after:
-        "Days of prep became a few hours per client, with fewer errors and faster first payments. The same rules later shaped the platform’s self-service onboarding.",
+        "Days of work became a few hours for each client, with fewer mistakes and faster first payments. The same rules later helped clients get set up on their own.",
       tools: ["Claude Cowork", "GitHub", "PDF, Word and Excel files"],
     },
   },
   {
     slug: "handbook",
-    pattern: "sun",
+    art: "book",
     label: [
       ["Before", "Ask Sarang"],
       ["Now", "Look it up"],
@@ -93,19 +93,19 @@ export const projects: Project[] = [
     summary:
       "Screen recordings and old notes become step-by-step guides. New hires find their own answers, and repeat training fell by more than 80%.",
     detail: {
-      lead: "A documentation agent for the questions new hires keep asking.",
+      lead: "A helper that writes the how-to guides nobody has time to write.",
       before:
-        "New people learned the product from one-off Loom videos and scattered Notion pages. The videos went stale fast, the pages said what the product did and never why, and the rest lived in one person’s head.",
+        "New people learned the job from old videos and scattered notes. The videos went out of date fast. The notes said what to do but never why. Everything else was in one person’s head.",
       built: [
-        "I started with the questions new hires were really asking, and where the existing pages let them down.",
-        "A reusable Claude Code skill takes a Loom transcript, the related Notion pages and the linked code.",
-        "It writes a step-by-step guide that covers how something works, why it was built that way, and where it lives in the code.",
-        "New information is merged into the existing page, so nothing already written gets lost.",
+        "I started with the questions new hires were really asking, and where the old notes let them down.",
+        "Someone who knows the job records their screen and talks it through, once.",
+        "The helper takes that recording, along with the existing notes and the product itself, and writes a step-by-step guide. It covers how something works and why it’s done that way.",
+        "When something changes, it updates the guide that’s already there and keeps what people wrote before.",
       ],
       person:
-        "Someone who knows the product still records the walkthrough and explains the reasoning. The agent does the writing up. I checked the guides with new hires.",
+        "A person still does the explaining. The helper does the writing up. I checked the guides with new hires to make sure they made sense.",
       after:
-        "Repeat training dropped by more than 80%. New hires look things up themselves, and the reasons behind decisions stay put when people move on.",
+        "Repeat training dropped by more than 80%. New hires look things up themselves, and the know-how stays when someone leaves.",
       tools: ["Claude Code", "Notion", "Loom", "GitHub"],
     },
   },

@@ -55,7 +55,7 @@ export default function Home() {
         </section>
 
         <section id="how" className="how">
-          <h2>Please touch the art. Trust it a little at a time.</h2>
+          <h2>Trust it a little at a time.</h2>
           <ol className="steps">
             {steps.map((s) => (
               <li key={s.title}>
@@ -77,7 +77,7 @@ export default function Home() {
             />
           </span>
           <div>
-            <h2>About the artist</h2>
+            <h2>About me</h2>
             <p>
               I’ve been building products for more than 15 years, at CSID (now part of Experian),
               Hello Alice, Scout and Charles Schwab. At Scout I helped get more than $25 million to
