@@ -1,0 +1,9 @@
+.demo {
+  gap: 20px;
+}
+
+/* The desk scrolls itself to each new bill, so the links stay at the top of the page. */
+.demo .top {
+  position: static;
+  margin-block: -20px 0;
+}
