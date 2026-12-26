@@ -635,6 +635,15 @@ button {
 }
 
 @media (max-width: 700px) {
+  .small-work {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .small-work .frame {
+    width: 200px;
+  }
+
   .page {
     padding: 20px 20px 88px;
     gap: 96px;

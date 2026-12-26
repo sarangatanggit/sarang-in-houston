@@ -7,7 +7,7 @@ import { Posters } from "@/components/Posters";
 import { Print } from "@/components/Print";
 import { ProjectPrint } from "@/components/ProjectPrint";
 import { colorSets, colorStyle } from "@/content/colors";
-import { privateWork, projects, site, steps } from "@/content/site";
+import { inProgress, projects, site, steps } from "@/content/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -61,12 +61,12 @@ export default function Home() {
           <article className="small-work">
             <div className="frame" style={colorStyle(colorSets[4])}>
               <span className="print">
-                <Print art="covered" />
+                <Print art="gathered" />
               </span>
             </div>
             <div className="wall-label">
-              <h3>{privateWork.title}</h3>
-              <p>{privateWork.text}</p>
+              <h3>{inProgress.title}</h3>
+              <p>{inProgress.text}</p>
             </div>
           </article>
         </section>

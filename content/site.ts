@@ -119,10 +119,10 @@ export const projects: Project[] = [
   },
 ];
 
-/** Work that can only be described in general terms. */
-export const privateWork = {
-  title: "From a private collection",
-  text: "At IFF I worked on AI transformation, helping teams bring AI into their everyday work. The details stay with them.",
+/** Work in progress, described in general terms only. */
+export const inProgress = {
+  title: "One place to look",
+  text: "A research team’s test results were spread across spreadsheets, slides and people’s memories. I’m leading product work on an early AI helper: drop in a file, and it helps pull the results together, with less work by hand.",
 };
 
 export const steps = [

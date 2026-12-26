@@ -1,4 +1,4 @@
-export type Art = "receipt" | "stack" | "crate" | "covered";
+export type Art = "receipt" | "stack" | "crate" | "gathered";
 
 const ART = {
   // One sentence goes in, a finished invoice comes out.
@@ -58,19 +58,22 @@ const ART = {
       <path d="M96 238H224" className="stroke" />
     </>
   ),
-  // Work that stays private: a frame with a cloth over it.
-  covered: (
+  // Loose scraps settle into one neat stack.
+  gathered: (
     <>
-      <path d="M52 70H268V320H52Z" className="a" />
-      <path d="M72 90H248V300H72Z" className="b" />
-      <path
-        d="M36 52H284V214C272 236 256 236 244 216C232 250 210 254 196 224C184 262 158 264 146 228C132 252 110 250 100 220C86 242 50 240 36 212Z"
-        className="c"
-      />
-      <path
-        d="M100 220C104 170 98 120 106 84M146 228C150 180 142 150 148 116M196 224C190 170 200 130 194 84M244 216C240 176 248 150 242 120"
-        className="line"
-      />
+      <path d="M176 262H296V292H176Z" className="a" />
+      <path d="M176 226H296V256H176Z" className="b" />
+      <path d="M176 190H296V220H176Z" className="c" />
+      <path d="M176 154H296V184H176Z" className="a" />
+      <path d="M176 118H296V148H176Z" className="b" />
+      <path d="M20 44L70 30L78 68L30 78Z" className="c" />
+      <path d="M96 66L140 82L126 116L84 98Z" className="b" />
+      <path d="M22 128L62 116L80 150L36 166Z" className="a" />
+      <path d="M98 146L142 140L146 168L102 176Z" className="c" />
+      <path d="M16 206L58 214L50 250L12 240Z" className="b" />
+      <path d="M86 204L132 210L128 238L84 236Z" className="a" />
+      <path d="M36 286L76 272L88 304L48 320Z" className="c" />
+      <path d="M112 262L148 262L148 290L112 292Z" className="b" />
     </>
   ),
 };
