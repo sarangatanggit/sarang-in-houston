@@ -15,6 +15,12 @@ const NAMES: Record<Lang, Record<Tab, string>> = {
   vi: { bills: "Trả hóa đơn", order: "Kế hoạch đặt" },
 };
 
+const LABELS: Record<Lang, { demos: string; language: string }> = {
+  en: { demos: "Demos", language: "Language" },
+  es: { demos: "Demostraciones", language: "Idioma" },
+  vi: { demos: "Bản dùng thử", language: "Ngôn ngữ" },
+};
+
 /** Both demos on one page. #order opens the second one, and ?lang=es opens in Spanish. */
 export function Demos() {
   const [tab, setTab] = useState<Tab>("bills");
@@ -49,14 +55,14 @@ export function Demos() {
   return (
     <div className="invoice-desk" lang={lang}>
       <div className="desk-top">
-        <nav className="desk-switch">
+        <nav className="desk-switch" aria-label={LABELS[lang].demos}>
           {TABS.map((name) => (
             <a key={name} href={`#${name}`} aria-current={name === tab ? "page" : undefined}>
               {NAMES[lang][name]}
             </a>
           ))}
         </nav>
-        <div className="desk-switch">
+        <div className="desk-switch" role="group" aria-label={LABELS[lang].language}>
           {LANGUAGES.map(({ code, name }) => (
             <button
               key={code}

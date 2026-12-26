@@ -296,7 +296,7 @@ function Papers({ bill, a, t, lang, ground }: BillProps & { ground: string }) {
             <tbody>
               {bill.lines.map((line) => (
                 <tr key={line.item.en}>
-                  <td>{line.item.en}</td>
+                  <th scope="row">{line.item.en}</th>
                   <td>
                     <Mark on={flagged(line, "count")}>{amount(line.billed, line.unit, "en")}</Mark>
                   </td>
@@ -331,13 +331,13 @@ function Papers({ bill, a, t, lang, ground }: BillProps & { ground: string }) {
           <tbody>
             {bill.lines.map((line) => (
               <tr key={line.item.en}>
-                <td>{line.item[lang]}</td>
+                <th scope="row">{line.item[lang]}</th>
                 <td>{amount(line.ordered, line.unit, lang)}</td>
                 <td>{money(line.agreedPrice)}</td>
               </tr>
             ))}
             <tr>
-              <td>{t.bank}</td>
+              <th scope="row">{t.bank}</th>
               <td colSpan={2}>{bill.bank.onFile}</td>
             </tr>
           </tbody>

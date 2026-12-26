@@ -128,7 +128,7 @@
   }
 }
 
-.desk-papers td + td {
+.desk-papers :is(th, td) + td {
   white-space: nowrap;
 }
 
@@ -229,7 +229,6 @@
   padding-left: 0;
 }
 
-.desk-papers th,
 .invoice-desk .desk-source {
   font-size: 0.875rem;
   color: var(--desk-soft);
@@ -487,6 +486,11 @@
   border-right: 0;
 }
 
+/* This button sits on black, where the usual outline would not show. */
+.invoice-desk .desk-run button:focus-visible {
+  outline-offset: -6px;
+}
+
 @media (min-width: 560px) {
   .desk-labels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -562,8 +566,8 @@
 }
 
 .desk-controls input {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   margin: 0;
   accent-color: var(--desk-ink);
 }
@@ -904,6 +908,7 @@
 
 .desk-how :is(th, td) {
   text-align: left;
+  font-weight: 400;
   padding: 10px 16px 10px 0;
   border-bottom: 1px solid var(--desk-ink);
   vertical-align: top;

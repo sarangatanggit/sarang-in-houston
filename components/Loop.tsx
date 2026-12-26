@@ -69,7 +69,7 @@ export function Loop() {
           <span>Then around again with the next one.</span>
         </p>
       </div>
-      <ol>
+      <ol role="list">
         {loop.map((stop, i) => (
           <li key={stop.title}>
             <span className="dot" style={{ background: DOTS[i] }} aria-hidden="true" />

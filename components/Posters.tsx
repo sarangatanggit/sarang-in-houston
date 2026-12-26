@@ -36,7 +36,7 @@ const ART = {
 
 export function Posters() {
   return (
-    <ul className="posters">
+    <ul className="posters" role="list">
       {sideProjects.map((p) => (
         <li key={p.name}>
           <a href={p.url}>
