@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Caveat } from "next/font/google";
 import Link from "next/link";
-import { InvoiceDesk } from "@/components/invoice-desk";
+import { Demos } from "@/components/demos";
 import "./demo.css";
 
 const caveat = Caveat({ subsets: ["latin"], weight: "600", variable: "--desk-hand-font" });
 
 export const metadata: Metadata = {
-  title: "Friday bills",
+  title: "Try it: run a taqueria",
   description:
-    "Run a made-up Montrose taqueria for a day, and decide how much AI may pay on its own.",
+    "Run a made-up Montrose taqueria. Pay the bills, order the food, and decide what AI may do alone.",
 };
 
 export default function DemoPage() {
@@ -23,7 +23,7 @@ export default function DemoPage() {
           Sarang
         </Link>
       </nav>
-      <InvoiceDesk />
+      <Demos />
     </main>
   );
 }

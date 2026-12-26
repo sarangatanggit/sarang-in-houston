@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useReducer, useState } from "react";
 import { BILLS, type Bill, type Line } from "./bills";
 import {
   type Action,
@@ -17,9 +17,9 @@ import {
   summary,
 } from "./engine";
 import { HowItWorks } from "./HowItWorks";
-import { amount, type Lang, LANGUAGES, TEXT, type Text } from "./text";
-import { useReadAloud } from "./useReadAloud";
-import "./invoice-desk.css";
+import { amount, type Lang } from "../lang";
+import { DeskBar, useNextQuestion } from "../shared";
+import { TEXT, type Text } from "./text";
 
 type History = { past: DeskState[]; now: DeskState };
 type Send = (action: Action | { type: "undo" } | { type: "restart" }) => void;
@@ -160,90 +160,30 @@ const aloud = ({ title, body, facts = [] }: Card, t: Text) => {
 
 /* ---------- The desk ---------- */
 
-export function InvoiceDesk() {
-  const [lang, setLang] = useState<Lang>("en");
+export function InvoiceDesk({ lang }: { lang: Lang }) {
   const [{ past, now: s }, send] = useReducer(reduce, null, () => ({ past: [], now: start() }));
-  const root = useRef<HTMLElement>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const steps = useRef(0);
+  const { root, heading } = useNextQuestion(past.length);
   const t = TEXT[lang];
-
-  // A link with ?lang= wins, then the visitor's own language when it is one of ours.
-  useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get("lang");
-    const wanted = [asked, navigator.language].map((l) => l?.toLowerCase().slice(0, 2));
-    const found = wanted.flatMap((l) => LANGUAGES.filter(({ code }) => code === l))[0];
-    if (found) setLang(found.code);
-  }, []);
-
-  const choose = (code: Lang) => {
-    setLang(code);
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("lang", code);
-      window.history.replaceState(window.history.state, "", url);
-    } catch {
-      // Some embeds don't allow it. The toggle still works.
-    }
-  };
-
-  // After each decision, bring the next question into view and to screen readers.
-  useEffect(() => {
-    if (past.length === steps.current) return;
-    steps.current = past.length;
-    heading.current?.focus({ preventScroll: true });
-    const top = root.current?.querySelector(".desk-bar");
-    if (top && (top.getBoundingClientRect().top < 0 || window.innerWidth < 900)) {
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      top.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-    }
-  }, [past.length]);
 
   const done = s.phase === "done";
   const bill = done ? null : BILLS[s.index];
   const a = bill && assess(bill, s.rules);
   const card = bill && a ? cardFor(s, bill, a, t, lang) : null;
   const ending = s.rules.goByScale ? t.learned : t.notLearned;
-  const reader = useReadAloud(card ? aloud(card, t) : `${t.done}. ${ending}`, lang);
+  const words = card ? aloud(card, t) : `${t.done}. ${ending}`;
 
   return (
-    <section className="invoice-desk" lang={lang} ref={root} aria-label={t.title}>
-      <div className="desk-langs">
-        {LANGUAGES.map(({ code, name }) => (
-          <button
-            key={code}
-            type="button"
-            lang={code}
-            aria-pressed={code === lang}
-            onClick={() => choose(code)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
+    <section ref={root} aria-label={t.title}>
       <h1>{t.title}</h1>
       <p className="desk-intro">{t.intro}</p>
       <p className="desk-sample">{t.sample}</p>
 
-      <div className="desk-bar">
-        <span>{done ? t.done : t.billOf(s.index + 1, BILLS.length)}</span>
-        {past.length > 0 && (
-          <button type="button" className="desk-link" onClick={() => send({ type: "undo" })}>
-            {t.undo}
-          </button>
-        )}
-        {reader.available && (
-          <button
-            type="button"
-            className="desk-listen"
-            aria-pressed={reader.on}
-            onClick={reader.toggle}
-          >
-            <Speaker />
-            {t.listen}
-          </button>
-        )}
-      </div>
+      <DeskBar
+        place={done ? t.done : t.billOf(s.index + 1, BILLS.length)}
+        words={words}
+        lang={lang}
+        onUndo={past.length > 0 ? () => send({ type: "undo" }) : undefined}
+      />
 
       <div className={done ? "desk-main-row is-done" : "desk-main-row"}>
         {bill && a && card ? (
@@ -281,20 +221,6 @@ export function InvoiceDesk() {
       </ul>
       <HowItWorks lang={lang === "es" ? "es" : "en"} />
     </section>
-  );
-}
-
-function Speaker() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" />
-      <path
-        d="M16 8.5a5 5 0 0 1 0 7M18.7 5.8a9 9 0 0 1 0 12.4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-    </svg>
   );
 }
 

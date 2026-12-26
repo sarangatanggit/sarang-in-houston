@@ -1,22 +1,13 @@
+import type { Lang } from "../lang.ts";
 import type { Kind } from "./engine";
 
 /** Every word the owner sees, kept short on purpose. */
-
-export const LANGUAGES = [
-  { code: "en", name: "English" },
-  { code: "es", name: "Español" },
-  { code: "vi", name: "Tiếng Việt" },
-] as const;
-
-export type Lang = (typeof LANGUAGES)[number]["code"];
 
 const en = {
   title: "Friday bills",
   intro: "You run a taqueria. AI read the bills. You decide.",
   sample: "Sample business. No live AI yet.",
   billOf: (n: number, total: number) => `Bill ${n} of ${total}`,
-  undo: "Undo",
-  listen: "Listen",
 
   payAsk: (amount: string) => `Pay ${amount}?`,
   pay: (amount: string) => `Pay ${amount}`,
@@ -103,8 +94,6 @@ const es: Text = {
   intro: "Tienes una taquería. La IA leyó las facturas. Tú decides.",
   sample: "Negocio de ejemplo. Todavía sin IA en vivo.",
   billOf: (n, total) => `Factura ${n} de ${total}`,
-  undo: "Deshacer",
-  listen: "Escuchar",
 
   payAsk: (amount) => `¿Pagar ${amount}?`,
   pay: (amount) => `Pagar ${amount}`,
@@ -189,8 +178,6 @@ const vi: Text = {
   intro: "Bạn có một tiệm taco. AI đã đọc hóa đơn. Bạn quyết định.",
   sample: "Tiệm mẫu. Chưa kết nối AI thật.",
   billOf: (n, total) => `Hóa đơn ${n}/${total}`,
-  undo: "Hoàn tác",
-  listen: "Nghe",
 
   payAsk: (amount) => `Trả ${amount}?`,
   pay: (amount) => `Trả ${amount}`,
@@ -270,14 +257,3 @@ const vi: Text = {
 };
 
 export const TEXT: Record<Lang, Text> = { en, es, vi };
-
-const UNITS: Record<Lang, Record<string, [one: string, many: string]>> = {
-  en: { case: ["case", "cases"], box: ["box", "boxes"], bag: ["bag", "bags"] },
-  es: { case: ["caja", "cajas"], box: ["caja", "cajas"], bag: ["bolsa", "bolsas"] },
-  vi: { case: ["thùng", "thùng"], box: ["hộp", "hộp"], bag: ["bao", "bao"] },
-};
-
-export function amount(n: number, unit: string, lang: Lang): string {
-  const names = UNITS[lang][unit];
-  return `${n} ${names ? names[n === 1 ? 0 : 1] : unit}`;
-}

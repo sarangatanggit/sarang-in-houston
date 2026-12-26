@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Lang } from "./text";
+import type { Lang } from "./lang";
 
 const LOCALE: Record<Lang, string> = { en: "en-US", es: "es-MX", vi: "vi-VN" };
 

@@ -60,18 +60,33 @@
   color: var(--desk-soft);
 }
 
-.desk-langs {
+.desk-top {
   display: flex;
-  justify-content: flex-end;
-  margin-bottom: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 36px;
 }
 
-.desk-langs button + button {
+.desk-switch {
+  display: flex;
+}
+
+.invoice-desk .desk-switch > * {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--desk-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.desk-switch > * + * {
   margin-left: -1px;
 }
 
-.invoice-desk .desk-langs button {
-  padding-inline: 14px;
+.desk-switch [aria-current] {
+  background: var(--desk-ink);
+  color: #fff;
 }
 
 .invoice-desk button[aria-pressed="true"] {
@@ -511,6 +526,119 @@
   .desk-papers {
     transition: background-color 200ms;
   }
+}
+
+/* ---------- Ordering ---------- */
+
+.desk-narrow {
+  max-width: 640px;
+}
+
+.desk-say .desk-item {
+  margin: 0;
+  font-weight: 700;
+}
+
+.desk-papers > .desk-wide {
+  grid-column: 1 / -1;
+}
+
+.desk-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(8px, 3vw, 18px);
+  margin-top: 12px;
+}
+
+.desk-chart li {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  font-size: 0.9375rem;
+}
+
+.desk-chart span {
+  white-space: nowrap;
+}
+
+.desk-chart i {
+  display: block;
+  background: var(--desk-ink);
+}
+
+.desk-chart .is-next i {
+  border: 3px solid var(--desk-ink);
+  background: #fff;
+}
+
+.desk-chart .is-skipped {
+  color: var(--desk-soft);
+  text-decoration: line-through;
+}
+
+.desk-chart .is-skipped i {
+  background: var(--steel, #d9dbdc);
+}
+
+.desk-list {
+  max-width: 640px;
+  border: 1px solid var(--desk-ink);
+}
+
+.desk-alone + .desk-list {
+  margin-top: 14px;
+}
+
+.desk-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+}
+
+.desk-list li + li {
+  border-top: 1px solid var(--desk-ink);
+}
+
+.desk-list b {
+  text-align: right;
+}
+
+.desk-list .is-short {
+  color: var(--desk-red);
+}
+
+.desk-compare {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+}
+
+.desk-compare :is(th, td) {
+  padding: 10px 0 10px 12px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.desk-compare :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.desk-compare thead th {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--desk-soft);
+}
+
+.desk-compare tbody tr {
+  border-top: 1px solid var(--desk-ink);
+}
+
+.desk-say > .desk-offer {
+  margin-top: 22px;
+  font-weight: 700;
 }
 
 /* ---------- How it's built ---------- */

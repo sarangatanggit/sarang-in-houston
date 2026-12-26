@@ -1,6 +1,6 @@
 /** Sample data. The taqueria, its suppliers and every bill here are made up. */
 
-import type { Lang } from "./text.ts";
+import type { Lang } from "../lang.ts";
 
 export type Words = Record<Lang, string>;
 
