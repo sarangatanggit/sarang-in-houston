@@ -3,7 +3,7 @@
 Next.js, plain CSS, no database. Deploys to Vercel with default settings.
 
 - `content/site.ts` holds nearly all the words, projects and links.
-- `content/colorways.ts` holds the sneaker colors. `components/Sneaker.tsx` draws the shoe.
+- `content/colors.ts` holds the print colors. `components/Print.tsx` draws the prints.
 
 ```sh
 npm install

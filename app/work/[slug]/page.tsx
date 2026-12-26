@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Contact } from "@/components/Contact";
-import { Sneaker } from "@/components/Sneaker";
-import { colorwayStyle, colorways } from "@/content/colorways";
+import { Print } from "@/components/Print";
+import { colorSets, colorStyle } from "@/content/colors";
 import { projects } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,20 +29,25 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const index = projects.findIndex((p) => p.slug === slug);
   if (index < 0) notFound();
-  const { title, detail, pattern } = projects[index];
+  const { title, detail, art } = projects[index];
   const next = projects[(index + 1) % projects.length];
 
   return (
     <>
       <main className="page case">
-        <header>
+        <nav className="top" aria-label="Site">
+          <Link href="/#work">
+            <span aria-hidden="true">← </span>Back to all projects
+          </Link>
           <Link href="/" className="home">
             Sarang
           </Link>
+        </nav>
+        <header>
           <h1>{title}</h1>
           <p className="big">{detail.lead}</p>
-          <div className="print banner" style={colorwayStyle(colorways[index])}>
-            <Sneaker pattern={pattern} />
+          <div className="print banner" style={colorStyle(colorSets[index])}>
+            <Print art={art} wide />
           </div>
         </header>
 
@@ -71,8 +76,9 @@ export default async function ProjectPage({ params }: Props) {
             <h2>Made with</h2>
             <p>{detail.tools.join(", ")}</p>
           </section>
-          <p>
-            Next: <Link href={`/work/${next.slug}`}>{next.title}</Link>
+          <p className="onward">
+            <Link href="/#work">Back to all projects</Link>
+            <Link href={`/work/${next.slug}`}>Next: {next.title}</Link>
           </p>
         </div>
       </main>

@@ -2,29 +2,29 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { colorwayStyle, colorways } from "@/content/colorways";
+import { colorSets, colorStyle } from "@/content/colors";
 import type { Project } from "@/content/site";
-import { Sneaker } from "./Sneaker";
+import { Print } from "./Print";
 
-/** A framed sneaker print with a shoebox label for a wall label. */
+/** A framed print with a gallery wall label. Tapping it changes the colors. */
 export function ProjectPrint({ project, start }: { project: Project; start: number }) {
   const [at, setAt] = useState(start);
-  const colorway = colorways[at % colorways.length];
+  const colors = colorSets[at % colorSets.length];
 
   return (
     <article className="work">
       <button
         type="button"
         className="frame"
-        style={colorwayStyle(colorway)}
+        style={colorStyle(colors)}
         onClick={() => setAt(at + 1)}
-        aria-label={`Try another colorway for ${project.title}`}
+        aria-label={`Try other colors for ${project.title}`}
       >
         <span className="print">
-          <Sneaker pattern={project.pattern} />
+          <Print art={project.art} />
         </span>
       </button>
-      <div className="box-label">
+      <div className="wall-label">
         <h3>{project.title}</h3>
         <dl>
           {project.label.map(([term, value]) => (
@@ -34,8 +34,8 @@ export function ProjectPrint({ project, start }: { project: Project; start: numb
             </div>
           ))}
           <div>
-            <dt>Colorway</dt>
-            <dd aria-live="polite">{colorway.name}</dd>
+            <dt>Colors</dt>
+            <dd aria-live="polite">{colors.name}</dd>
           </div>
         </dl>
         <p>{project.summary}</p>

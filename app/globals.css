@@ -192,65 +192,61 @@ button {
 }
 
 .print {
-  display: grid;
-  place-items: center;
+  display: block;
   aspect-ratio: 8 / 9;
   overflow: hidden;
   background: var(--ground);
   transition: background-color 200ms;
 }
 
-.sneaker {
+.art {
   display: block;
-  width: 96%;
-  height: auto;
-  rotate: -14deg;
-  transition: rotate 260ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  transition: scale 260ms cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
-.frame:hover .sneaker {
-  rotate: -8deg;
+.frame:hover .art {
+  scale: 1.04;
 }
 
-.sneaker * {
+.art * {
   transition: fill 200ms;
 }
 
-.base {
-  fill: var(--base);
+.a {
+  fill: var(--a);
 }
-.panel {
-  fill: var(--panel);
+.b {
+  fill: var(--b);
 }
-.mark {
-  fill: var(--mark);
+.c {
+  fill: var(--c);
 }
-.over {
-  fill: var(--over);
+.paper {
+  fill: #fff;
 }
-.sole {
-  fill: var(--sole);
+.line,
+.stroke {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
 }
-.out {
-  fill: var(--out);
+.stroke {
+  stroke: var(--pen);
+  stroke-width: 14;
 }
-.tongue {
-  fill: var(--tongue);
-}
-.lace {
-  stroke: var(--lace);
+.heavy {
   stroke-width: 12;
-  stroke-linecap: round;
 }
-.stitch {
-  stroke: var(--out);
-  stroke-width: 3;
-  stroke-dasharray: 9 7;
+.thin {
+  stroke-width: 6;
 }
 
-/* Part museum label, part shoebox label */
+/* Wall labels */
 
-.box-label {
+.wall-label {
   margin-top: 24px;
   padding: 16px 18px 10px;
   border: 1px solid var(--ink);
@@ -258,7 +254,7 @@ button {
   line-height: 1.45;
 }
 
-.box-label h3 {
+.wall-label h3 {
   font-size: 1.25rem;
   line-height: 1.15;
   font-weight: 800;
@@ -266,37 +262,37 @@ button {
   text-wrap: balance;
 }
 
-.box-label dl {
+.wall-label dl {
   margin: 14px -18px;
   display: grid;
   grid-template-columns: 1fr 1fr 1.1fr;
   border-block: 1px solid var(--ink);
 }
 
-.box-label dl div {
+.wall-label dl div {
   padding: 8px 6px 9px 10px;
 }
 
-.box-label dl div:first-child {
+.wall-label dl div:first-child {
   padding-left: 18px;
 }
 
-.box-label dl div + div {
+.wall-label dl div + div {
   border-left: 1px solid var(--ink);
 }
 
-.box-label dt {
+.wall-label dt {
   font-size: 0.8125rem;
   color: var(--soft);
 }
 
-.box-label dd {
+.wall-label dd {
   font-size: 0.9375rem;
   line-height: 1.2;
   font-weight: 700;
 }
 
-.box-label a {
+.wall-label a {
   display: inline-block;
   padding: 10px 0;
   font-weight: 700;
@@ -467,14 +463,43 @@ button {
   gap: 72px;
 }
 
-.home {
-  display: inline-block;
-  padding: 8px 0;
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-block: -20px -52px;
+  background: var(--wall);
+}
+
+.top a {
+  padding: 14px 0;
+  font-weight: 700;
+}
+
+.top .home {
   font-size: 1.375rem;
   font-weight: 900;
   font-stretch: 125%;
   letter-spacing: -0.04em;
   text-decoration: none;
+}
+
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-top: 16px;
+  border-top: 8px solid var(--ink);
+}
+
+.onward a {
+  padding: 10px 0;
+  font-weight: 700;
 }
 
 .case h1,
@@ -491,10 +516,6 @@ button {
 .banner {
   margin-top: 40px;
   aspect-ratio: 2 / 1;
-}
-
-.banner .sneaker {
-  width: 56%;
 }
 
 .story {
@@ -578,10 +599,6 @@ button {
 
   .banner {
     aspect-ratio: 4 / 3;
-  }
-
-  .banner .sneaker {
-    width: 84%;
   }
 
   .person {
