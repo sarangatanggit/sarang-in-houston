@@ -15,9 +15,14 @@ export const metadata: Metadata = {
 export default function DemoPage() {
   return (
     <main className={`page demo ${caveat.variable}`}>
-      <Link className="home" href="/">
-        Sarang
-      </Link>
+      <nav className="top" aria-label="Site">
+        <Link href="/#work">
+          <span aria-hidden="true">← </span>Back to all projects
+        </Link>
+        <Link href="/" className="home">
+          Sarang
+        </Link>
+      </nav>
       <InvoiceDesk />
     </main>
   );

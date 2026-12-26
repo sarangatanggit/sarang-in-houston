@@ -1,7 +1,3 @@
 .demo {
-  gap: 20px;
-}
-
-.demo .home {
-  align-self: flex-start;
+  gap: 28px;
 }

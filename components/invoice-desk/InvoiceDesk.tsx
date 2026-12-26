@@ -449,7 +449,7 @@ function Steps({ s, bill, a, t, lang }: BillProps & { s: DeskState }) {
   const rows: Fact[] = [
     [t.aiReads, `${t.invoice}: ${money(a.total)}`],
     [t.aiReads, `${t.slip}: ${received}`],
-    ...checks.map((c): Fact => [t.codeChecks, c]),
+    ...checks.map((c): Fact => [t.mathCheck, c]),
     [t.rule, rule],
   ];
   return (
@@ -467,7 +467,7 @@ function Steps({ s, bill, a, t, lang }: BillProps & { s: DeskState }) {
   );
 }
 
-/* ---------- Trust, one shoebox label for each kind of bill ---------- */
+/* ---------- Trust, one wall label for each kind of bill ---------- */
 
 function TrustLabel({ kind, s, t, send }: { kind: Kind; s: DeskState; t: Text; send: Send }) {
   const { streak, limit } = s.trust[kind];

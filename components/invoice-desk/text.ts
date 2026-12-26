@@ -90,7 +90,7 @@ const en = {
 
   how: "How it decided",
   aiReads: "AI reads",
-  codeChecks: "Code checks",
+  mathCheck: "Math check",
   rule: "Rule",
   asksYou: "Ask you",
 };
@@ -177,7 +177,7 @@ const es: Text = {
 
   how: "Cómo decidió",
   aiReads: "La IA lee",
-  codeChecks: "El código revisa",
+  mathCheck: "Las cuentas",
   rule: "Regla",
   asksYou: "Preguntarte",
 };
@@ -261,7 +261,7 @@ const vi: Text = {
 
   how: "AI quyết định thế nào",
   aiReads: "AI đọc",
-  codeChecks: "Mã kiểm tra",
+  mathCheck: "Phép tính",
   rule: "Quy tắc",
   asksYou: "Hỏi bạn",
 };
