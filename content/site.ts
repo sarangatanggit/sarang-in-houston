@@ -151,3 +151,18 @@ export const sideProjects = [
     text: "The county website, if it were built for the people who live here.",
   },
 ] as const;
+
+export const demos = [
+  {
+    name: "Pay the bills",
+    art: "bills",
+    url: "/demo",
+    text: "Ten bills are waiting. Decide which ones the AI can pay.",
+  },
+  {
+    name: "Plan orders",
+    art: "order",
+    url: "/demo#order",
+    text: "See what to order, when, and how much.",
+  },
+] as const;

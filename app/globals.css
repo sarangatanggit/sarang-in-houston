@@ -21,6 +21,10 @@ body {
   line-height: 1.5;
 }
 
+section[id] {
+  scroll-margin-top: 32px;
+}
+
 h1,
 h2,
 h3,
@@ -352,6 +356,48 @@ button {
   line-height: 1.3;
   margin-top: 6px;
   max-width: 15em;
+}
+
+/* Ways into the demos */
+
+.demos {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 48px;
+}
+
+.demos a {
+  display: block;
+  text-decoration: none;
+}
+
+.demos svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 8px solid var(--ink);
+}
+
+.demo-name {
+  display: block;
+  margin-top: 18px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.demos a:hover .demo-name {
+  text-decoration-thickness: 4px;
+}
+
+.demo-text {
+  display: block;
+  margin-top: 6px;
 }
 
 /* Posters, taped up */

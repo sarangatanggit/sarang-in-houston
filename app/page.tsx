@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Contact } from "@/components/Contact";
 import { ChoppedName } from "@/components/ChoppedName";
+import { DemoLinks } from "@/components/DemoLinks";
 import { Posters } from "@/components/Posters";
 import { Print } from "@/components/Print";
 import { ProjectPrint } from "@/components/ProjectPrint";
@@ -44,9 +45,12 @@ export default function Home() {
               I’m a product manager in Houston. I build AI helpers that do the paperwork, and check
               with a person before anything important happens.
             </p>
-            <a className="button" href={site.bookingUrl}>
-              Book a call
-            </a>
+            <div className="links">
+              <a className="button" href={site.bookingUrl}>
+                Book a call
+              </a>
+              <a href="#try">Try a demo</a>
+            </div>
           </div>
         </header>
 
@@ -77,6 +81,11 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section id="try">
+          <h2>Try it. Run a pretend taqueria.</h2>
+          <DemoLinks />
         </section>
 
         <section id="about" className="about">
