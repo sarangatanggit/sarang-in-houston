@@ -255,7 +255,7 @@ function Timeline({ s, t, lang, items, selected, select }: Shared & Pick & { ite
 
 function DayLabel({ day, lang }: { day: number; lang: Lang }) {
   return (
-    <span>
+    <span aria-hidden="true">
       {dayLetter(day, lang)}
       <br />
       {dayDate(day)}
@@ -412,12 +412,12 @@ function DailyChart({ s, t, lang, plan }: Shared & { plan: ItemPlan }) {
           <li key={i}>
             <button
               type="button"
-              aria-label={words(i)}
               className={i === day ? "is-looking" : undefined}
               onMouseEnter={() => setLooking(i)}
               onFocus={() => setLooking(i)}
               onClick={() => setLooking(i)}
             >
+              <span className="desk-unseen">{words(i)}</span>
               <span className="desk-bar-space">
                 {(["short", "ordered", "have"] as const).map(
                   (part) =>

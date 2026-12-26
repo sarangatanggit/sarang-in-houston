@@ -36,7 +36,7 @@ const ART = {
 /** Plain links: with Link, #order would open the demo page partway down. */
 export function DemoLinks() {
   return (
-    <ul className="demos">
+    <ul className="demos" role="list">
       {demos.map((d) => (
         <li key={d.url}>
           <a href={d.url}>

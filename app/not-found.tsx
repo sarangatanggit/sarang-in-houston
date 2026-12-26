@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "Wrong turn" };
 
 export default function NotFound() {
   return (
-    <main className="page">
+    <main id="main" className="page">
       <div className="lost">
         <h1>Wrong turn</h1>
         <p className="big">

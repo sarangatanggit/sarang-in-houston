@@ -133,7 +133,7 @@ export function Gallery() {
                 </span>
               </button>
               <div className="wall-label">
-                <h2>{piece.title}</h2>
+                <h2 aria-live="polite">{piece.title}</h2>
                 <dl>
                   {piece.label.map(([term, value]) => (
                     <div key={term}>

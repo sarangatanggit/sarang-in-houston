@@ -94,7 +94,7 @@ export function HowItWorks({ lang }: { lang: Lang }) {
         <tbody>
           {t.proofRows.map(([test, bar]) => (
             <tr key={test}>
-              <td>{test}</td>
+              <th scope="row">{test}</th>
               <td>{bar}</td>
             </tr>
           ))}

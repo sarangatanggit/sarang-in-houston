@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { site } from "@/content/site";
 
 // How far each of the four slices slides, in hundredths of the letter height.
 const CUTS = [
@@ -19,17 +20,15 @@ export function ChoppedName() {
       type="button"
       className="name"
       onClick={() => setAt((at + 1) % CUTS.length)}
-      aria-label="Chop the name again"
+      aria-label={`${site.name}. Chop the name again`}
     >
       {CUTS[at].map((shift, slice) => (
         <span
           key={slice}
+          data-name={site.name}
           className={`slice slice-${slice}`}
           style={{ transform: `translateX(${shift / 100}em)` }}
-          aria-hidden="true"
-        >
-          Sarang
-        </span>
+        />
       ))}
     </button>
   );
