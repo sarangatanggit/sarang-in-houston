@@ -3,11 +3,10 @@ import Image from "next/image";
 import { Contact } from "@/components/Contact";
 import { ChoppedName } from "@/components/ChoppedName";
 import { DemoLinks } from "@/components/DemoLinks";
+import { Gallery } from "@/components/Gallery";
+import { Loop } from "@/components/Loop";
 import { Posters } from "@/components/Posters";
-import { Print } from "@/components/Print";
-import { ProjectPrint } from "@/components/ProjectPrint";
-import { colorSets, colorStyle } from "@/content/colors";
-import { inProgress, projects, site, steps } from "@/content/site";
+import { site, steps } from "@/content/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -54,21 +53,8 @@ export default function Home() {
           </div>
         </header>
 
-        <section id="work" aria-label="Things I’ve built" className="wall">
-          {projects.map((p, i) => (
-            <ProjectPrint key={p.slug} project={p} start={i} />
-          ))}
-          <article className="small-work">
-            <div className="frame" style={colorStyle(colorSets[4])}>
-              <span className="print">
-                <Print art="gathered" />
-              </span>
-            </div>
-            <div className="wall-label">
-              <h3>{inProgress.title}</h3>
-              <p>{inProgress.text}</p>
-            </div>
-          </article>
+        <section id="work" aria-label="Things I’ve built">
+          <Gallery />
         </section>
 
         <section id="how" className="how">
@@ -81,6 +67,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <Loop />
         </section>
 
         <section id="try">

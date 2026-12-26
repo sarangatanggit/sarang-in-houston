@@ -13,6 +13,8 @@ export const site = {
 export type Project = {
   slug: string;
   title: string;
+  /** One line under the frame on the wall. */
+  short: string;
   summary: string;
   art: Art;
   /** Built with others, so the page says "we". */
@@ -39,6 +41,7 @@ export const projects: Project[] = [
       ["Now", "Under 1"],
     ],
     title: "An invoice from one sentence",
+    short: "Ten minutes of typing, now under one.",
     summary:
       "Someone types “Invoice Acme University for April, $24,500.” A finished invoice comes back in under a minute. It used to take ten.",
     detail: {
@@ -66,6 +69,7 @@ export const projects: Project[] = [
       ["Now", "Hours"],
     ],
     title: "A stack of contracts, sorted",
+    short: "Days of reading, now a few hours.",
     summary:
       "More than 100 contracts go in. One clean spreadsheet comes out, in hours instead of days. Anything unclear goes to a person.",
     detail: {
@@ -93,6 +97,7 @@ export const projects: Project[] = [
       ["Status", "Prototype"],
     ],
     title: "Every food request, read",
+    short: "So a food bank misses fewer of them.",
     summary:
       "Food pantries type what they need into a comment box, and a lot of it gets missed. This sorts every request, then asks a person before changing an order.",
     team: true,
@@ -120,15 +125,32 @@ export const projects: Project[] = [
 ];
 
 /** Work in progress, described in general terms only. */
-export const inProgress = {
+export const inProgress: Pick<Project, "art" | "label" | "title" | "short" | "summary"> = {
+  art: "gathered",
+  label: [
+    ["For", "Researchers"],
+    ["Status", "Early"],
+  ],
   title: "One place to look",
-  text: "A research team’s test results were spread across spreadsheets, slides and people’s memories. I’m leading product work on an early AI helper: drop in a file, and it helps pull the results together, with less work by hand.",
+  short: "Scattered test results, pulled together.",
+  summary:
+    "A research team’s test results were spread across spreadsheets, slides and people’s memories. I’m leading product work on an early AI helper: drop in a file, and it helps pull the results together, with less work by hand.",
 };
 
 export const steps = [
   { title: "At first", text: "It drafts. You check every one." },
   { title: "Once it’s earned it", text: "It does the work. You tap OK." },
   { title: "After that", text: "It handles the routine. You get the odd ones." },
+];
+
+/** How a helper gets built, start to finish. The middle four go in a circle. */
+export const loop = [
+  { title: "Start with an idea", text: "Usually something you redo every week." },
+  { title: "Pick one job", text: "Is it worth it? Would something simpler do?" },
+  { title: "Watch how it’s done", text: "Then agree on what a good job looks like." },
+  { title: "Build it and test it", text: "It practices next to you. Nothing it does counts yet." },
+  { title: "You say go", text: "It doesn’t start until you’ve seen it get things right." },
+  { title: "Keep an eye on it", text: "It earns more trust, and a person stays in charge." },
 ];
 
 export const sideProjects = [
