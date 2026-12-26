@@ -1,3 +1,5 @@
+import type { Pattern } from "@/components/Sneaker";
+
 export const site = {
   url: "https://fourteen64studios.com",
   name: "Sarang",
@@ -12,6 +14,9 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
+  pattern: Pattern;
+  /** Two facts for the shoebox label. */
+  label: [string, string][];
   detail: {
     lead: string;
     before: string;
@@ -25,6 +30,11 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "invoices",
+    pattern: "lines",
+    label: [
+      ["Before", "10 minutes"],
+      ["Now", "Under 1"],
+    ],
     title: "An invoice from one sentence",
     summary:
       "Someone types “Invoice Acme University for April, $24,500.” A finished invoice comes back in under a minute. It used to take ten.",
@@ -47,6 +57,11 @@ export const projects: Project[] = [
   },
   {
     slug: "contracts",
+    pattern: "grid",
+    label: [
+      ["Before", "Days"],
+      ["Now", "Hours"],
+    ],
     title: "A stack of contracts, sorted",
     summary:
       "More than 100 contracts go in. One clean spreadsheet comes out, in hours instead of days. Anything unclear goes to a person.",
@@ -69,6 +84,11 @@ export const projects: Project[] = [
   },
   {
     slug: "handbook",
+    pattern: "sun",
+    label: [
+      ["Before", "Ask Sarang"],
+      ["Now", "Look it up"],
+    ],
     title: "A handbook that keeps itself current",
     summary:
       "Screen recordings and old notes become step-by-step guides. New hires find their own answers, and repeat training fell by more than 80%.",
@@ -92,21 +112,28 @@ export const projects: Project[] = [
 ];
 
 export const steps = [
-  { title: "At first", text: "It drafts. You check every one.", tiles: 3 },
-  { title: "Once it’s earned it", text: "It does the work. You tap OK.", tiles: 8 },
-  { title: "After that", text: "It handles the routine. You get the odd ones.", tiles: 15 },
+  { title: "At first", text: "It drafts. You check every one." },
+  { title: "Once it’s earned it", text: "It does the work. You tap OK." },
+  { title: "After that", text: "It handles the routine. You get the odd ones." },
 ];
 
 export const sideProjects = [
-  { name: "Word Ball", url: "https://wordball.vercel.app/", text: ", a daily sports word puzzle." },
+  {
+    name: "Word Ball",
+    art: "ball",
+    url: "https://wordball.vercel.app/",
+    text: "A daily sports word puzzle.",
+  },
   {
     name: "Thirteen",
+    art: "cards",
     url: "https://ti-n-l-n-online.vercel.app/",
-    text: ", the Vietnamese card game Tiến\u00a0Lên.",
+    text: "The Vietnamese card game Tiến\u00a0Lên.",
   },
   {
-    name: "Harris County’s website",
+    name: "Harris County",
+    art: "county",
     url: "https://harris-county.vercel.app/",
-    text: ", if it were built for the people who live here.",
+    text: "The county website, if it were built for the people who live here.",
   },
-];
+] as const;

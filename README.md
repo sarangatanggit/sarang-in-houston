@@ -3,7 +3,7 @@
 Next.js, plain CSS, no database. Deploys to Vercel with default settings.
 
 - `content/site.ts` holds nearly all the words, projects and links.
-- `lib/tiles.ts` lays the tile sign. To add a word, put it in `components/TileSign.tsx`; new letters go in `GLYPHS`.
+- `content/colorways.ts` holds the sneaker colors. `components/Sneaker.tsx` draws the shoe.
 
 ```sh
 npm install
