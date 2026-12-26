@@ -1,7 +1,7 @@
 import type { Art } from "@/components/Print";
 
 export const site = {
-  url: "https://fourteen64studios.com",
+  url: "https://meetsarang.com",
   name: "Sarang",
   fullName: "Sarang Patel",
   description:
