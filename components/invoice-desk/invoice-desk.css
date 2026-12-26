@@ -387,9 +387,13 @@
 /* ---------- Wall labels ---------- */
 
 .invoice-desk .desk-alone {
-  margin: 44px 0 14px;
+  margin-top: 44px;
   font-size: 1.375rem;
   line-height: 1.2;
+}
+
+.invoice-desk .desk-rule {
+  margin: 4px 0 14px;
 }
 
 .desk-labels {
@@ -417,34 +421,44 @@
   border-top: 1px solid var(--desk-ink);
 }
 
-.desk-run span:not(.desk-hidden) {
+.desk-run span {
   flex: 1;
-  padding: 10px 4px;
-  text-align: center;
+  padding: 10px 12px;
   font-weight: 700;
 }
 
-.desk-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.desk-run span:not(.desk-hidden) + span {
+.desk-run span + span {
   border-left: 1px solid var(--desk-ink);
 }
 
-.desk-run .is-earned,
+.desk-count .is-earned,
 .desk-labels .is-alone {
   background: var(--desk-ink);
   color: #fff;
 }
 
-.desk-run .is-earned + .is-earned,
 .is-alone .desk-run {
   border-color: #fff;
+}
+
+.desk-run .desk-count {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 10px;
+  border-left: 0;
+}
+
+.desk-count i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--desk-ink);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-style: normal;
 }
 
 .desk-run .is-never {

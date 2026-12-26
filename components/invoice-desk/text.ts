@@ -68,7 +68,8 @@ const en = {
   slip: "Kitchen note",
   order: "Your order",
 
-  alone: "What AI can pay alone",
+  alone: "When can AI pay alone?",
+  aloneRule: (n: number) => `Say yes ${n} times in a row, and it offers to pay alone.`,
   kinds: {
     match: "All match",
     count: "Wrong count",
@@ -92,7 +93,7 @@ const en = {
   aiReads: "AI reads",
   mathCheck: "Math check",
   rule: "Rule",
-  asksYou: "Ask you",
+  asksYou: "Asks you",
 };
 
 export type Text = typeof en;
@@ -155,7 +156,8 @@ const es: Text = {
   slip: "Nota de cocina",
   order: "Tu pedido",
 
-  alone: "Lo que la IA puede pagar sola",
+  alone: "¿Cuándo puede pagar sola la IA?",
+  aloneRule: (n) => `Dile que sí ${n} veces seguidas y se ofrece a pagar sola.`,
   kinds: {
     match: "Todo coincide",
     count: "Cantidad mal",
@@ -179,7 +181,7 @@ const es: Text = {
   aiReads: "La IA lee",
   mathCheck: "Las cuentas",
   rule: "Regla",
-  asksYou: "Preguntarte",
+  asksYou: "Pregunta",
 };
 
 const vi: Text = {
@@ -239,7 +241,8 @@ const vi: Text = {
   slip: "Ghi chú của bếp",
   order: "Đơn đặt hàng",
 
-  alone: "AI được tự trả những gì",
+  alone: "Khi nào AI được tự trả?",
+  aloneRule: (n) => `Đồng ý ${n} lần liên tiếp, AI sẽ đề nghị tự trả.`,
   kinds: {
     match: "Khớp hết",
     count: "Sai số lượng",

@@ -273,6 +273,7 @@ export function InvoiceDesk() {
       </div>
 
       <h2 className="desk-alone">{t.alone}</h2>
+      <p className="desk-rule">{t.aloneRule(NEEDED)}</p>
       <ul className="desk-labels">
         {KINDS.map((kind) => (
           <TrustLabel key={kind} kind={kind} s={s} t={t} send={send} />
@@ -489,12 +490,18 @@ function TrustLabel({ kind, s, t, send }: { kind: Kind; s: DeskState; t: Text; s
           </>
         ) : (
           <>
-            <span className="desk-hidden">{t.streak(Math.min(streak, NEEDED), NEEDED)}</span>
-            {Array.from({ length: NEEDED }, (_, i) => (
-              <span key={i} aria-hidden="true" className={i < streak ? "is-earned" : undefined}>
-                {i + 1}
-              </span>
-            ))}
+            <span>{t.asksYou}</span>
+            <span
+              className="desk-count"
+              role="img"
+              aria-label={t.streak(Math.min(streak, NEEDED), NEEDED)}
+            >
+              {Array.from({ length: NEEDED }, (_, i) => (
+                <i key={i} className={i < streak ? "is-earned" : undefined}>
+                  {i < streak && "✓"}
+                </i>
+              ))}
+            </span>
           </>
         )}
       </div>
