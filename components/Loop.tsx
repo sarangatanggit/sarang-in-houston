@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { loop } from "@/content/site";
 
 const DOTS = ["#ffffff", "#d9482b", "#a9cbe6", "#8fbf4d", "#f6d3c0", "#ffffff"];
@@ -14,8 +17,10 @@ const AT = [
 
 /** An idea takes the on-ramp, goes around the Loop, and keeps driving. */
 export function Loop() {
+  const [paused, setPaused] = useState(false);
+
   return (
-    <figure className="loop">
+    <figure className={paused ? "loop is-paused" : "loop"}>
       <div className="loop-map">
         <svg viewBox="0 0 1160 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <circle cx="580" cy="375" r="225" fill="#f2b632" />
@@ -45,10 +50,20 @@ export function Loop() {
               />
             ))}
           </g>
+          {/* Ideas on the move. They pass under the stops. */}
+          <g fill="#f2b632">
+            <circle className="car" r="14" />
+            <circle className="car" r="14" />
+            <circle className="car" r="14" />
+          </g>
           {AT.map(([x, y], i) => (
             <circle key={x} cx={x} cy={y} r="23" fill={DOTS[i]} stroke="#141414" strokeWidth="8" />
           ))}
         </svg>
+        <button type="button" className="loop-pause" onClick={() => setPaused(!paused)}>
+          {paused ? "Play" : "Pause"}
+          <span className="sr-only"> the moving dots</span>
+        </button>
         <p className="loop-middle">
           <strong>One job at a time.</strong>
           <span>Then around again with the next one.</span>

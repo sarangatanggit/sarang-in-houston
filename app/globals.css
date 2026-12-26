@@ -518,6 +518,46 @@ body:has(.closer[open]) {
   letter-spacing: -0.025em;
 }
 
+/* In along the road, once around the Loop, and out the other side */
+.car {
+  offset-path: path("M-20 150H580A225 225 0 0 1 580 600A225 225 0 0 1 580 150H1180");
+  animation: drive 18s linear infinite;
+}
+
+.car:nth-child(2) {
+  animation-delay: -6s;
+}
+
+.car:nth-child(3) {
+  animation-delay: -12s;
+}
+
+.is-paused .car {
+  animation-play-state: paused;
+}
+
+@keyframes drive {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.loop-pause {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .loop h3 {
   font-size: 1.25rem;
   line-height: 1.2;
@@ -987,6 +1027,11 @@ body:has(.closer[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .car,
+  .loop-pause {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
