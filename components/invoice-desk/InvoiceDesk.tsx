@@ -16,20 +16,15 @@ import {
   step,
   summary,
 } from "./engine";
-import { amount, type Lang, TEXT, type Text } from "./text";
+import { HowItWorks } from "./HowItWorks";
+import { amount, type Lang, LANGUAGES, TEXT, type Text } from "./text";
 import { useReadAloud } from "./useReadAloud";
 import "./invoice-desk.css";
 
 type History = { past: DeskState[]; now: DeskState };
 type Send = (action: Action | { type: "undo" } | { type: "restart" }) => void;
 
-const STORE = "invoice-desk";
-
-function reduce(
-  h: History,
-  action: Parameters<Send>[0] | { type: "load"; saved: History },
-): History {
-  if (action.type === "load") return action.saved;
+function reduce(h: History, action: Parameters<Send>[0]): History {
   if (action.type === "restart") return { past: [], now: start() };
   if (action.type === "undo") {
     const now = h.past.at(-1);
@@ -165,32 +160,32 @@ const aloud = ({ title, body, facts = [] }: Card, t: Text) => {
 
 /* ---------- The desk ---------- */
 
-export function InvoiceDesk({ lang = "en" }: { lang?: Lang }) {
+export function InvoiceDesk() {
+  const [lang, setLang] = useState<Lang>("en");
   const [{ past, now: s }, send] = useReducer(reduce, null, () => ({ past: [], now: start() }));
   const root = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const steps = useRef(0);
-  const loaded = useRef(false);
   const t = TEXT[lang];
 
-  // Each language is its own page, so keep the visitor's place when they switch.
+  // A link with ?lang= wins, then the visitor's own language when it is one of ours.
   useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("lang");
+    const wanted = [asked, navigator.language].map((l) => l?.toLowerCase().slice(0, 2));
+    const found = wanted.flatMap((l) => LANGUAGES.filter(({ code }) => code === l))[0];
+    if (found) setLang(found.code);
+  }, []);
+
+  const choose = (code: Lang) => {
+    setLang(code);
     try {
-      if (!loaded.current) {
-        loaded.current = true;
-        const saved = sessionStorage.getItem(STORE);
-        if (saved) {
-          const h: History = JSON.parse(saved);
-          steps.current = h.past.length;
-          send({ type: "load", saved: h });
-          return;
-        }
-      }
-      sessionStorage.setItem(STORE, JSON.stringify({ past, now: s }));
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", code);
+      window.history.replaceState(window.history.state, "", url);
     } catch {
-      // Storage can be blocked. The desk still works, it just starts over.
+      // Some embeds don't allow it. The toggle still works.
     }
-  }, [past, s]);
+  };
 
   // After each decision, bring the next question into view and to screen readers.
   useEffect(() => {
@@ -213,6 +208,19 @@ export function InvoiceDesk({ lang = "en" }: { lang?: Lang }) {
 
   return (
     <section className="invoice-desk" lang={lang} ref={root} aria-label={t.title}>
+      <div className="desk-langs">
+        {LANGUAGES.map(({ code, name }) => (
+          <button
+            key={code}
+            type="button"
+            lang={code}
+            aria-pressed={code === lang}
+            onClick={() => choose(code)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
       <h1>{t.title}</h1>
       <p className="desk-intro">{t.intro}</p>
       <p className="desk-sample">{t.sample}</p>
@@ -270,6 +278,7 @@ export function InvoiceDesk({ lang = "en" }: { lang?: Lang }) {
           <TrustLabel key={kind} kind={kind} s={s} t={t} send={send} />
         ))}
       </ul>
+      <HowItWorks lang={lang === "es" ? "es" : "en"} />
     </section>
   );
 }

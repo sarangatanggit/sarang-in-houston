@@ -2,7 +2,13 @@ import type { Kind } from "./engine";
 
 /** Every word the owner sees, kept short on purpose. */
 
-export type Lang = "en" | "es" | "vi";
+export const LANGUAGES = [
+  { code: "en", name: "English" },
+  { code: "es", name: "Español" },
+  { code: "vi", name: "Tiếng Việt" },
+] as const;
+
+export type Lang = (typeof LANGUAGES)[number]["code"];
 
 const en = {
   title: "Friday bills",

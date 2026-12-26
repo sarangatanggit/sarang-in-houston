@@ -1,7 +1,7 @@
 .demo {
-  gap: 56px;
+  gap: 20px;
 }
 
-.demo .invoice-desk {
-  margin-top: 20px;
+.demo .home {
+  align-self: flex-start;
 }

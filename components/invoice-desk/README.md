@@ -16,11 +16,11 @@ It needs only React, and it makes no network calls. Run the tests with `npm test
 ## Adding it to a page
 
 ```tsx
-import { HowItWorks, InvoiceDesk } from "@/components/invoice-desk";
+import { InvoiceDesk } from "@/components/invoice-desk";
 ```
 
-Both take a `lang` prop. `InvoiceDesk` has `en`, `es` and `vi`. `HowItWorks` has `en` and `es`. The page
-owns the language switch, and the desk keeps the visitor's place across languages in sessionStorage.
+`InvoiceDesk` holds the language toggle (English, Spanish, Vietnamese) and the "How it's built"
+section, which is in English and Spanish. A link with `?lang=es` opens in Spanish.
 
 It uses the site's font, `--ink`, `--soft` and `--steel`. The handwritten slip uses `--desk-hand-font`,
 which `app/demo/page.tsx` sets to Caveat. The component includes the h1 and says that the

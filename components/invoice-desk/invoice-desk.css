@@ -60,6 +60,20 @@
   color: var(--desk-soft);
 }
 
+.desk-langs {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.desk-langs button + button {
+  margin-left: -1px;
+}
+
+.invoice-desk .desk-langs button {
+  padding-inline: 14px;
+}
+
 .invoice-desk button[aria-pressed="true"] {
   background: var(--desk-ink);
   color: #fff;
@@ -483,6 +497,10 @@
 
 /* ---------- How it's built ---------- */
 
+.desk-how {
+  margin-top: 56px;
+}
+
 .desk-how summary {
   padding-block: 12px;
   font-size: clamp(1.375rem, 2.3vw, 1.75rem);
@@ -491,7 +509,7 @@
   cursor: pointer;
 }
 
-.desk-how h3 {
+.invoice-desk .desk-how h3 {
   font-size: 1.25rem;
   line-height: 1.2;
   margin: 44px 0 10px;
@@ -512,11 +530,11 @@
   border-top: 8px solid var(--desk-ink);
 }
 
-.desk-split h3 {
+.invoice-desk .desk-split h3 {
   margin-top: 14px;
 }
 
-.desk-how ul {
+.invoice-desk .desk-how ul {
   padding-left: 1.2em;
   list-style: disc;
 }

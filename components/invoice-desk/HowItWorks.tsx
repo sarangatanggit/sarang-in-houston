@@ -67,7 +67,7 @@ const TEXT = {
 } satisfies Record<Lang, unknown>;
 
 /** The deeper layer for people who build these. Closed until asked for. */
-export function HowItWorks({ lang = "en" }: { lang?: Lang }) {
+export function HowItWorks({ lang }: { lang: Lang }) {
   const t = TEXT[lang];
   return (
     <details className="desk-how" lang={lang}>
