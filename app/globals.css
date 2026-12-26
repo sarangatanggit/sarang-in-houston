@@ -429,9 +429,6 @@ body:has(.closer[open]) {
 .heavy {
   stroke-width: 12;
 }
-.thin {
-  stroke-width: 6;
-}
 
 /* Wall labels */
 
