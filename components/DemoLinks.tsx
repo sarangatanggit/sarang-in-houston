@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { demos } from "@/content/site";
 
 const ART = {
@@ -34,18 +33,19 @@ const ART = {
   ),
 };
 
+/** Plain links: with Link, #order would open the demo page partway down. */
 export function DemoLinks() {
   return (
     <ul className="demos">
       {demos.map((d) => (
         <li key={d.url}>
-          <Link href={d.url}>
+          <a href={d.url}>
             <svg viewBox="0 0 360 200" aria-hidden="true">
               {ART[d.art]}
             </svg>
             <span className="demo-name">{d.name}</span>
             <span className="demo-text">{d.text}</span>
-          </Link>
+          </a>
         </li>
       ))}
     </ul>
