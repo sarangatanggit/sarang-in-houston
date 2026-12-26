@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { BILLS } from "./bills";
-import { type Action, assess, type DeskState, permission, start, step, summary } from "./engine";
+import { BILLS } from "./bills.ts";
+import { type Action, assess, type DeskState, permission, start, step, summary } from "./engine.ts";
 
 const run = (actions: Action[], from: DeskState = start()) => actions.reduce(step, from);
 const agree: Action = { type: "agree" };

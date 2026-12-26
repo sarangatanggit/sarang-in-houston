@@ -1,4 +1,4 @@
-import { BILLS, type Bill, type Line } from "./bills";
+import { BILLS, type Bill, type Line } from "./bills.ts";
 
 /**
  * The part of the agent that is plain code: the math, the limits and the rules

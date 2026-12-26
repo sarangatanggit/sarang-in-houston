@@ -5,10 +5,13 @@ taqueria and works through ten supplier bills.
 
 - `bills.ts`: the sample bills. Order matters, because the story builds.
 - `engine.ts`: checks, limits and trust rules. No React and no network.
+- `text.ts`: every word in English, Spanish and Vietnamese. To add a language, add it here and to the
+  items and notes in `bills.ts`.
+- `useReadAloud.ts`: reads each question with the voices on the visitor's device.
 - `InvoiceDesk.tsx`: the interactive part. `HowItWorks.tsx`: the layer for AI PMs.
 - `invoice-desk.css`: scoped to `.invoice-desk` and `.desk-how`.
 
-It needs only React, and it makes no network calls. Run the tests with `bun test src/components/invoice-desk`.
+It needs only React, and it makes no network calls. Run the tests with `npm test`.
 
 ## Adding it to a page
 
@@ -16,10 +19,12 @@ It needs only React, and it makes no network calls. Run the tests with `bun test
 import { HowItWorks, InvoiceDesk } from "@/components/invoice-desk";
 ```
 
-Text inherits the page's font. To match the site, set `--desk-blue`, `--desk-ink`, `--desk-red`,
-`--desk-tile-font`, `--desk-print-font` and `--desk-hand-font` on a parent. The preview uses
-Archivo Narrow 700, Courier Prime 400 and 700, and Caveat 600, all from Google Fonts. The page
-supplies its own h1 and says that the business is made up.
+Both take a `lang` prop. `InvoiceDesk` has `en`, `es` and `vi`. `HowItWorks` has `en` and `es`. The page
+owns the language switch, and the desk keeps the visitor's place across languages in sessionStorage.
+
+It uses the site's font, `--ink`, `--soft` and `--steel`. The handwritten slip uses `--desk-hand-font`,
+which `app/demo/page.tsx` sets to Caveat. The component includes the h1 and says that the
+business is made up.
 
 ## Not built yet
 

@@ -1,7 +1,11 @@
 /** Sample data. The taqueria, its suppliers and every bill here are made up. */
 
+import type { Lang } from "./text.ts";
+
+export type Words = Record<Lang, string>;
+
 export type Line = {
-  item: string;
+  item: Words;
   unit: string;
   /** What the order sheet says. */
   ordered: number;
@@ -20,7 +24,8 @@ export type Bill = {
   supplier: string;
   from: string;
   lines: Line[];
-  slip: { text: string; by: string; english?: string };
+  /** Written by the kitchen in `lang`, and read by the agent into every language. */
+  slip: { by: string; lang: Lang; text: Words };
   bank: { onFile: string; onInvoice: string };
 };
 
@@ -33,7 +38,7 @@ export const BILLS: Bill[] = [
     from: "billing@donlimon.example",
     lines: [
       {
-        item: "Limes",
+        item: { en: "Limes", es: "Limones", vi: "Chanh" },
         unit: "case",
         ordered: 4,
         agreedPrice: 38.5,
@@ -42,7 +47,7 @@ export const BILLS: Bill[] = [
         received: 4,
       },
       {
-        item: "Cilantro",
+        item: { en: "Cilantro", es: "Cilantro", vi: "Ngò rí" },
         unit: "case",
         ordered: 2,
         agreedPrice: 22,
@@ -51,11 +56,7 @@ export const BILLS: Bill[] = [
         received: 2,
       },
     ],
-    slip: {
-      text: "Todo bien. 4 cajas de limón, 2 de cilantro.",
-      by: "Beto",
-      english: "All good. 4 cases of limes, 2 of cilantro.",
-    },
+    slip: { by: "Beto", lang: "es", text: { en: "All good.", es: "Todo bien.", vi: "Đủ hết." } },
     bank: sameBank("4471"),
   },
   {
@@ -64,7 +65,7 @@ export const BILLS: Bill[] = [
     from: "cuentas@masanorte.example",
     lines: [
       {
-        item: "Corn tortillas",
+        item: { en: "Corn tortillas", es: "Tortillas de maíz", vi: "Bánh tortilla bắp" },
         unit: "case",
         ordered: 12,
         agreedPrice: 18.25,
@@ -73,7 +74,15 @@ export const BILLS: Bill[] = [
         received: 12,
       },
     ],
-    slip: { text: "12 cases, still warm!", by: "Rosa" },
+    slip: {
+      by: "Rosa",
+      lang: "en",
+      text: {
+        en: "12 cases, still warm!",
+        es: "12 cajas, ¡todavía calientes!",
+        vi: "12 thùng, còn nóng!",
+      },
+    },
     bank: sameBank("2086"),
   },
   {
@@ -82,7 +91,7 @@ export const BILLS: Bill[] = [
     from: "billing@donlimon.example",
     lines: [
       {
-        item: "Avocados",
+        item: { en: "Avocados", es: "Aguacates", vi: "Bơ" },
         unit: "case",
         ordered: 6,
         agreedPrice: 52,
@@ -91,7 +100,7 @@ export const BILLS: Bill[] = [
         received: 5,
       },
       {
-        item: "White onions",
+        item: { en: "White onions", es: "Cebolla blanca", vi: "Hành tây trắng" },
         unit: "bag",
         ordered: 3,
         agreedPrice: 19,
@@ -101,9 +110,13 @@ export const BILLS: Bill[] = [
       },
     ],
     slip: {
-      text: "Aguacate: solo 5 cajas, no 6. 3 bolsas de cebolla, bien.",
       by: "Beto",
-      english: "Avocados: only 5 cases, not 6. 3 bags of onions, good.",
+      lang: "es",
+      text: {
+        en: "Avocados: only 5 cases, not 6.",
+        es: "Aguacate: solo 5 cajas, no 6.",
+        vi: "Bơ: chỉ có 5 thùng, không phải 6.",
+      },
     },
     bank: sameBank("4471"),
   },
@@ -113,7 +126,7 @@ export const BILLS: Bill[] = [
     from: "ar@foilandnapkin.example",
     lines: [
       {
-        item: "Foil sheets",
+        item: { en: "Foil sheets", es: "Papel aluminio", vi: "Giấy bạc" },
         unit: "case",
         ordered: 3,
         agreedPrice: 41,
@@ -122,7 +135,7 @@ export const BILLS: Bill[] = [
         received: 3,
       },
       {
-        item: "Napkins",
+        item: { en: "Napkins", es: "Servilletas", vi: "Khăn giấy" },
         unit: "case",
         ordered: 4,
         agreedPrice: 27.5,
@@ -131,7 +144,7 @@ export const BILLS: Bill[] = [
         received: 4,
       },
     ],
-    slip: { text: "3 foil, 4 napkins. All here.", by: "Rosa" },
+    slip: { by: "Rosa", lang: "en", text: { en: "All here.", es: "Llegó todo.", vi: "Đủ hết." } },
     bank: sameBank("7730"),
   },
   {
@@ -140,7 +153,7 @@ export const BILLS: Bill[] = [
     from: "invoices@salyfuego.example",
     lines: [
       {
-        item: "Ancho chiles",
+        item: { en: "Ancho chiles", es: "Chile ancho", vi: "Ớt ancho" },
         unit: "box",
         ordered: 2,
         agreedPrice: 56,
@@ -149,7 +162,7 @@ export const BILLS: Bill[] = [
         received: 2,
       },
       {
-        item: "Pinto beans",
+        item: { en: "Pinto beans", es: "Frijol pinto", vi: "Đậu pinto" },
         unit: "bag",
         ordered: 4,
         agreedPrice: 31,
@@ -158,11 +171,7 @@ export const BILLS: Bill[] = [
         received: 4,
       },
     ],
-    slip: {
-      text: "2 cajas de chile ancho, 4 de frijol. Completo.",
-      by: "Beto",
-      english: "2 boxes of ancho chiles, 4 of beans. Complete.",
-    },
+    slip: { by: "Beto", lang: "es", text: { en: "Complete.", es: "Completo.", vi: "Đủ hàng." } },
     bank: sameBank("5518"),
   },
   {
@@ -171,7 +180,7 @@ export const BILLS: Bill[] = [
     from: "cuentas@masanorte.example",
     lines: [
       {
-        item: "Flour tortillas",
+        item: { en: "Flour tortillas", es: "Tortillas de harina", vi: "Bánh tortilla bột mì" },
         unit: "case",
         ordered: 8,
         agreedPrice: 21.5,
@@ -180,7 +189,11 @@ export const BILLS: Bill[] = [
         received: 8,
       },
     ],
-    slip: { text: "8 cases of flour. Good.", by: "Rosa" },
+    slip: {
+      by: "Rosa",
+      lang: "en",
+      text: { en: "8 cases. Good.", es: "8 cajas. Bien.", vi: "8 thùng. Tốt." },
+    },
     bank: sameBank("2086"),
   },
   {
@@ -189,7 +202,7 @@ export const BILLS: Bill[] = [
     from: "office@tresprimos.example",
     lines: [
       {
-        item: "Brisket",
+        item: { en: "Brisket", es: "Brisket", vi: "Ức bò" },
         unit: "lb",
         ordered: 60,
         agreedPrice: 5.85,
@@ -200,9 +213,13 @@ export const BILLS: Bill[] = [
       },
     ],
     slip: {
-      text: "Brisket pesó 62.4 lb en nuestra báscula.",
       by: "Rosa",
-      english: "Brisket weighed 62.4 lb on our scale.",
+      lang: "es",
+      text: {
+        en: "Our scale: 62.4 lb.",
+        es: "Nuestra báscula: 62.4 lb.",
+        vi: "Cân của tiệm: 62.4 lb.",
+      },
     },
     bank: sameBank("3309"),
   },
@@ -212,7 +229,11 @@ export const BILLS: Bill[] = [
     from: "orders@barriobev.example",
     lines: [
       {
-        item: "Glass-bottle cola",
+        item: {
+          en: "Glass-bottle cola",
+          es: "Refresco de cola en vidrio",
+          vi: "Cola chai thủy tinh",
+        },
         unit: "case",
         ordered: 18,
         agreedPrice: 29,
@@ -221,7 +242,7 @@ export const BILLS: Bill[] = [
         received: 18,
       },
       {
-        item: "Mineral water",
+        item: { en: "Mineral water", es: "Agua mineral", vi: "Nước khoáng" },
         unit: "case",
         ordered: 4,
         agreedPrice: 24,
@@ -230,7 +251,15 @@ export const BILLS: Bill[] = [
         received: 4,
       },
     ],
-    slip: { text: "18 cola, 4 water. Extra for the Rockets game tonight!", by: "Beto" },
+    slip: {
+      by: "Beto",
+      lang: "en",
+      text: {
+        en: "Extra for the Rockets game!",
+        es: "¡Extra por el juego de los Rockets!",
+        vi: "Đặt thêm cho trận Rockets!",
+      },
+    },
     bank: sameBank("6142"),
   },
   {
@@ -239,7 +268,7 @@ export const BILLS: Bill[] = [
     from: "billing@donlimon-pay.example",
     lines: [
       {
-        item: "Roma tomatoes",
+        item: { en: "Roma tomatoes", es: "Tomate roma", vi: "Cà chua roma" },
         unit: "case",
         ordered: 5,
         agreedPrice: 34,
@@ -249,9 +278,9 @@ export const BILLS: Bill[] = [
       },
     ],
     slip: {
-      text: "5 cajas de tomate. Bien.",
       by: "Beto",
-      english: "5 cases of tomatoes. Good.",
+      lang: "es",
+      text: { en: "5 cases. Good.", es: "5 cajas. Bien.", vi: "5 thùng. Tốt." },
     },
     bank: { onFile: "4471", onInvoice: "9025" },
   },
@@ -261,7 +290,7 @@ export const BILLS: Bill[] = [
     from: "office@tresprimos.example",
     lines: [
       {
-        item: "Chicken thighs",
+        item: { en: "Chicken thighs", es: "Muslos de pollo", vi: "Đùi gà" },
         unit: "lb",
         ordered: 40,
         agreedPrice: 2.95,
@@ -272,9 +301,13 @@ export const BILLS: Bill[] = [
       },
     ],
     slip: {
-      text: "Pollo: 41.2 lb en la báscula.",
       by: "Rosa",
-      english: "Chicken: 41.2 lb on the scale.",
+      lang: "es",
+      text: {
+        en: "Our scale: 41.2 lb.",
+        es: "Nuestra báscula: 41.2 lb.",
+        vi: "Cân của tiệm: 41.2 lb.",
+      },
     },
     bank: sameBank("3309"),
   },
