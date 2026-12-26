@@ -88,10 +88,11 @@ export default function Home() {
           <div>
             <h2>About me</h2>
             <p>
-              I’ve been building products for more than 15 years, at CSID (now part of Experian),
-              Hello Alice, Scout and Charles Schwab. At Scout I helped get more than $25 million to
-              student athletes, and nudged the people around me to try AI. I’ve also worked on AI
-              transformation at IFF.
+              I’ve been building products for more than 15 years, at CSID (identity theft
+              protection, now part of Experian), Hello Alice (tools and capital for small
+              businesses), Scout (fintech for sports) and Charles Schwab. At Scout I helped get more
+              than $25 million to student athletes, and nudged the people around me to adopt AI.
+              These days I’m helping large companies outside of tech change how they work with AI.
             </p>
             <p>
               Off the clock it’s Montrose, the Tex-Mex spots I’ve been going to since I was a kid,
